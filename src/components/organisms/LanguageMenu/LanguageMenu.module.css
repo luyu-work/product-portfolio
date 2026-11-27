@@ -1,0 +1,30 @@
+.root {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+.menu {
+  position: absolute;
+  top: var(--space-0);
+  right: calc(100% + var(--gap-menu));
+  z-index: var(--layer-menu);
+  display: flex;
+  flex-direction: column;
+  width: var(--size-menu-width);
+  padding: var(--size-menu-padding);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-menu);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(var(--menu-shift));
+  transition:
+    opacity var(--duration-hover) var(--ease-smooth),
+    transform var(--duration-hover) var(--ease-smooth),
+    visibility 0s linear var(--duration-hover);
+}
+.menu[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}

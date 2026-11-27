@@ -1,0 +1,7 @@
+.metric {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-card);
+}

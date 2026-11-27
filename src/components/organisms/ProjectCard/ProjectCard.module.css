@@ -1,0 +1,76 @@
+.card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  height: var(--size-card-height);
+  padding: var(--space-4) var(--space-4) var(--space-0);
+  border: var(--border-width) solid var(--color-border-card);
+  border-radius: var(--radius-20);
+  background: var(--color-surface-card);
+  transition:
+    background-color var(--duration-hover) var(--ease-smooth),
+    border-color var(--duration-hover) var(--ease-smooth),
+    padding-top var(--duration-hover) var(--ease-smooth);
+}
+.card:hover {
+  padding-top: var(--space-0);
+}
+.wide {
+  width: var(--size-card-wide);
+}
+.narrow {
+  width: var(--size-card-narrow);
+}
+.action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: var(--space-0);
+  overflow: hidden;
+  transition: height var(--duration-hover) var(--ease-smooth);
+}
+.card:hover .action {
+  height: var(--size-card-action);
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--size-control);
+  padding: var(--space-0) var(--space-8);
+  color: var(--color-text-card-action);
+  opacity: 0;
+  transition: opacity var(--duration-hover) var(--ease-smooth);
+}
+.card:hover .label {
+  opacity: 1;
+  transition-delay: var(--duration-hover);
+}
+.text {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-bottom: var(--space-1);
+}
+.icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+.image {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--color-surface-card);
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  overflow: hidden;
+}
+.image > * {
+  transition: transform var(--duration-list) var(--ease-smooth);
+}

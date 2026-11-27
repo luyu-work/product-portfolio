@@ -1,0 +1,40 @@
+.logo {
+  composes: reveal from '../../../styles/reveal.module.css';
+  --reveal-delay: var(--intro-logo);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-logo-width);
+  height: var(--size-logo-box-height);
+}
+.mark {
+  position: relative;
+  width: var(--size-logo-width);
+  height: var(--size-logo-height);
+}
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.slot {
+  position: absolute;
+  left: var(--logo-slot-left);
+  top: var(--logo-slot-top);
+  width: var(--logo-slot-width);
+  height: var(--logo-slot-height);
+}
+.cube {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.glow {
+  position: absolute;
+  top: var(--offset-glow-top);
+  left: var(--offset-glow-left);
+  width: var(--size-glow);
+  height: var(--size-glow);
+  pointer-events: none;
+}

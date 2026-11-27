@@ -1,0 +1,30 @@
+.text-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-title-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
+}
+.text-m {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
+}
+.text-r {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+.text-brand {
+  font-family: var(--font-mono);
+  font-size: var(--text-brand-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-brand);
+}
+.text-metric {
+  font-family: var(--font-sans);
+  font-size: var(--text-metric-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-metric);
+}

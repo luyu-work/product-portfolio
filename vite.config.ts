@@ -1,7 +1,16 @@
+import { basename } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { seoPlugin } from './vite.seo.ts'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), seoPlugin()],
+  css: {
+    modules: {
+      generateScopedName: (name, filename) => `${basename(filename).split('.')[0]}__${name}`,
+    },
+  },
+  build: {
+    assetsInlineLimit: 0,
+  },
 })

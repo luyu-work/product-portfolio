@@ -1,0 +1,37 @@
+.grid {
+  position: relative;
+  height: var(--size-team-grid-height);
+}
+.card {
+  position: absolute;
+}
+.tall {
+  top: var(--space-0);
+  left: var(--space-0);
+  width: var(--size-team-card-tall-width);
+  height: var(--size-team-card-tall-height);
+}
+.wide {
+  top: var(--size-team-offset-wide);
+  left: var(--size-team-offset-column);
+  width: var(--size-team-card-wide-width);
+  height: var(--size-team-card-row-height);
+}
+.square {
+  top: var(--size-team-offset-square);
+  left: var(--size-team-offset-column);
+  width: var(--size-team-card-square-width);
+  height: var(--size-team-card-row-height);
+}
+.grid > * {
+  --reveal-delay: var(--intro-offset, 0ms);
+}
+.grid > *:nth-child(2) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 1 * var(--stagger));
+}
+.grid > *:nth-child(3) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 2 * var(--stagger));
+}
+.grid > *:nth-child(4) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 3 * var(--stagger));
+}

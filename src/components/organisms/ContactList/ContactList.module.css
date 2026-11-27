@@ -1,0 +1,16 @@
+.list {
+  display: flex;
+  gap: var(--space-8);
+}
+.list > * {
+  --reveal-delay: var(--intro-offset, 0ms);
+}
+.list > *:nth-child(2) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 1 * var(--stagger));
+}
+.list > *:nth-child(3) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 2 * var(--stagger));
+}
+.list > *:nth-child(4) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 3 * var(--stagger));
+}

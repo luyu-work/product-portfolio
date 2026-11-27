@@ -1,0 +1,30 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useSmoothScroll } from '../../hooks/useSmoothScroll'
+import { useI18n } from '../../i18n/useI18n'
+import { Header } from '../../components/organisms/Header/Header'
+import { Hero } from '../../components/organisms/Hero/Hero'
+import { Scrollbar } from '../../components/molecules/Scrollbar/Scrollbar'
+import { ProjectsSection } from '../../components/organisms/ProjectsSection/ProjectsSection'
+import { Page } from '../../components/templates/Page/Page'
+import { homeMemory } from '../../lib/homeMemory'
+import { buildContent, header, stack } from './content'
+
+export function Home() {
+  useSmoothScroll()
+  const [resumed] = useState(() => homeMemory.seen)
+  useEffect(() => {
+    homeMemory.seen = true
+  }, [])
+  const { dictionary } = useI18n()
+  const { tabs, projects, team, contacts, hero, languageLabel } = useMemo(() => buildContent(dictionary), [dictionary])
+  return (
+    <Page
+      resumed={resumed}
+      aside={<Scrollbar />}
+    >
+      <Header languageLabel={languageLabel} links={header.links} />
+      <Hero {...hero} stack={stack} />
+      <ProjectsSection tabs={tabs} projects={projects} team={team} contacts={contacts} />
+    </Page>
+  )
+}

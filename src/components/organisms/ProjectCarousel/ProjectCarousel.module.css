@@ -1,0 +1,50 @@
+.scene {
+  position: relative;
+  width: 100vw;
+  height: var(--size-card-height);
+  margin-left: calc(50% - 50vw);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.scene[hidden] {
+  display: none;
+}
+.overCard {
+  cursor: pointer;
+}
+.dragging {
+  cursor: grabbing;
+}
+.cards {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--size-page-width) / 2);
+  width: var(--size-page-width);
+  height: var(--size-card-height);
+  opacity: 0;
+  pointer-events: none;
+}
+.card {
+  position: absolute;
+  inset: 0 auto 0 0;
+  text-rendering: geometricPrecision;
+}
+.canvas {
+  position: absolute;
+  top: calc(var(--size-canvas-bleed) * -1);
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--size-canvas-bleed) * 2);
+  opacity: 0;
+  pointer-events: none;
+}
+.card:hover > * {
+  border-color: var(--color-border-card-hover);
+}
+.card:active > * {
+  background: var(--color-surface-card-pressed);
+}
+.card:hover img {
+  transform: scale(var(--scale-hover-image));
+}

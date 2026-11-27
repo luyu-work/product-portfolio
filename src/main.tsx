@@ -1,11 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './i18n'
-import './index.css'
-import App from './App.tsx'
+import './styles/global.css'
+import { I18nProvider } from './i18n/I18nProvider'
+import { App } from './App'
+
+history.scrollRestoration = 'manual'
+window.scrollTo(0, 0)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <I18nProvider>
+      <App />
+    </I18nProvider>
   </StrictMode>,
 )
