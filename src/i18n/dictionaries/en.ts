@@ -25,10 +25,10 @@ export const en: Dictionary = {
         stack: ['Electron', 'TypeScript', 'React', 'Deepgram', 'Claude', 'WebSocket'],
       },
     },
-    { title: 'X', description: 'App for fiat and crypto transfers' },
+    { title: 'X', description: 'A mobile app for sending fiat money and crypto' },
     { title: 'LM', description: 'P2P messenger for blockages and weak networks' },
     { title: '1C integration', description: 'Contracts, invoices and payments in one window. The module reminds you of deadlines' },
-    { title: 'Stories builder', description: 'App that lets managers build promos without developers' },
+    { title: 'Stories builder', description: 'App that lets managers build promo stories without involving developers' },
   ],
   experience: {
     totalLabel: 'Total experience:',

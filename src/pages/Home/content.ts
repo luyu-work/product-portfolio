@@ -6,11 +6,16 @@ import xImage from '../../assets/images/bg-x.webp'
 import lmImage from '../../assets/images/bg-lm.webp'
 import integrationImage from '../../assets/images/bg-1c.webp'
 import storiesImage from '../../assets/images/bg-sb.webp'
-import voidUi from '../../assets/images/ru-void.webp'
-import xUi from '../../assets/images/ru-x.webp'
-import lmUi from '../../assets/images/ru-lm.webp'
-import integrationUi from '../../assets/images/ru-1c.webp'
-import storiesUi from '../../assets/images/ru-sb.webp'
+import voidUiRu from '../../assets/images/ru-void.webp'
+import xUiRu from '../../assets/images/ru-x.webp'
+import lmUiRu from '../../assets/images/ru-lm.webp'
+import integrationUiRu from '../../assets/images/ru-1c.webp'
+import storiesUiRu from '../../assets/images/ru-sb.webp'
+import voidUiEn from '../../assets/images/en-void.webp'
+import xUiEn from '../../assets/images/en-x.webp'
+import lmUiEn from '../../assets/images/en-lm.webp'
+import integrationUiEn from '../../assets/images/en-1c.webp'
+import storiesUiEn from '../../assets/images/en-sb.webp'
 import avatarImage from '../../assets/images/avatar.webp'
 
 const telegram = 'https://t.me/Evillazy'
@@ -24,11 +29,11 @@ const jobDates: { start: MonthStamp; end?: MonthStamp }[] = [
 ]
 
 const projectMedia = [
-  { slug: 'void', image: voidImage, ui: voidUi },
-  { slug: 'x', image: xImage, ui: xUi, size: 'narrow' as const },
-  { slug: 'lm', image: lmImage, ui: lmUi, uiRounded: true, size: 'narrow' as const },
-  { slug: '1c', image: integrationImage, ui: integrationUi },
-  { slug: 'stories', image: storiesImage, ui: storiesUi },
+  { slug: 'void', image: voidImage, ui: { ru: voidUiRu, en: voidUiEn } },
+  { slug: 'x', image: xImage, ui: { ru: xUiRu, en: xUiEn }, size: 'narrow' as const },
+  { slug: 'lm', image: lmImage, ui: { ru: lmUiRu, en: lmUiEn }, uiRounded: true, size: 'narrow' as const },
+  { slug: '1c', image: integrationImage, ui: { ru: integrationUiRu, en: integrationUiEn } },
+  { slug: 'stories', image: storiesImage, ui: { ru: storiesUiRu, en: storiesUiEn } },
 ]
 
 export const header = {
@@ -41,7 +46,7 @@ export function buildContent(dictionary: Dictionary, locale: Locale) {
   return {
     tabs: dictionary.tabs,
     labels: dictionary.detail,
-    projects: projectMedia.map((media, index) => ({ ...media, ...dictionary.projects[index], action: dictionary.projectAction })),
+    projects: projectMedia.map((media, index) => ({ ...media, ui: media.ui[locale], ...dictionary.projects[index], action: dictionary.projectAction })),
     experience: { ...dictionary.experience, total, jobs: jobDates.map((dates, index) => ({ ...dates, ...dictionary.experience.jobs[index] })) },
     contacts: [
       { icon: 'telegram' as const, title: dictionary.contacts.telegram, value: 't.me/Evillazy', href: telegram },

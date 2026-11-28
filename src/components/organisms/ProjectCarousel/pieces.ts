@@ -1,5 +1,5 @@
 import type { MeshBasicMaterial, WebGLRenderer } from 'three'
-import { createCardPainter, type CardPainter } from './rasterize'
+import { createCardPainter, decodeImages, type CardPainter } from './rasterize'
 import { pixelRatio, readToken } from '../../../lib/tokens'
 import { CURL } from './config'
 import type { Geometry, Gl, Piece } from './types'
@@ -94,6 +94,8 @@ export function paintPieces(context: Gl, hovers: number[], reveals: number[]) {
 }
 
 export async function rebuildPieces(context: Gl, elements: HTMLElement[], ratio: number, geometry: Geometry, isCancelled: () => boolean) {
+  await decodeImages(elements)
+  if (isCancelled()) return false
   const painters = await rasterizeAll(elements, ratio, isCancelled)
   if (isCancelled() || painters.length !== elements.length) return false
   disposePieces(context)
