@@ -100,7 +100,7 @@
   --stagger: 40ms;
   --reveal-distance: 20px;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --scroll-smooth: 160ms;
+  --scroll-smooth: 100ms;
   --scale-press-card: 0.985;
   --scale-hover-image: 1.03;
 

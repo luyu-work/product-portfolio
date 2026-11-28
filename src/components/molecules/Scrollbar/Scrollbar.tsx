@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import { readToken } from '../../../lib/tokens'
 import styles from './Scrollbar.module.css'
 
-type Metrics = { thumb: number; top: number; ratio: number }
+type Metrics = { thumb: number; inset: number; track: number; scrollable: number; ratio: number }
 
 type DragState = { startY: number; startScroll: number; ratio: number }
 
@@ -15,27 +15,37 @@ function measure(): Metrics | null {
   const thumb = Math.max((viewport / total) * length, readToken('--size-scrollbar-min-thumb'))
   const track = length - thumb
   const scrollable = total - viewport
-  return { thumb, top: inset + (window.scrollY / scrollable) * track, ratio: scrollable / track }
+  return { thumb, inset, track, scrollable, ratio: scrollable / track }
 }
 
 export function Scrollbar() {
   const [metrics, setMetrics] = useState<Metrics | null>(null)
+  const hit = useRef<HTMLDivElement>(null)
   const drag = useRef<DragState | null>(null)
 
   useEffect(() => {
     const update = () => setMetrics(measure())
     update()
-    window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
     const observer = new ResizeObserver(update)
     observer.observe(document.documentElement)
     observer.observe(document.body)
     return () => {
-      window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       observer.disconnect()
     }
   }, [])
+
+  useEffect(() => {
+    if (!metrics) return
+    const place = () => {
+      const top = metrics.inset + (Math.min(window.scrollY, metrics.scrollable) / metrics.scrollable) * metrics.track
+      hit.current?.style.setProperty('--thumb-top', `${top}px`)
+    }
+    place()
+    window.addEventListener('scroll', place, { passive: true })
+    return () => window.removeEventListener('scroll', place)
+  }, [metrics])
 
   if (!metrics) return null
 
@@ -52,12 +62,12 @@ export function Scrollbar() {
     drag.current = null
   }
 
-  const style = { '--thumb-height': `${metrics.thumb}px`, '--thumb-top': `${metrics.top}px` } as CSSProperties
-
   return (
-    <div className={styles.scrollbar} style={style} aria-hidden="true">
+    <div className={styles.scrollbar} aria-hidden="true">
       <div
+        ref={hit}
         className={styles.hit}
+        style={{ '--thumb-height': `${metrics.thumb}px` } as CSSProperties}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
