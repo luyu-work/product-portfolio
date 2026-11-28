@@ -1,4 +1,5 @@
 import type { Dictionary } from '../types'
+import { integration } from '../cases/integration.en'
 import { stories } from '../cases/stories.en'
 
 export const en: Dictionary = {
@@ -15,7 +16,7 @@ export const en: Dictionary = {
   carousel: { prev: 'Previous', next: 'Next' },
   header: { languageLabel: 'Change language', back: 'Back', cv: 'Download CV' },
   projectAction: 'Read about the project',
-  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close' },
+  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close', play: 'Play', pause: 'Pause', seek: 'Seek' },
   projects: [
     {
       title: 'Void',
@@ -23,7 +24,7 @@ export const en: Dictionary = {
     },
     { title: 'X', description: 'A mobile app for sending fiat money and crypto' },
     { title: 'LM', description: 'P2P messenger for blockages and weak networks' },
-    { title: '1C integration', description: 'Contracts, invoices and payments in one window. The module reminds you of deadlines' },
+    { title: '1C integration', description: 'Contracts, invoices and payments in one window. The module reminds you of deadlines', study: integration },
     { title: 'Stories builder', description: 'App that lets managers build promo stories without involving developers', study: stories },
   ],
   experience: {

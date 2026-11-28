@@ -32,6 +32,9 @@
 .backdrop {
   background: var(--color-surface-viewer-image);
 }
+.controls {
+  position: absolute;
+}
 .close {
   position: absolute;
   top: var(--space-viewer-close);
@@ -75,6 +78,7 @@
     border-radius var(--duration-viewer) var(--ease-smooth);
 }
 .settling .overlay,
-.settling .close {
+.settling .close,
+.settling .controls {
   transition: opacity var(--duration-viewer) var(--ease-smooth);
 }

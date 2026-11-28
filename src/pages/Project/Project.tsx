@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getSmoothScroll, useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { useI18n } from '../../i18n/useI18n'
-import { caseImage } from '../../lib/caseImages'
+import { caseMedia, type MediaKind } from '../../lib/caseMedia'
 import { easeInOutCubic } from '../../lib/easing'
 import { goBack, projectPath, replace } from '../../lib/router'
 import { projectMemory } from '../../lib/projectMemory'
@@ -48,7 +48,7 @@ export function ProjectPage({ slug }: ProjectPageProps) {
   if (!project) return null
 
   const { study } = project
-  const resolve = (image: string) => caseImage(slug, image, locale)
+  const resolve = (name: string, kind?: MediaKind) => caseMedia(slug, name, locale, kind)
   const next = projects[(index + 1) % projects.length]
   const cover = study ? { background: resolve(study.cover), screen: resolve(study.screen) } : { background: project.image }
 
@@ -56,7 +56,7 @@ export function ProjectPage({ slug }: ProjectPageProps) {
     <Page resumed={resumed} aside={<Scrollbar />}>
       <Header languageLabel={languageLabel} cv={header.cv} telegram={header.telegram} back={{ label: back, onClick: goBack }} />
       <article className={styles.case}>
-        <CaseHero title={project.title} description={project.description} cover={cover} story={study?.story} />
+        <CaseHero title={study?.title ?? project.title} description={project.description} cover={cover} story={study?.story} />
         {study?.sections.map((section) => (
           <CaseSection key={section.title} {...section} resolve={resolve} />
         ))}

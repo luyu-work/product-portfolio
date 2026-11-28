@@ -1,0 +1,54 @@
+.trigger {
+  display: block;
+  cursor: zoom-in;
+}
+.trigger:focus:not(:focus-visible) {
+  outline: none;
+}
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  -webkit-user-drag: none;
+}
+.video {
+  position: relative;
+  cursor: pointer;
+}
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  isolation: isolate;
+  width: var(--size-viewer-close);
+  height: var(--size-viewer-close);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-viewer-close);
+  color: var(--color-viewer-close);
+  translate: -50% -50%;
+  transition: scale var(--duration-press) var(--ease-smooth);
+}
+.video:active .play {
+  scale: var(--scale-video-play-pressed);
+}
+.play::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface-video-play-hover);
+  opacity: 0;
+  transition:
+    opacity var(--duration-hover) var(--ease-smooth),
+    background-color var(--duration-hover) var(--ease-smooth);
+}
+.video:hover .play::before {
+  opacity: 1;
+}
+.video:active .play::before {
+  background: var(--color-surface-video-play-pressed);
+  opacity: 1;
+  transition-duration: var(--duration-press);
+}

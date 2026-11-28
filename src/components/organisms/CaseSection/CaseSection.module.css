@@ -24,10 +24,12 @@
 .block:last-child {
   padding-bottom: var(--space-20);
 }
-.image {
+.image,
+.video {
   padding: var(--space-0) var(--space-4);
 }
-.image:last-child {
+.image:last-child,
+.video:last-child {
   padding-bottom: var(--space-4);
 }
 .image:has(+ .text) {

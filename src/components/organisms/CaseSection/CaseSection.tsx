@@ -1,12 +1,14 @@
 import type { CaseBlock, CaseSection as Section } from '../../../i18n/types'
 import { useInView } from '../../../hooks/useInView'
+import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
 import { Text } from '../../atoms/Text/Text'
 import { CaseImage } from '../../molecules/CaseImage/CaseImage'
 import { CaseNotes } from '../../molecules/CaseNotes/CaseNotes'
+import { CaseVideo } from '../../molecules/CaseVideo/CaseVideo'
 import styles from './CaseSection.module.css'
 
-type CaseSectionProps = Section & { resolve: (image: string) => string }
+type CaseSectionProps = Section & { resolve: (name: string, kind?: MediaKind) => string }
 
 function Paragraphs({ text }: { text: string[] }) {
   return text.map((paragraph) => (
@@ -18,7 +20,8 @@ function Paragraphs({ text }: { text: string[] }) {
 
 function Block({ block, title, resolve }: { block: CaseBlock; title: string; resolve: CaseSectionProps['resolve'] }) {
   if (block.type === 'text') return <Paragraphs text={block.text} />
-  if (block.type === 'notes') return <CaseNotes notes={block.notes} />
+  if (block.type === 'notes') return <CaseNotes notes={block.notes} variant={block.variant} />
+  if (block.type === 'video') return <CaseVideo src={resolve(block.video, 'video')} poster={resolve(block.video)} label={title} />
   return <CaseImage src={resolve(block.image)} alt={title} variant={block.variant} />
 }
 

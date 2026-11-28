@@ -6,6 +6,9 @@
   padding: var(--space-0);
   list-style: none;
 }
+.list {
+  grid-template-columns: 1fr;
+}
 .note {
   display: flex;
   align-items: center;

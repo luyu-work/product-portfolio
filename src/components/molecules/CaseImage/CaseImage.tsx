@@ -1,12 +1,12 @@
 import { cx } from '../../../lib/cx'
-import { ZoomImage } from '../ZoomImage/ZoomImage'
+import { ZoomMedia } from '../ZoomMedia/ZoomMedia'
 import styles from './CaseImage.module.css'
 
 type CaseImageProps = { src: string; alt: string; variant?: 'chart' }
 
 export function CaseImage({ src, alt, variant }: CaseImageProps) {
   return (
-    <ZoomImage
+    <ZoomMedia
       src={src}
       alt={alt}
       className={cx(styles.frame, variant && styles[variant])}

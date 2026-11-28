@@ -4,6 +4,7 @@
   --white-100: #ffffff;
   --white-80: #ffffffcc;
   --white-40: #ffffff66;
+  --white-20: #ffffff33;
   --white-12: #ffffff1f;
   --white-8: #ffffff14;
   --white-4: #ffffff0a;
@@ -47,6 +48,11 @@
   --color-surface-viewer-image: color-mix(in srgb, var(--white-100) 4%, var(--night));
   --color-surface-viewer-close: var(--night);
   --color-viewer-close: var(--white-100);
+  --color-viewer-time: var(--white-40);
+  --color-surface-video-play-hover: var(--white-20);
+  --color-surface-video-play-pressed: var(--white-12);
+  --color-viewer-track: var(--white-12);
+  --color-viewer-progress: var(--white-80);
 
   --font-sans: 'Onest Variable', sans-serif;
   --font-weight-regular: 400;
@@ -136,6 +142,22 @@
   --ratio-media: 79 / 45;
   --size-case-chart: 698px;
   --opacity-case-image: 0.92;
+  --ratio-case-video: 792 / 495;
+  --video-preload-margin: 400px;
+  --video-poster-time: 2000ms;
+  --viewer-video-wait: 800ms;
+  --scale-video-play-pressed: 0.94;
+  --size-viewer-controls: 32px;
+  --space-viewer-controls: var(--space-8);
+  --space-viewer-controls-side: var(--space-16);
+  --size-viewer-controls-max: 600px;
+  --scale-viewer-fade: 0.96;
+  --size-viewer-track: 4px;
+  --size-viewer-thumb: 10px;
+  --size-viewer-thumb-grow: 1px;
+  --delay-viewer-controls: 1000ms;
+  --duration-viewer-controls: var(--duration-reveal);
+  --viewer-seek-step: 5000ms;
   --radius-case-image: var(--radius-16);
   --reveal-margin: -10%;
   --reveal-margin-edge: 0px;

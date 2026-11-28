@@ -4,12 +4,27 @@ import { wheelUnit } from '../../../lib/wheel'
 import { clampZoom, fit, readFrame, toLayer, zoomAt, type Point, type Zoom } from './geometry'
 import { buildMotion, poseTransform, zoomTransform, type Pose, type Rect, type Segment, type Shot } from './motion'
 
-export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement }
-type ViewerOptions = { source: HTMLImageElement; dim: boolean; settling: string; onClosed: () => void }
+export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement; controls?: HTMLElement | null }
+type ViewerOptions = {
+  source: HTMLElement
+  natural: { width: number; height: number }
+  dim: boolean
+  settling: string
+  entrance?: 'flight' | 'fade'
+  onOpened?: () => void
+  onClosing?: () => Promise<void> | void
+  onClosed: () => void
+}
 type Mode = 'idle' | 'tap' | 'swipe' | 'pan' | 'pinch' | 'ignore'
 type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number }
 
 const IDENTITY: Zoom = { s: 1, x: 0, y: 0 }
+const WARM_FRAMES = 2
+
+function afterFrames(count: number, callback: () => void) {
+  if (count === 0) return callback()
+  requestAnimationFrame(() => afterFrames(count - 1, callback))
+}
 
 function readSettings() {
   return {
@@ -33,12 +48,16 @@ function readSettings() {
     doubleTap: readToken('--viewer-double-tap'),
     doubleTapDistance: readToken('--viewer-double-tap-distance'),
     wheel: readToken('--viewer-wheel-zoom'),
+    controlsHeight: readToken('--size-viewer-controls'),
+    controlsGap: readToken('--space-viewer-controls'),
+    controlsSide: readToken('--space-viewer-controls-side'),
+    controlsMax: readToken('--size-viewer-controls-max'),
+    fadeScale: readToken('--scale-viewer-fade'),
   }
 }
 
-export function createViewer(el: ViewerElements, { source, dim, settling, onClosed }: ViewerOptions) {
+export function createViewer(el: ViewerElements, { source, natural, dim, settling, entrance = 'flight', onOpened, onClosing, onClosed }: ViewerOptions) {
   const settings = readSettings()
-  const natural = { width: source.naturalWidth, height: source.naturalHeight }
   const brightness = dim ? settings.dim : 1
   const radius = settings.radius
   const ease = parseBezier(settings.easing)
@@ -64,6 +83,20 @@ export function createViewer(el: ViewerElements, { source, dim, settling, onClos
   const pointOf = (event: { clientX: number; clientY: number }) => toLayer(frame, event.clientX, event.clientY)
   const limit = (s: number) => Math.min(Math.max(s, 1), settings.max)
   const fadeOf = () => String(1 - Math.min(Math.abs(drag) / settings.fade, 1))
+  const chrome = [el.close, ...(el.controls ? [el.controls] : [])]
+
+  function placeControls() {
+    if (!el.controls) return
+    const { inset, controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max } = settings
+    const below = inset > height
+    const bottom = box.top + box.height
+    const width = Math.min(max, frame.width - side * 2)
+    Object.assign(el.controls.style, {
+      left: `${box.left + (box.width - width) / 2}px`,
+      top: `${below ? bottom + (inset - height) / 2 : bottom - height - gap}px`,
+      width: `${width}px`,
+    })
+  }
 
   function layout() {
     frame = readFrame()
@@ -75,13 +108,16 @@ export function createViewer(el: ViewerElements, { source, dim, settling, onClos
     })
     el.image.style.filter = `brightness(${brightness})`
     Object.assign(el.stage.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
+    placeControls()
   }
 
   function paint() {
     el.image.style.transform = zoomTransform(zoom)
     el.image.style.borderRadius = `${radius / zoom.s}px`
     el.stage.style.transform = poseTransform({ x: 0, y: drag, k: 1 })
-    el.overlay.style.opacity = el.close.style.opacity = fadeOf()
+    const fade = fadeOf()
+    el.overlay.style.opacity = fade
+    chrome.forEach((element) => (element.style.opacity = fade))
   }
 
   function settle(change: () => void) {
@@ -141,33 +177,61 @@ export function createViewer(el: ViewerElements, { source, dim, settling, onClos
     if (opening) return [{ ...drop, from: page, to: center }, { ...main, from: center, to: view }]
     return [{ ...main, from: view, to: center }, { ...drop, from: center, to: dropped }, { ...pop, ease: popEase, from: dropped, to: page }]
   }
-  function play(segments: Segment[]) {
+  function fadeIn() {
+    const s = settings.fadeScale
+    const shrunk = poseTransform({ x: (box.width * (1 - s)) / 2, y: (box.height * (1 - s)) / 2, k: s })
+    const timing = { duration: settings.duration, easing: settings.easing, fill: 'both' as const }
+    const appear = [{ opacity: 0 }, { opacity: 1 }]
+    return [
+      el.stage.animate([{ opacity: 0, transform: shrunk }, { opacity: 1, transform: poseTransform({ x: 0, y: 0, k: 1 }) }], timing),
+      el.overlay.animate(appear, timing),
+      ...chrome.map((element) => element.animate(appear, timing)),
+    ]
+  }
+
+  function flight(segments: Segment[]) {
     const motion = buildMotion(segments, box)
     const timing = { duration: motion.duration, fill: 'both' as const }
-    const animations = [
+    return [
       el.stage.animate(motion.stage, timing),
       el.image.animate(motion.image, timing),
       el.overlay.animate(motion.fade, timing),
-      el.close.animate(motion.fade, timing),
+      ...chrome.map((element) => element.animate(motion.fade, timing)),
     ]
+  }
+
+  function play(animations: Animation[], warm = false) {
+    if (warm) {
+      animations.forEach((animation) => animation.pause())
+      afterFrames(WARM_FRAMES, () => animations.forEach((animation) => animation.play()))
+    }
     return Promise.all(animations.map((animation) => animation.finished)).then(() => animations)
   }
 
   function open() {
     layout()
     paint()
-    source.style.visibility = 'hidden'
-    play(path(true))
-      .then((animations) => animations.forEach((animation) => animation.cancel()))
+    const fade = entrance === 'fade'
+    if (!fade) source.style.visibility = 'hidden'
+    play(fade ? fadeIn() : flight(path(true)), true)
+      .then((animations) => {
+        if (closing) return
+        animations.forEach((animation) => animation.cancel())
+        source.style.visibility = 'hidden'
+        onOpened?.()
+      })
       .catch(() => {})
   }
 
   function close() {
     if (closing) return
     closing = true
+    const revealed = onClosing?.()
+    source.style.visibility = 'hidden'
     el.layer.classList.remove(settling)
     el.layer.style.pointerEvents = 'none'
-    play(path(false))
+    play(flight(path(false)))
+      .then(() => revealed)
       .then(() => {
         el.layer.style.visibility = 'hidden'
         source.style.visibility = ''
@@ -218,7 +282,8 @@ export function createViewer(el: ViewerElements, { source, dim, settling, onClos
   }
 
   function onPointerDown(event: PointerEvent) {
-    if (closing || (event.target as Element).closest('button')) return
+    const target = event.target as Element
+    if (closing || target.closest('button') || el.controls?.contains(target)) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
     try {
       el.layer.setPointerCapture(event.pointerId)
@@ -298,7 +363,10 @@ export function createViewer(el: ViewerElements, { source, dim, settling, onClos
     if (event.key === 'Escape') close()
     if (event.key === 'Tab') {
       event.preventDefault()
-      el.close.focus()
+      const focusable = [...el.layer.querySelectorAll<HTMLElement>('button, input')]
+      const index = focusable.indexOf(document.activeElement as HTMLElement)
+      const step = event.shiftKey ? -1 : 1
+      focusable[(index + step + focusable.length) % focusable.length]?.focus()
     }
   }
 
