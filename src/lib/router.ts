@@ -28,7 +28,7 @@ export function navigate(path: string) {
 }
 
 export function replace(path: string) {
-  history.replaceState({ app: true }, '', path)
+  history.replaceState(history.state, '', path)
   notify()
 }
 

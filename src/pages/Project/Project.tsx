@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { getSmoothScroll, useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { useI18n } from '../../i18n/useI18n'
 import { caseImage } from '../../lib/caseImages'
-import { goBack, navigate, projectPath, replace } from '../../lib/router'
+import { easeInOutCubic } from '../../lib/easing'
+import { goBack, projectPath, replace } from '../../lib/router'
 import { projectMemory } from '../../lib/projectMemory'
 import { readToken } from '../../lib/tokens'
 import { Scrollbar } from '../../components/molecules/Scrollbar/Scrollbar'
@@ -16,7 +17,8 @@ import styles from './Project.module.css'
 
 type ProjectPageProps = { slug: string }
 
-const scrollTop = () => getSmoothScroll()?.scrollTo(0, { duration: readToken('--duration-scroll-top') / 1000 })
+const scrollTop = () =>
+  getSmoothScroll()?.scrollTo(0, { duration: readToken('--duration-scroll-top') / 1000, easing: easeInOutCubic })
 
 export function ProjectPage({ slug }: ProjectPageProps) {
   useSmoothScroll()
@@ -62,7 +64,7 @@ export function ProjectPage({ slug }: ProjectPageProps) {
       <CaseFooter
         back={{ label: back, onClick: goBack }}
         top={{ label: dictionary.study.top, onClick: scrollTop }}
-        next={{ label: dictionary.study.next, onClick: () => navigate(projectPath(next.slug)) }}
+        next={{ label: dictionary.study.next, onClick: () => replace(projectPath(next.slug)) }}
       />
     </Page>
   )

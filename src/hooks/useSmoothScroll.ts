@@ -12,7 +12,7 @@ const isMac = () => /mac/i.test((navigator as Navigator & { userAgentData?: { pl
 
 export function useSmoothScroll() {
   useEffect(() => {
-    const lenis = new Lenis({ smoothWheel: false, autoRaf: true })
+    const lenis = new Lenis({ smoothWheel: false, autoRaf: true, respectReducedMotion: false })
     instance = lenis
     if (isMac()) {
       return () => {
