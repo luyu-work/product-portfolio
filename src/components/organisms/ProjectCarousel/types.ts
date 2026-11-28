@@ -32,7 +32,7 @@ export type Piece = {
 }
 
 export type Gl = {
-  three: typeof import('three')
+  three: typeof import('./three')
   renderer: WebGLRenderer
   camera: PerspectiveCamera
   scene: Scene

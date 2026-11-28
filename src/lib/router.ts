@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const listeners = new Set<() => void>()
 const scrolls = new Map<string, number>()
 
 const notify = () => listeners.forEach((listener) => listener())
+const current = () => location.pathname.slice(BASE.length) || '/'
+const full = (path: string) => `${BASE}${path}`
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
@@ -14,7 +17,7 @@ function subscribe(listener: () => void) {
   }
 }
 
-export const usePath = () => useSyncExternalStore(subscribe, () => location.pathname)
+export const usePath = () => useSyncExternalStore(subscribe, current)
 
 export const projectPath = (slug: string) => `/projects/${slug}`
 export const matchProject = (path: string) => /^\/projects\/([\w-]+)\/?$/.exec(path)?.[1] ?? null
@@ -22,13 +25,13 @@ export const matchProject = (path: string) => /^\/projects\/([\w-]+)\/?$/.exec(p
 export const savedScroll = (path: string) => scrolls.get(path) ?? 0
 
 export function navigate(path: string) {
-  scrolls.set(location.pathname, window.scrollY)
-  history.pushState({ app: true }, '', path)
+  scrolls.set(current(), window.scrollY)
+  history.pushState({ app: true }, '', full(path))
   notify()
 }
 
 export function replace(path: string) {
-  history.replaceState(history.state, '', path)
+  history.replaceState(history.state, '', full(path))
   notify()
 }
 

@@ -282,9 +282,7 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
     if (event.pointerType === 'mouse' && event.button !== 0) return
     try {
       el.layer.setPointerCapture(event.pointerId)
-    } catch {
-      // the pointer is already gone, keep tracking without capture
-    }
+    } catch {}
     pointers.set(event.pointerId, pointOf(event))
     if (pointers.size > 1) tainted = true
     else downTarget = event.target

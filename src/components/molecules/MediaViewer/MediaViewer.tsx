@@ -35,7 +35,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
   const viewer = useRef<Viewer | null>(null)
   const closed = useRef(onClosed)
   const capture = useRef(onCapture)
-  const [opened, setOpened] = useState(false)
+  const [surface, setSurface] = useState<HTMLElement | null>(null)
   const mediaClass = cx(styles.image, backdrop && styles.backdrop)
 
   useLayoutEffect(() => {
@@ -69,7 +69,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       settling: styles.settling,
       onOpened: () => {
         if (!active || !video) return
-        setOpened(true)
+        setSurface(elements.layer)
         video.play().catch(() => {})
       },
       onClosing: () => {
@@ -99,7 +99,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       </div>
       {video && (
         <div ref={controls} className={styles.controls}>
-          {opened && layer.current && <VideoControls video={video} surface={layer.current} />}
+          {surface && <VideoControls video={video} surface={surface} />}
         </div>
       )}
       <button ref={close} className={styles.close} type="button" aria-label={dictionary.study.close} onClick={() => viewer.current?.close()}>

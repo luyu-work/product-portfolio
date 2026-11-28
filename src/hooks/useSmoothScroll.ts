@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
-import { readToken } from '../lib/tokens'
+import { readSeconds, toSeconds } from '../lib/tokens'
 import { wheelUnit } from '../lib/wheel'
 
 const REST = 0.05
@@ -21,7 +21,7 @@ export function useSmoothScroll() {
       }
     }
 
-    const smoothTime = readToken('--scroll-smooth') / 1000
+    const smoothTime = readSeconds('--scroll-smooth')
     let limit = 0
     let target = 0
     let position = 0
@@ -37,7 +37,7 @@ export function useSmoothScroll() {
     measure()
 
     const tick = (time: number) => {
-      const dt = Math.min((time - (last || time)) / 1000, 0.05)
+      const dt = Math.min(toSeconds(time - (last || time)), 0.05)
       last = time
       const omega = 2 / smoothTime
       const x = omega * dt

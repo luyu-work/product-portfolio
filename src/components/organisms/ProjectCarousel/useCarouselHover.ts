@@ -1,5 +1,6 @@
 import { useRef, type MutableRefObject } from 'react'
 import gsap from 'gsap'
+import { toSeconds } from '../../../lib/tokens'
 import { HOVER } from './config'
 import styles from './ProjectCarousel.module.css'
 import type { DragState, Geometry, Runtime } from './types'
@@ -35,11 +36,11 @@ export function useCarouselHover(
     const total = gl.current?.pieces[card]?.painter.revealDuration ?? 0
     start(card)
       .to(hovers.current, { [card]: 1, duration: HOVER.shrink, ease: HOVER.ease }, 0)
-      .to(reveals.current, { [card]: total, duration: total / 1000, ease: 'none' }, HOVER.textDelay)
+      .to(reveals.current, { [card]: total, duration: toSeconds(total), ease: 'none' }, HOVER.textDelay)
   }
 
   const hide = (card: number) => {
-    const left = (reveals.current[card] ?? 0) / 1000 / HOVER.hideSpeed
+    const left = toSeconds(reveals.current[card] ?? 0) / HOVER.hideSpeed
     start(card)
       .to(reveals.current, { [card]: 0, duration: left, ease: 'none' }, 0)
       .to(hovers.current, { [card]: 0, duration: HOVER.back / HOVER.hideSpeed, ease: HOVER.hideEase }, left * HOVER.backAfter)

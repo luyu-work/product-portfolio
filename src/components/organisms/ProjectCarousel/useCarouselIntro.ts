@@ -75,7 +75,7 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: b
           else window.setTimeout(resolve, FRAME_MS)
         })
 
-      const loading = Promise.all([import('three'), decodeImages(cardEls.current)])
+      const loading = Promise.all([import('./three'), decodeImages(cardEls.current)])
       await document.fonts.ready
       if (!resumed) await Promise.race([new Promise((resolve) => window.setTimeout(resolve, PAGE_INTRO_MS)), arrived])
       if (cancelled) return

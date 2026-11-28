@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { useI18n } from '../../../i18n/useI18n'
 import { cx } from '../../../lib/cx'
-import { readToken } from '../../../lib/tokens'
+import { readSeconds, readToken } from '../../../lib/tokens'
 import { Icon } from '../../atoms/Icon/Icon'
 import { Text } from '../../atoms/Text/Text'
 import styles from './VideoControls.module.css'
 
 type VideoControlsProps = { video: HTMLVideoElement; surface: HTMLElement }
 
-const SECONDS = 1000
 const format = (seconds: number) => {
   const whole = Math.floor(seconds)
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
@@ -129,7 +128,7 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
   }
 
   const onSeekKey = (event: KeyboardEvent<HTMLInputElement>) => {
-    const step = readToken('--viewer-seek-step') / SECONDS
+    const step = readSeconds('--viewer-seek-step')
     const direction = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key]
     if (!direction) return
     event.preventDefault()

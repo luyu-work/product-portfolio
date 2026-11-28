@@ -12,7 +12,7 @@ import { decodeImages } from '../../../lib/decode'
 import { whenIdle } from '../../../lib/idle'
 import { navigate, projectPath } from '../../../lib/router'
 import { loadProjectPage } from '../../../pages/Project/load'
-import { readToken } from '../../../lib/tokens'
+import { readSeconds, readToken } from '../../../lib/tokens'
 import { cx } from '../../../lib/cx'
 import styles from './ProjectsSection.module.css'
 
@@ -68,7 +68,7 @@ export function ProjectsSection({ tabs, projects, experience, contacts }: Projec
     if (!smooth || jump <= 1 || !page) return
     const scroll = getSmoothScroll()
     scroll?.scrollTo(window.scrollY, { immediate: true, force: true })
-    const duration = readToken('--duration-height') / 1000
+    const duration = readSeconds('--duration-height')
     scroll?.stop()
     gsap.fromTo(
       page,

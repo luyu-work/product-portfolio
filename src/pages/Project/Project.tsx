@@ -5,7 +5,7 @@ import { caseMedia, type MediaKind } from '../../lib/caseMedia'
 import { easeInOutCubic } from '../../lib/easing'
 import { goBack, projectPath, replace } from '../../lib/router'
 import { projectMemory } from '../../lib/projectMemory'
-import { readToken } from '../../lib/tokens'
+import { readSeconds } from '../../lib/tokens'
 import { Scrollbar } from '../../components/molecules/Scrollbar/Scrollbar'
 import { CaseFooter } from '../../components/organisms/CaseFooter/CaseFooter'
 import { CaseHero } from '../../components/organisms/CaseHero/CaseHero'
@@ -18,7 +18,7 @@ import styles from './Project.module.css'
 type ProjectPageProps = { slug: string }
 
 const scrollTop = () =>
-  getSmoothScroll()?.scrollTo(0, { duration: readToken('--duration-scroll-top') / 1000, easing: easeInOutCubic })
+  getSmoothScroll()?.scrollTo(0, { duration: readSeconds('--duration-scroll-top'), easing: easeInOutCubic })
 
 export function ProjectPage({ slug }: ProjectPageProps) {
   useSmoothScroll()

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent, type RefObje
 import { useI18n } from '../../../i18n/useI18n'
 import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
-import { readText, readToken } from '../../../lib/tokens'
+import { readSeconds, readText, readToken } from '../../../lib/tokens'
 import { Icon } from '../../atoms/Icon/Icon'
 import { MediaViewer, type MediaSize } from '../MediaViewer/MediaViewer'
 import styles from './ZoomMedia.module.css'
@@ -19,7 +19,6 @@ type ZoomMediaProps = {
 }
 type Opened = { source: HTMLElement; natural: MediaSize; keyboard: boolean }
 
-const SECONDS = 1000
 
 function createPlayer(src: string, poster?: string) {
   const video = document.createElement('video')
@@ -29,7 +28,7 @@ function createPlayer(src: string, poster?: string) {
   video.preload = 'metadata'
   if (poster) video.poster = poster
   video.src = src
-  video.currentTime = readToken('--video-poster-time') / SECONDS
+  video.currentTime = readSeconds('--video-poster-time')
   return video
 }
 
@@ -79,7 +78,7 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
   const still = useRef<HTMLSpanElement>(null)
   const frame = useRef<HTMLCanvasElement>(null)
   const [opened, setOpened] = useState<Opened | null>(null)
-  const [captured, setCaptured] = useState(false)
+  const [captured, setCaptured] = useState<string | null>(null)
   const keyboard = opened?.keyboard ?? false
   const isVideo = kind === 'video'
   const size = readToken('--size-viewer-close')
@@ -87,7 +86,6 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
   const preload = useCallback(() => player.get(), [player])
 
   useNearViewport(still, isVideo, preload)
-  useEffect(() => setCaptured(false), [src])
 
   const open = (event: MouseEvent) => {
     const keyboard = event.detail === 0
@@ -107,8 +105,8 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
     canvas.height = video.videoHeight
     context.clearRect(0, 0, canvas.width, canvas.height)
     context.drawImage(video, 0, 0)
-    setCaptured(true)
-  }, [])
+    setCaptured(src)
+  }, [src])
 
   const closed = useCallback(() => {
     setOpened(null)
@@ -129,8 +127,8 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
         {isVideo ? (
           <>
             <span ref={still} className={cx(styles.still, dim && styles.dim)}>
-              <img ref={image} className={styles.media} src={poster} alt="" draggable={false} decoding="async" />
-              <canvas ref={frame} className={cx(styles.frame, !captured && styles.empty)} aria-hidden="true" />
+              <img ref={image} className={styles.media} src={poster} alt="" draggable={false} loading="lazy" decoding="async" />
+              <canvas ref={frame} className={cx(styles.frame, captured !== src && styles.empty)} aria-hidden="true" />
             </span>
             <span className={cx(styles.play, opened && styles.away)}>
               <Icon name="play" frame={{ width: size, height: size }} />
