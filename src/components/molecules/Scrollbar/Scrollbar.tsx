@@ -22,6 +22,12 @@ export function Scrollbar() {
   const [metrics, setMetrics] = useState<Metrics | null>(null)
   const hit = useRef<HTMLDivElement>(null)
   const drag = useRef<DragState | null>(null)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(true), readToken('--delay-scrollbar'))
+    return () => clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     const update = () => setMetrics(measure())
@@ -37,7 +43,7 @@ export function Scrollbar() {
   }, [])
 
   useEffect(() => {
-    if (!metrics) return
+    if (!metrics || !ready) return
     const place = () => {
       const top = metrics.inset + (Math.min(window.scrollY, metrics.scrollable) / metrics.scrollable) * metrics.track
       hit.current?.style.setProperty('--thumb-top', `${top}px`)
@@ -45,9 +51,9 @@ export function Scrollbar() {
     place()
     window.addEventListener('scroll', place, { passive: true })
     return () => window.removeEventListener('scroll', place)
-  }, [metrics])
+  }, [metrics, ready])
 
-  if (!metrics) return null
+  if (!metrics || !ready) return null
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId)

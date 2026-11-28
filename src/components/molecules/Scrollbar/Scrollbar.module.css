@@ -6,6 +6,12 @@
   z-index: var(--layer-scrollbar);
   width: var(--size-scrollbar-hit);
   pointer-events: none;
+  animation: appear var(--duration-reveal) var(--ease-smooth) both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 .hit {
   position: absolute;

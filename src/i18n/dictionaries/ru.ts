@@ -15,7 +15,7 @@ export const ru: Dictionary = {
   carousel: { prev: 'Назад', next: 'Вперед' },
   header: { languageLabel: 'Сменить язык', back: 'Назад', cv: 'Скачать CV' },
   projectAction: 'Прочитать о проекте',
-  study: { top: 'Вверх', next: 'След. кейс' },
+  study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть' },
   projects: [
     {
       title: 'Void',

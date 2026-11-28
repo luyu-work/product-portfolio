@@ -1,0 +1,80 @@
+.layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--layer-viewer);
+  overflow: clip;
+  transform-origin: 0 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+}
+.layer:focus {
+  outline: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+.stage {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  -webkit-user-drag: none;
+}
+.backdrop {
+  background: var(--color-surface-viewer-image);
+}
+.close {
+  position: absolute;
+  top: var(--space-viewer-close);
+  right: var(--space-viewer-close);
+  isolation: isolate;
+  width: var(--size-viewer-close);
+  height: var(--size-viewer-close);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-viewer-close);
+  color: var(--color-viewer-close);
+}
+.close::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface-icon-hover);
+  opacity: 0;
+  transition:
+    opacity var(--duration-hover) var(--ease-smooth),
+    background-color var(--duration-hover) var(--ease-smooth);
+}
+.close:hover::before {
+  opacity: 1;
+}
+.close:active::before {
+  background: var(--color-surface-icon-pressed);
+  opacity: 1;
+  transition-duration: var(--duration-press);
+}
+.close:focus:not(:focus-visible) {
+  outline: none;
+}
+.settling .stage {
+  transition: transform var(--duration-viewer) var(--ease-smooth);
+}
+.settling .image {
+  transition:
+    transform var(--duration-viewer) var(--ease-smooth),
+    border-radius var(--duration-viewer) var(--ease-smooth);
+}
+.settling .overlay,
+.settling .close {
+  transition: opacity var(--duration-viewer) var(--ease-smooth);
+}

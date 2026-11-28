@@ -6,9 +6,10 @@ import arrowRight from '../../../assets/icons/arrow-right.svg'
 import arrowUp from '../../../assets/icons/arrow-up.svg'
 import arrowUpRight from '../../../assets/icons/arrow-up-right.svg'
 import gmail from '../../../assets/icons/gmail.svg'
+import close from '../../../assets/icons/close.svg'
 import styles from './Icon.module.css'
 
-const icons = { globe, whatsapp, telegram, arrowLeft, arrowRight, arrowUp, arrowUpRight, gmail }
+const icons = { globe, whatsapp, telegram, arrowLeft, arrowRight, arrowUp, arrowUpRight, gmail, close }
 export type IconName = keyof typeof icons
 const GLYPH = 16
 const LARGE: IconName[] = ['arrowUpRight', 'gmail']

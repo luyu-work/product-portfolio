@@ -15,7 +15,7 @@ export const en: Dictionary = {
   carousel: { prev: 'Previous', next: 'Next' },
   header: { languageLabel: 'Change language', back: 'Back', cv: 'Download CV' },
   projectAction: 'Read about the project',
-  study: { top: 'Top', next: 'Next case' },
+  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close' },
   projects: [
     {
       title: 'Void',

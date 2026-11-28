@@ -1,0 +1,341 @@
+import { parseBezier } from '../../../lib/bezier'
+import { readText, readToken } from '../../../lib/tokens'
+import { wheelUnit } from '../../../lib/wheel'
+import { clampZoom, fit, readFrame, toLayer, zoomAt, type Point, type Zoom } from './geometry'
+import { buildMotion, poseTransform, zoomTransform, type Pose, type Rect, type Segment, type Shot } from './motion'
+
+export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement }
+type ViewerOptions = { source: HTMLImageElement; dim: boolean; settling: string; onClosed: () => void }
+type Mode = 'idle' | 'tap' | 'swipe' | 'pan' | 'pinch' | 'ignore'
+type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number }
+
+const IDENTITY: Zoom = { s: 1, x: 0, y: 0 }
+
+function readSettings() {
+  return {
+    inset: readToken('--space-viewer-inset'),
+    radius: readToken('--radius-case-image'),
+    dim: readToken('--opacity-case-image'),
+    duration: readToken('--duration-viewer'),
+    dropDuration: readToken('--duration-viewer-drop'),
+    popDuration: readToken('--duration-viewer-pop'),
+    popEasing: readText('--ease-viewer-pop'),
+    slotScale: readToken('--scale-viewer-slot'),
+    slotDrop: readToken('--viewer-slot-drop'),
+    easing: readText('--ease-smooth'),
+    max: readToken('--scale-viewer-max'),
+    double: readToken('--scale-viewer-double'),
+    swipe: readToken('--viewer-swipe-distance'),
+    velocity: readToken('--viewer-swipe-velocity'),
+    velocityWindow: readToken('--viewer-velocity-window'),
+    fade: readToken('--viewer-swipe-fade'),
+    slop: readToken('--viewer-slop'),
+    doubleTap: readToken('--viewer-double-tap'),
+    doubleTapDistance: readToken('--viewer-double-tap-distance'),
+    wheel: readToken('--viewer-wheel-zoom'),
+  }
+}
+
+export function createViewer(el: ViewerElements, { source, dim, settling, onClosed }: ViewerOptions) {
+  const settings = readSettings()
+  const natural = { width: source.naturalWidth, height: source.naturalHeight }
+  const brightness = dim ? settings.dim : 1
+  const radius = settings.radius
+  const ease = parseBezier(settings.easing)
+  const popEase = parseBezier(settings.popEasing)
+  const sourceRadius = parseFloat(getComputedStyle(source).borderTopLeftRadius) || 0
+
+  let frame = readFrame()
+  let box = fit(natural, frame, settings.inset)
+  let zoom = IDENTITY
+  let drag = 0
+  let closing = false
+  let settleTimer = 0
+
+  const pointers = new Map<number, Point>()
+  let mode: Mode = 'idle'
+  let tainted = false
+  let start = { point: { x: 0, y: 0 }, zoom: IDENTITY, distance: 1, mid: { x: 0, y: 0 } }
+  let samples: { time: number; y: number }[] = []
+  let lastTap = { time: 0, point: { x: 0, y: 0 } }
+  let downTarget: EventTarget | null = null
+
+  const local = (point: Point): Point => ({ x: point.x - box.left, y: point.y - box.top })
+  const pointOf = (event: { clientX: number; clientY: number }) => toLayer(frame, event.clientX, event.clientY)
+  const limit = (s: number) => Math.min(Math.max(s, 1), settings.max)
+  const fadeOf = () => String(1 - Math.min(Math.abs(drag) / settings.fade, 1))
+
+  function layout() {
+    frame = readFrame()
+    box = fit(natural, frame, settings.inset)
+    Object.assign(el.layer.style, {
+      width: `${frame.width}px`,
+      height: `${frame.height}px`,
+      transform: `translate(${frame.x}px, ${frame.y}px) scale(${1 / frame.scale})`,
+    })
+    el.image.style.filter = `brightness(${brightness})`
+    Object.assign(el.stage.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
+  }
+
+  function paint() {
+    el.image.style.transform = zoomTransform(zoom)
+    el.image.style.borderRadius = `${radius / zoom.s}px`
+    el.stage.style.transform = poseTransform({ x: 0, y: drag, k: 1 })
+    el.overlay.style.opacity = el.close.style.opacity = fadeOf()
+  }
+
+  function settle(change: () => void) {
+    el.layer.classList.add(settling)
+    change()
+    paint()
+    clearTimeout(settleTimer)
+    settleTimer = window.setTimeout(() => el.layer.classList.remove(settling), settings.duration)
+  }
+
+  function sourcePose(): Pose {
+    const rect = source.getBoundingClientRect()
+    const point = toLayer(frame, rect.left, rect.top)
+    return { x: point.x - box.left, y: point.y - box.top, k: (rect.width * frame.scale) / box.width }
+  }
+
+  function sourceSlot(): Rect | undefined {
+    const rect = source.getBoundingClientRect()
+    let bounds: Rect | undefined
+    for (let node = source.parentElement; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node)
+      if (style.overflowX === 'visible' && style.overflowY === 'visible') continue
+      const next = node.getBoundingClientRect()
+      bounds = bounds
+        ? { left: Math.max(bounds.left, next.left), top: Math.max(bounds.top, next.top), right: Math.min(bounds.right, next.right), bottom: Math.min(bounds.bottom, next.bottom) }
+        : { left: next.left, top: next.top, right: next.right, bottom: next.bottom }
+    }
+    if (!bounds) return undefined
+    const clipped = bounds.left > rect.left || bounds.top > rect.top || bounds.right < rect.right || bounds.bottom < rect.bottom
+    if (!clipped) return undefined
+    const start = toLayer(frame, bounds.left, bounds.top)
+    const end = toLayer(frame, bounds.right, bounds.bottom)
+    return { left: start.x, top: start.y, right: end.x, bottom: end.y }
+  }
+
+  const sourceShot = (): Shot => ({ pose: sourcePose(), zoom: IDENTITY, corner: sourceRadius * frame.scale, fade: 0 })
+  const viewShot = (): Shot => ({ pose: { x: 0, y: drag, k: 1 }, zoom, corner: radius, fade: Number(fadeOf()) })
+
+  function centerShot(slot: Rect): Shot {
+    const width = slot.right - slot.left
+    const height = slot.bottom - slot.top
+    const k = Math.min(width / box.width, height / box.height) * settings.slotScale
+    const pose = { x: slot.left + (width - box.width * k) / 2 - box.left, y: slot.top + (height - box.height * k) / 2 - box.top, k }
+    return { pose, zoom: IDENTITY, corner: radius * frame.scale, fade: 0 }
+  }
+
+  function path(opening: boolean): Segment[] {
+    const slot = sourceSlot()
+    const page = sourceShot()
+    const view = viewShot()
+    const main = { duration: settings.duration, ease }
+    if (!slot) return [opening ? { ...main, from: page, to: view } : { ...main, from: view, to: page }]
+    const center = centerShot(slot)
+    const dropped = { ...page, pose: { ...page.pose, y: page.pose.y + settings.slotDrop * frame.scale } }
+    const drop = { duration: settings.dropDuration, ease, slot }
+    const pop = { duration: settings.popDuration, slot }
+    if (opening) return [{ ...drop, from: page, to: center }, { ...main, from: center, to: view }]
+    return [{ ...main, from: view, to: center }, { ...drop, from: center, to: dropped }, { ...pop, ease: popEase, from: dropped, to: page }]
+  }
+  function play(segments: Segment[]) {
+    const motion = buildMotion(segments, box)
+    const timing = { duration: motion.duration, fill: 'both' as const }
+    const animations = [
+      el.stage.animate(motion.stage, timing),
+      el.image.animate(motion.image, timing),
+      el.overlay.animate(motion.fade, timing),
+      el.close.animate(motion.fade, timing),
+    ]
+    return Promise.all(animations.map((animation) => animation.finished)).then(() => animations)
+  }
+
+  function open() {
+    layout()
+    paint()
+    source.style.visibility = 'hidden'
+    play(path(true))
+      .then((animations) => animations.forEach((animation) => animation.cancel()))
+      .catch(() => {})
+  }
+
+  function close() {
+    if (closing) return
+    closing = true
+    el.layer.classList.remove(settling)
+    el.layer.style.pointerEvents = 'none'
+    play(path(false))
+      .then(() => {
+        el.layer.style.visibility = 'hidden'
+        source.style.visibility = ''
+        onClosed()
+      })
+      .catch(() => {})
+  }
+  function applyZoom(next: Zoom) {
+    zoom = clampZoom(next, box, frame, settings.max)
+    paint()
+  }
+
+  function begin() {
+    const list = [...pointers.values()]
+    if (list.length >= 2) {
+      if (drag) settle(() => (drag = 0))
+      const [a, b] = list
+      mode = 'pinch'
+      start = { ...start, zoom, distance: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: local({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) }
+      return
+    }
+    if (list.length === 1) {
+      start = { ...start, point: list[0], zoom }
+      mode = tainted ? (zoom.s > 1 ? 'pan' : 'ignore') : 'tap'
+      samples = [{ time: performance.now(), y: 0 }]
+    }
+  }
+
+  function tap(point: Point, target: EventTarget | null) {
+    if (!el.image.contains(target as Node)) return close()
+    const now = performance.now()
+    const near = Math.hypot(point.x - lastTap.point.x, point.y - lastTap.point.y) < settings.doubleTapDistance
+    if (now - lastTap.time < settings.doubleTap && near) {
+      lastTap = { time: 0, point }
+      settle(() => (zoom = zoom.s > 1 ? IDENTITY : clampZoom(zoomAt(zoom, local(point), settings.double), box, frame, settings.max)))
+      return
+    }
+    lastTap = { time: now, point }
+  }
+
+  function release() {
+    const now = performance.now()
+    const recent = samples.filter((sample) => now - sample.time < settings.velocityWindow)
+    const first = recent[0] ?? samples[samples.length - 1]
+    const velocity = first ? (drag - first.y) / Math.max(now - first.time, 1) : 0
+    if (Math.abs(drag) > settings.swipe || Math.abs(velocity) > settings.velocity) close()
+    else settle(() => (drag = 0))
+  }
+
+  function onPointerDown(event: PointerEvent) {
+    if (closing || (event.target as Element).closest('button')) return
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    try {
+      el.layer.setPointerCapture(event.pointerId)
+    } catch {
+      // the pointer is already gone, keep tracking without capture
+    }
+    pointers.set(event.pointerId, pointOf(event))
+    if (pointers.size > 1) tainted = true
+    else downTarget = event.target
+    begin()
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    if (!pointers.has(event.pointerId)) return
+    const point = pointOf(event)
+    pointers.set(event.pointerId, point)
+    const dx = point.x - start.point.x
+    const dy = point.y - start.point.y
+
+    if (mode === 'tap' && Math.hypot(dx, dy) > settings.slop) {
+      if (zoom.s > 1) mode = 'pan'
+      else mode = Math.abs(dy) > Math.abs(dx) ? 'swipe' : 'ignore'
+    }
+    if (mode === 'swipe') {
+      drag = dy
+      samples.push({ time: performance.now(), y: dy })
+      paint()
+    } else if (mode === 'pan') {
+      applyZoom({ ...start.zoom, x: start.zoom.x + dx, y: start.zoom.y + dy })
+    } else if (mode === 'pinch' && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()]
+      const distance = Math.hypot(a.x - b.x, a.y - b.y)
+      const mid = local({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
+      const s = limit((start.zoom.s * distance) / start.distance)
+      const ratio = s / start.zoom.s
+      applyZoom({ s, x: mid.x - (start.mid.x - start.zoom.x) * ratio, y: mid.y - (start.mid.y - start.zoom.y) * ratio })
+    }
+  }
+
+  function onPointerUp(event: PointerEvent) {
+    if (!pointers.delete(event.pointerId)) return
+    if (pointers.size === 0) {
+      if (mode === 'swipe') release()
+      else if (mode === 'tap' && event.type === 'pointerup') tap(pointOf(event), downTarget)
+      mode = 'idle'
+      tainted = false
+      return
+    }
+    begin()
+  }
+
+  function onWheel(event: WheelEvent) {
+    event.preventDefault()
+    if (closing || pointers.size) return
+    const unit = wheelUnit(event)
+    if (event.ctrlKey) {
+      const s = limit(zoom.s * Math.exp(-event.deltaY * unit * settings.wheel))
+      applyZoom(zoomAt(zoom, local(pointOf(event)), s))
+    } else if (zoom.s > 1) {
+      applyZoom({ ...zoom, x: zoom.x - event.deltaX * unit, y: zoom.y - event.deltaY * unit })
+    }
+  }
+
+  let gestureStart = 1
+  function onGestureStart(event: Event) {
+    event.preventDefault()
+    gestureStart = zoom.s
+  }
+  function onGestureChange(event: Event) {
+    event.preventDefault()
+    if (closing || pointers.size) return
+    const gesture = event as GestureEvent
+    applyZoom(zoomAt(zoom, local(pointOf(gesture)), limit(gestureStart * gesture.scale)))
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Escape') close()
+    if (event.key === 'Tab') {
+      event.preventDefault()
+      el.close.focus()
+    }
+  }
+
+  function onResize() {
+    if (closing) return
+    layout()
+    zoom = IDENTITY
+    drag = 0
+    paint()
+  }
+
+  const view = window.visualViewport
+  const listeners: [EventTarget, string, EventListener, AddEventListenerOptions?][] = [
+    [el.layer, 'pointerdown', onPointerDown as EventListener],
+    [el.layer, 'pointermove', onPointerMove as EventListener],
+    [el.layer, 'pointerup', onPointerUp as EventListener],
+    [el.layer, 'pointercancel', onPointerUp as EventListener],
+    [el.layer, 'wheel', onWheel as EventListener, { passive: false }],
+    [el.layer, 'gesturestart', onGestureStart],
+    [el.layer, 'gesturechange', onGestureChange],
+    [window, 'keydown', onKeyDown as EventListener],
+    [window, 'resize', onResize],
+    ...(view ? ([[view, 'resize', onResize]] as [EventTarget, string, EventListener][]) : []),
+  ]
+  listeners.forEach(([target, type, listener, options]) => target.addEventListener(type, listener, options))
+
+  open()
+
+  return {
+    close,
+    destroy() {
+      clearTimeout(settleTimer)
+      listeners.forEach(([target, type, listener]) => target.removeEventListener(type, listener))
+      el.layer.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
+      source.style.visibility = ''
+    },
+  }
+}
+
+export type Viewer = ReturnType<typeof createViewer>

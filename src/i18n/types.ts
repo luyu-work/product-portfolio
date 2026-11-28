@@ -17,7 +17,7 @@ export type Dictionary = {
   projectAction: string
   carousel: { prev: string; next: string }
   projects: { title: string; description: string; study?: CaseStudy }[]
-  study: { top: string; next: string }
+  study: { top: string; next: string; zoom: string; close: string }
   experience: { totalLabel: string; present: string; jobs: Job[] }
   contacts: { telegram: string; whatsapp: string; email: string }
 }

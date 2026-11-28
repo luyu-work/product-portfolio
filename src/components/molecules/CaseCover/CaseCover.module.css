@@ -1,7 +1,7 @@
 .cover {
   position: relative;
   aspect-ratio: var(--ratio-media);
-  overflow: hidden;
+  overflow: clip;
   border-radius: var(--radius-16);
   background: var(--color-surface-card);
   opacity: var(--opacity-case-image);
@@ -19,6 +19,4 @@
   top: var(--space-20);
   left: var(--space-20);
   width: calc(100% - 2 * var(--space-20));
-  height: auto;
-  -webkit-user-drag: none;
 }

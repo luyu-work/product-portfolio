@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { readToken } from '../lib/tokens'
+import { wheelUnit } from '../lib/wheel'
 
-const LINE_HEIGHT = 40
 const REST = 0.05
 
 let instance: Lenis | null = null
@@ -56,7 +56,7 @@ export function useSmoothScroll() {
       if (event.ctrlKey || event.defaultPrevented || lenis.isStopped) return
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
       event.preventDefault()
-      const unit = event.deltaMode === 1 ? LINE_HEIGHT : event.deltaMode === 2 ? window.innerHeight : 1
+      const unit = wheelUnit(event)
       if (!frame) {
         target = position = window.scrollY
         velocity = 0
