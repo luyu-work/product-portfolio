@@ -7,7 +7,7 @@ import { Scrollbar } from '../../components/molecules/Scrollbar/Scrollbar'
 import { ProjectsSection } from '../../components/organisms/ProjectsSection/ProjectsSection'
 import { Page } from '../../components/templates/Page/Page'
 import { homeMemory } from '../../lib/homeMemory'
-import { buildContent, header, stack } from './content'
+import { buildContent, header } from './content'
 
 export function Home() {
   useSmoothScroll()
@@ -22,8 +22,8 @@ export function Home() {
       resumed={resumed}
       aside={<Scrollbar />}
     >
-      <Header languageLabel={languageLabel} links={header.links} />
-      <Hero {...hero} stack={stack} />
+      <Header languageLabel={languageLabel} cv={header.cv} telegram={header.telegram} />
+      <Hero {...hero} />
       <ProjectsSection tabs={tabs} projects={projects} team={team} contacts={contacts} />
     </Page>
   )

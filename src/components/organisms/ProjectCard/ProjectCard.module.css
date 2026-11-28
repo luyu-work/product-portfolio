@@ -58,6 +58,7 @@
   height: var(--size-icon);
 }
 .image {
+  position: relative;
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
@@ -73,4 +74,16 @@
 }
 .image > * {
   transition: transform var(--duration-list) var(--ease-smooth);
+}
+.ui {
+  position: absolute;
+  top: var(--space-12);
+  left: 50%;
+  width: calc(100% - var(--space-24));
+  height: auto;
+  transform: translateX(-50%);
+  -webkit-user-drag: none;
+}
+.narrow .ui {
+  width: var(--size-card-ui-narrow);
 }

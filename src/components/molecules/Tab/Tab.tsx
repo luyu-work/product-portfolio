@@ -7,7 +7,7 @@ export function Tab({ active, onClick, children }: TabProps) {
   return (
     <button className={styles.tab} type="button" role="tab" aria-selected={Boolean(active)} onClick={onClick}>
       <span className={styles.text}>
-        <Text variant="m">{children}</Text>
+        <Text variant="text-m">{children}</Text>
       </span>
     </button>
   )

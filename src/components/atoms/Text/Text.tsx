@@ -1,7 +1,7 @@
 import type { CSSProperties, ElementType } from 'react'
 import styles from './Text.module.css'
 
-type Variant = 'title' | 'm' | 'r' | 'brand' | 'metric'
+type Variant = 'h1' | 'title-m' | 'title-r' | 'large-text-r' | 'text-sb' | 'text-m' | 'text-r' | 'caption-m' | 'caption-r'
 type Tone = 'primary' | 'secondary' | 'body' | 'accent' | 'inherit'
 
 type TextProps = {
@@ -14,7 +14,7 @@ type TextProps = {
 }
 
 export function Text({ variant, tone = 'primary', as: Tag = 'span', center, typed, children }: TextProps) {
-  const classes = [`text-${variant}`, styles[tone], center ? styles.center : '', typed?.flat ? styles.flat : ''].join(' ')
+  const classes = [`type-${variant}`, styles[tone], center ? styles.center : '', typed?.flat ? styles.flat : ''].join(' ')
   if (!typed) return <Tag className={classes}>{children}</Tag>
 
   const text = Array.isArray(children) ? children.join('') : children

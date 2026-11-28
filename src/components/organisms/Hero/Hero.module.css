@@ -4,15 +4,34 @@
   gap: var(--space-24);
   padding-top: var(--space-80);
 }
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+.avatar {
+  flex-shrink: 0;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border-radius: var(--radius-24);
+  object-fit: cover;
+}
+.person {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
 .row {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--space-40);
 }
 .about {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-6);
   min-width: 0;
 }

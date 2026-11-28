@@ -18,10 +18,10 @@ export function ProjectDetails({ project, labels }: ProjectDetailsProps) {
   return (
     <article className={styles.card}>
       <header className={styles.title}>
-        <Text variant="title" as="h1" typed={{ delay: SEQUENCE.title, step: TYPE.title }}>
+        <Text variant="title-m" as="h1" typed={{ delay: SEQUENCE.title, step: TYPE.title }}>
           {title}
         </Text>
-        <Text variant="r" tone="secondary" as="p" typed={{ delay: SEQUENCE.description, step: TYPE.description }}>
+        <Text variant="text-r" tone="secondary" as="p" typed={{ delay: SEQUENCE.description, step: TYPE.description }}>
           {description}
         </Text>
       </header>
@@ -32,12 +32,12 @@ export function ProjectDetails({ project, labels }: ProjectDetailsProps) {
         <div className={styles.content}>
           <div className={styles.story}>
             <DetailSection label={labels.problem} typed={{ delay: SEQUENCE.problem, step: TYPE.label }}>
-              <Text variant="r" tone="body" as="p" typed={{ delay: SEQUENCE.problemText, step: TYPE.text, flat: true }}>
+              <Text variant="text-r" tone="body" as="p" typed={{ delay: SEQUENCE.problemText, step: TYPE.text, flat: true }}>
                 {details.problem}
               </Text>
             </DetailSection>
             <DetailSection label={labels.about} typed={{ delay: SEQUENCE.about, step: TYPE.label }}>
-              <Text variant="r" tone="body" as="p" typed={{ delay: SEQUENCE.aboutText, step: TYPE.text, flat: true }}>
+              <Text variant="text-r" tone="body" as="p" typed={{ delay: SEQUENCE.aboutText, step: TYPE.text, flat: true }}>
                 {details.about}
               </Text>
             </DetailSection>

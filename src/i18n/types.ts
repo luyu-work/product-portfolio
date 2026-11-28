@@ -10,8 +10,8 @@ export type DetailLabels = { about: string; problem: string; result: string; sta
 export type Dictionary = {
   meta: { title: string; description: string; snippet: string }
   tabs: { cases: string; team: string; contacts: string }
-  hero: { description: string; stackTitle: string }
-  header: { languageLabel: string; back: string }
+  hero: { name: string; role: string; aboutTitle: string; about: string; skillsTitle: string; skills: string[] }
+  header: { languageLabel: string; back: string; cv: string }
   projectAction: string
   projects: { title: string; description: string; details?: ProjectDetails }[]
   detail: DetailLabels

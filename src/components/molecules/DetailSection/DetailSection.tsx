@@ -7,7 +7,7 @@ type DetailSectionProps = { label: string; typed: { delay: number; step: number 
 export function DetailSection({ label, typed, children }: DetailSectionProps) {
   return (
     <section className={styles.section}>
-      <Text variant="title" tone="secondary" as="h4" typed={typed}>
+      <Text variant="title-m" tone="secondary" as="h4" typed={typed}>
         {label}
       </Text>
       {children}

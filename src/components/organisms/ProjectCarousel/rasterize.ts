@@ -174,8 +174,9 @@ export function createCardPainter(element: HTMLElement, ratio: number): CardPain
   if (!context) return { canvas, revealDuration: 0, paint: () => undefined }
 
   const article = element.firstElementChild as HTMLElement
-  const image = article.querySelector('img') as HTMLImageElement
+  const image = article.querySelector('img:not([data-ui])') as HTMLImageElement
   const imageBox = image.parentElement as HTMLElement
+  const ui = imageBox.querySelector<HTMLImageElement>('img[data-ui]')
   const label = article.querySelector<HTMLElement>('[data-action]')
   const articleStyle = getComputedStyle(article)
   const imageStyle = getComputedStyle(imageBox)
@@ -201,6 +202,7 @@ export function createCardPainter(element: HTMLElement, ratio: number): CardPain
   const rowTop = outer.y + borderWidth
   const pad = frame.y - rowTop
   const action = label ? readAction(context, label, outer, rowTop, rowFull, ratio) : null
+  const uiBox = ui && ui.naturalWidth > 0 ? place(ui) : null
 
   const base = document.createElement('canvas')
   const baseScale = image.naturalWidth > 0 ? Math.max(frame.w / image.naturalWidth, frame.h / image.naturalHeight) * imageScaleHover : 1
@@ -249,6 +251,11 @@ export function createCardPainter(element: HTMLElement, ratio: number): CardPain
       context.imageSmoothingEnabled = true
       context.imageSmoothingQuality = moving ? 'low' : 'high'
       context.drawImage(moving ? base : image, frame.x + (frame.w - width) / 2, y + (h - height) / 2, width, height)
+    }
+    if (ui && uiBox) {
+      context.imageSmoothingEnabled = true
+      context.imageSmoothingQuality = 'high'
+      context.drawImage(ui, uiBox.x, y + uiBox.y - frame.y, uiBox.w, uiBox.h)
     }
     context.restore()
 

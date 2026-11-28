@@ -17,10 +17,10 @@ export function TeamCard({ name, role, image, className = '' }: TeamCardProps) {
         <Image src={image} alt={name} />
       </div>
       <div className={styles.content}>
-        <Text variant="title" as="h3">
+        <Text variant="title-m" as="h3">
           {name}
         </Text>
-        <Text variant="r" tone="secondary" as="p">
+        <Text variant="text-r" tone="secondary" as="p">
           {role}
         </Text>
       </div>

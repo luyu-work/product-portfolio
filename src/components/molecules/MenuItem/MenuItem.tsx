@@ -6,7 +6,7 @@ type MenuItemProps = { selected?: boolean; onClick: () => void; lang?: string; c
 export function MenuItem({ selected, onClick, lang, children }: MenuItemProps) {
   return (
     <button className={styles.item} type="button" role="menuitemradio" aria-checked={Boolean(selected)} lang={lang} onClick={onClick}>
-      <Text variant={selected ? 'm' : 'r'} tone="inherit">
+      <Text variant={selected ? 'text-m' : 'text-r'} tone="inherit">
         {children}
       </Text>
     </button>

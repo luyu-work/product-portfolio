@@ -4,7 +4,7 @@ import styles from './Tag.module.css'
 export function Tag({ children }: { children: string }) {
   return (
     <span className={styles.tag}>
-      <Text variant="r" tone="inherit" center>
+      <Text variant="text-r" tone="inherit" center>
         {children}
       </Text>
     </span>

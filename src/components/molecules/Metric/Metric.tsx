@@ -6,10 +6,10 @@ type MetricProps = { value: string; caption: string }
 export function Metric({ value, caption }: MetricProps) {
   return (
     <div className={styles.metric}>
-      <Text variant="metric" tone="accent" as="p">
+      <Text variant="h1" tone="accent" as="p">
         {value}
       </Text>
-      <Text variant="r" tone="secondary" as="p">
+      <Text variant="text-r" tone="secondary" as="p">
         {caption}
       </Text>
     </div>

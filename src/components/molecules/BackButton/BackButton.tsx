@@ -11,7 +11,7 @@ export function BackButton({ label, onClick }: BackButtonProps) {
       <span className={styles.icon}>
         <Icon name="arrowLeft" frame={{ width: readToken('--size-icon'), height: readToken('--size-control') }} />
       </span>
-      <Text variant="m" tone="inherit">
+      <Text variant="text-m" tone="inherit">
         {label}
       </Text>
     </button>

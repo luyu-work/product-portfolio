@@ -10,7 +10,7 @@ export function StackBlock({ title, tags }: StackBlockProps) {
   return (
     <div className={styles.block}>
       <div className={styles.title}>
-        <Text variant="title" tone="secondary" as="h2" typed={TYPED.stack}>
+        <Text variant="title-m" tone="secondary" as="h2" typed={TYPED.stack}>
           {title}
         </Text>
       </div>

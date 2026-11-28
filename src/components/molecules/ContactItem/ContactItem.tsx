@@ -11,8 +11,8 @@ export function ContactItem({ icon, title, value, href }: ContactItemProps) {
         <Icon name={icon} />
       </span>
       <span className={styles.content}>
-        <Text variant="title">{title}</Text>
-        <Text variant="r" tone="secondary">
+        <Text variant="title-m">{title}</Text>
+        <Text variant="text-r" tone="secondary">
           {value}
         </Text>
       </span>

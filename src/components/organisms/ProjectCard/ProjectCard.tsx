@@ -7,17 +7,18 @@ type ProjectCardProps = {
   title: string
   description: string
   image: string
+  ui?: string
   action: string
   size?: 'wide' | 'narrow'
 }
 
-export function ProjectCard({ title, description, image, action, size = 'wide' }: ProjectCardProps) {
+export function ProjectCard({ title, description, image, ui, action, size = 'wide' }: ProjectCardProps) {
   return (
     <article className={`${styles.card} ${styles[size]}`}>
       <div className={styles.action}>
         <span className={styles.label} data-action>
           <span className={styles.text}>
-            <Text variant="m" tone="inherit">
+            <Text variant="text-m" tone="inherit">
               {action}
             </Text>
           </span>
@@ -27,13 +28,14 @@ export function ProjectCard({ title, description, image, action, size = 'wide' }
         </span>
       </div>
       <div className={styles.image}>
-        <Image src={image} alt={title} />
+        <Image src={image} alt="" />
+        {ui && <img className={styles.ui} src={ui} alt={title} decoding="async" data-ui />}
       </div>
       <div className={styles.content}>
-        <Text variant="title" as="h3">
+        <Text variant="title-m" tone="body" as="h3">
           {title}
         </Text>
-        <Text variant="r" tone="secondary" as="p">
+        <Text variant="text-r" tone="secondary" as="p">
           {description}
         </Text>
       </div>
