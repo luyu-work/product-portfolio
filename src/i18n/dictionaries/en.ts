@@ -1,12 +1,8 @@
 import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
-  meta: {
-    title: 'Productfolio',
-    description: 'We build cloud solutions, mobile and desktop apps. We think the product through from scenario to infrastructure',
-    snippet: 'icegrid: development of cloud solutions, mobile and desktop apps. We think the product through from scenario to infrastructure. Cases, team and contacts',
-  },
-  tabs: { cases: 'Cases', team: 'Experience', contacts: 'Contacts' },
+  meta: { title: 'Productfolio' },
+  tabs: { cases: 'Cases', experience: 'Experience', contacts: 'Contacts' },
   hero: {
     name: 'Danil Kharisov',
     role: 'Product designer, Middle',
@@ -34,10 +30,64 @@ export const en: Dictionary = {
     { title: '1C integration', description: 'Contracts, invoices and payments in one window. The module reminds you of deadlines' },
     { title: 'Stories builder', description: 'App that lets managers build promos without developers' },
   ],
-  team: [
-    { name: 'Danil Nurtdinov', role: 'Fullstack developer and DevOps' },
-    { name: 'Igor Denisov', role: 'Designer and web developer' },
-    { name: 'Danil Kharisov', role: 'Product designer and mobile developer' },
-  ],
+  experience: {
+    totalLabel: 'Total experience:',
+    total: '3 years',
+    jobs: [
+      {
+        duration: '4 months',
+        period: 'Sep 2026 - present',
+        company: 'Kagan Tech',
+        role: 'Product designer',
+        location: 'Kyrgyzstan, Bishkek, 115a Sydykova St.',
+        duties: ['- designing B2B interfaces for virtualization and monitoring systems and internal B2E services;', '- analyzing ATHT, FRT and ASAT metrics;'],
+      },
+      {
+        duration: '1 year 3 months',
+        period: 'May 2025 - Aug 2026',
+        company: 'Digital Virtual Assistants',
+        role: 'Product designer',
+        location: 'Remote',
+        duties: [
+          '- designing B2B interfaces for virtualization and monitoring systems and internal B2E services;',
+          '- analyzing ATHT, FRT and ASAT metrics;',
+          '- redesigned the interface of a Zabbix-based monitoring system. The solution passed the Ministry of Digital Development review and became part of a licensed domestic product;',
+          '- competitor research and interviews to find phenomena and insights;',
+          '- organized and ran A/B tests of hypotheses on interface and platform optimization, which helped attract new clients;',
+          '- projected 40% faster work and 17% fewer input errors;',
+          '- assembled the data model for handoff to development;',
+          '- validated solutions on prototypes and iterated on them based on user feedback',
+        ],
+      },
+      {
+        duration: '6 months',
+        period: 'Oct 2024 – Mar 2025',
+        company: 'Tages',
+        role: 'UI/UX designer',
+        location: 'Bashkortostan, Ufa, 13/2 50-letiya Oktyabrya St.',
+        duties: [
+          '- designed B2B interfaces for a procurement mobile app and a web stories builder;',
+          '- ran usability testing and competitor analysis, wrote job stories and scenarios, prioritized hypotheses with ICE;',
+          '- designed the global scenario view for stories with nested transitions;',
+          '- after launch, the average time to complete a complex scenario dropped from 25 minutes to 20:16;',
+          '- the share of broken links and dead-end buttons dropped from 15% to 2%;',
+          '- results confirmed by 7 testing iterations with 2 managers',
+        ],
+      },
+      {
+        duration: '11 months',
+        period: 'Sep 2023 – Jul 2024',
+        company: 'ITCode',
+        role: 'UI/UX designer',
+        location: 'Bashkortostan, Ufa, 54/1 Karaidelskaya St.',
+        duties: [
+          '- grew the UI kit and moved interfaces to a component approach;',
+          '- worked with Element+ and adapted interfaces to technical constraints;',
+          '- took part in the B2G projects “103” and “112” and prepared a Proxmox interface for the DevOps team;',
+          '- set up collaboration with the frontend team through scenarios',
+        ],
+      },
+    ],
+  },
   contacts: { telegram: 'Telegram', whatsapp: 'WhatsApp', email: 'Email' },
 }

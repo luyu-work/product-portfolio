@@ -8,11 +8,12 @@ type ProjectCardProps = {
   description: string
   image: string
   ui?: string
+  uiRounded?: boolean
   action: string
   size?: 'wide' | 'narrow'
 }
 
-export function ProjectCard({ title, description, image, ui, action, size = 'wide' }: ProjectCardProps) {
+export function ProjectCard({ title, description, image, ui, uiRounded, action, size = 'wide' }: ProjectCardProps) {
   return (
     <article className={`${styles.card} ${styles[size]}`}>
       <div className={styles.action}>
@@ -29,7 +30,7 @@ export function ProjectCard({ title, description, image, ui, action, size = 'wid
       </div>
       <div className={styles.image}>
         <Image src={image} alt="" />
-        {ui && <img className={styles.ui} src={ui} alt={title} decoding="async" data-ui />}
+        {ui && <img className={`${styles.ui} ${uiRounded ? styles.rounded : ''}`} src={ui} alt={title} decoding="async" data-ui />}
       </div>
       <div className={styles.content}>
         <Text variant="title-m" tone="body" as="h3">

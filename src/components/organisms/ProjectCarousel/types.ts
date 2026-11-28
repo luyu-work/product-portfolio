@@ -10,6 +10,7 @@ export type Project = {
   description: string
   image: string
   ui?: string
+  uiRounded?: boolean
   action: string
   size?: 'wide' | 'narrow'
   details?: ProjectDetails

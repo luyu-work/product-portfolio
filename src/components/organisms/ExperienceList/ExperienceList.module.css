@@ -1,0 +1,74 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.card {
+  composes: reveal from '../../../styles/reveal.module.css';
+  margin: var(--space-0);
+  padding: var(--space-24);
+  border-radius: var(--radius-24);
+  background: var(--color-surface-card);
+}
+.total {
+  display: flex;
+  gap: var(--space-8);
+}
+.job {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-40);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.job > .stack {
+  flex: none;
+  width: var(--size-experience-period);
+}
+.content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-0);
+}
+.dot {
+  flex: none;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  margin-top: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-text-secondary);
+}
+.duties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+.list > * {
+  --reveal-delay: var(--intro-offset, 0ms);
+}
+.list > *:nth-child(2) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 1 * var(--stagger));
+}
+.list > *:nth-child(3) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 2 * var(--stagger));
+}
+.list > *:nth-child(4) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 3 * var(--stagger));
+}
+.list > *:nth-child(5) {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + 4 * var(--stagger));
+}

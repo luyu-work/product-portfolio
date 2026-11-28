@@ -74,6 +74,7 @@
   --radius-16: 16px;
   --radius-20: 20px;
   --radius-24: 24px;
+  --radius-30: 30px;
   --radius-full: 999px;
 
   --duration-tab: 300ms;
@@ -100,8 +101,6 @@
   --reveal-distance: 20px;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --scroll-smooth: 160ms;
-  --duration-arrow-loop: 3s;
-  --arrow-shift: 12px;
   --scale-press-card: 0.985;
   --scale-hover-image: 1.03;
 
@@ -129,15 +128,8 @@
   --size-column-min: 280px;
   --size-metric-min: 180px;
   --ratio-media: 79 / 45;
-  --size-team-grid-height: 926px;
-  --size-team-card-tall-width: 312px;
-  --size-team-card-tall-height: 440px;
-  --size-team-card-wide-width: 472px;
-  --size-team-card-square-width: 380px;
-  --size-team-card-row-height: 380px;
-  --size-team-offset-column: 328px;
-  --size-team-offset-wide: 150px;
-  --size-team-offset-square: 546px;
+  --size-experience-period: 200px;
+  --size-dot: 4px;
   --size-logo-width: 91px;
   --size-logo-height: 119px;
   --size-logo-box-height: 140px;

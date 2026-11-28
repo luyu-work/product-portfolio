@@ -84,6 +84,9 @@
   transform: translateX(-50%);
   -webkit-user-drag: none;
 }
+.rounded {
+  border-radius: var(--radius-30);
+}
 .narrow .ui {
   width: var(--size-card-ui-narrow);
 }

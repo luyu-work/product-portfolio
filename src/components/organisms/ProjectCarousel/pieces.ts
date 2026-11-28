@@ -8,8 +8,8 @@ export function makeTexture(three: Gl['three'], renderer: WebGLRenderer, canvas:
   const texture = new three.CanvasTexture(canvas)
   texture.colorSpace = three.SRGBColorSpace
   texture.premultiplyAlpha = true
-  texture.generateMipmaps = true
-  texture.minFilter = three.LinearMipmapLinearFilter
+  texture.generateMipmaps = false
+  texture.minFilter = three.LinearFilter
   texture.magFilter = three.LinearFilter
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
   texture.needsUpdate = true
@@ -76,7 +76,7 @@ export async function rasterizeAll(elements: HTMLElement[], ratio: number, isCan
   const painters: CardPainter[] = []
   for (const element of elements) {
     if (isCancelled()) return painters
-    painters.push(createCardPainter(element, ratio))
+    painters.push(await createCardPainter(element, ratio))
     await pause()
   }
   return painters

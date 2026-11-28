@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconButton } from '../../molecules/IconButton/IconButton'
 import { MenuItem } from '../../molecules/MenuItem/MenuItem'
-import { localeCodes, localeNames, locales, type Locale } from '../../../i18n/locales'
+import { localeNames, locales, type Locale } from '../../../i18n/locales'
 import styles from './LanguageMenu.module.css'
 
 type LanguageMenuProps = { label: string; locale: Locale; onChange: (locale: Locale) => void }
@@ -38,7 +38,7 @@ export function LanguageMenu({ label, locale, onChange }: LanguageMenuProps) {
       <IconButton icon="globe" tone="primary" label={label} expanded={open} onClick={() => setOpen((value) => !value)} />
       <div className={styles.menu} role="menu" aria-label={label} data-open={open} inert={!open}>
         {locales.map((item) => (
-          <MenuItem key={item} selected={item === locale} lang={localeCodes[item].lang} onClick={() => choose(item)}>
+          <MenuItem key={item} selected={item === locale} lang={item} onClick={() => choose(item)}>
             {localeNames[item]}
           </MenuItem>
         ))}

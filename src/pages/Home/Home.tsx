@@ -16,7 +16,7 @@ export function Home() {
     homeMemory.seen = true
   }, [])
   const { dictionary } = useI18n()
-  const { tabs, projects, team, contacts, hero, languageLabel } = useMemo(() => buildContent(dictionary), [dictionary])
+  const { tabs, projects, experience, contacts, hero, languageLabel } = useMemo(() => buildContent(dictionary), [dictionary])
   return (
     <Page
       resumed={resumed}
@@ -24,7 +24,7 @@ export function Home() {
     >
       <Header languageLabel={languageLabel} cv={header.cv} telegram={header.telegram} />
       <Hero {...hero} />
-      <ProjectsSection tabs={tabs} projects={projects} team={team} contacts={contacts} />
+      <ProjectsSection tabs={tabs} projects={projects} experience={experience} contacts={contacts} />
     </Page>
   )
 }

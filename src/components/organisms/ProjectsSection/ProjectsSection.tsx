@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { TabList } from '../TabList/TabList'
 import { CarouselNav } from '../CarouselNav/CarouselNav'
 import { ProjectCarousel, type CarouselHandle, type Project } from '../ProjectCarousel/ProjectCarousel'
-import { TeamGrid } from '../TeamGrid/TeamGrid'
+import { ExperienceList } from '../ExperienceList/ExperienceList'
 import { ContactList, type Contact } from '../ContactList/ContactList'
-import type { TeamMember } from '../TeamCard/TeamCard'
+import type { Dictionary } from '../../../i18n/types'
 import type { CSSProperties } from 'react'
 import gsap from 'gsap'
 import { HEIGHT_EASE, TAB_INTRO_MS } from '../../../config/timing'
@@ -16,17 +16,17 @@ import { loadProjectPage } from '../../../pages/Project/load'
 import { readToken } from '../../../lib/tokens'
 import styles from './ProjectsSection.module.css'
 
-type TabId = 'cases' | 'team' | 'contacts'
+type TabId = 'cases' | 'experience' | 'contacts'
 type Tabs = Record<TabId, string>
 
 type ProjectsSectionProps = {
   tabs: Tabs
   projects: Project[]
-  team: TeamMember[]
+  experience: Dictionary['experience']
   contacts: Contact[]
 }
 
-export function ProjectsSection({ tabs, projects, team, contacts }: ProjectsSectionProps) {
+export function ProjectsSection({ tabs, projects, experience, contacts }: ProjectsSectionProps) {
   const [active, setActive] = useState<TabId>('cases')
   const carouselRef = useRef<CarouselHandle>(null)
   const [shownTabs, setShownTabs] = useState(tabs)
@@ -64,7 +64,7 @@ export function ProjectsSection({ tabs, projects, team, contacts }: ProjectsSect
     const from = previous.current
     previous.current = active
     const page = contentRef.current?.closest('main')
-    const smooth = active === 'contacts' || (from === 'team' && active === 'cases')
+    const smooth = active === 'contacts' || (from === 'experience' && active === 'cases')
     if (!smooth || jump <= 1 || !page) return
     const scroll = getSmoothScroll()
     scroll?.scrollTo(window.scrollY, { immediate: true, force: true })
@@ -98,7 +98,7 @@ export function ProjectsSection({ tabs, projects, team, contacts }: ProjectsSect
         <div>
           <h2 className="visually-hidden">{tabs[active]}</h2>
           <ProjectCarousel ref={carouselRef} projects={projects} active={isCases} onOpen={(card) => navigate(projectPath(projects[card].slug))} />
-          {active === 'team' && <TeamGrid members={team} />}
+          {active === 'experience' && <ExperienceList {...experience} />}
           {active === 'contacts' && <ContactList contacts={contacts} />}
         </div>
       </div>

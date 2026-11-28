@@ -165,7 +165,16 @@ function drawAction(context: CanvasRenderingContext2D, action: Action, reveal: n
   context.restore()
 }
 
-export function createCardPainter(element: HTMLElement, ratio: number): CardPainter {
+async function resizeOffThread(image: HTMLImageElement, width: number, height: number) {
+  try {
+    const blob = await (await fetch(image.currentSrc)).blob()
+    return await createImageBitmap(blob, { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
+  } catch {
+    return null
+  }
+}
+
+export async function createCardPainter(element: HTMLElement, ratio: number): Promise<CardPainter> {
   const box = element.getBoundingClientRect()
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(box.width * ratio)
@@ -203,6 +212,8 @@ export function createCardPainter(element: HTMLElement, ratio: number): CardPain
   const pad = frame.y - rowTop
   const action = label ? readAction(context, label, outer, rowTop, rowFull, ratio) : null
   const uiBox = ui && ui.naturalWidth > 0 ? place(ui) : null
+  const uiRadius = ui ? parseFloat(getComputedStyle(ui).borderTopLeftRadius) * ratio || 0 : 0
+  const uiBitmap = ui && uiBox ? await resizeOffThread(ui, uiBox.w, uiBox.h) : null
 
   const base = document.createElement('canvas')
   const baseScale = image.naturalWidth > 0 ? Math.max(frame.w / image.naturalWidth, frame.h / image.naturalHeight) * imageScaleHover : 1
@@ -253,9 +264,17 @@ export function createCardPainter(element: HTMLElement, ratio: number): CardPain
       context.drawImage(moving ? base : image, frame.x + (frame.w - width) / 2, y + (h - height) / 2, width, height)
     }
     if (ui && uiBox) {
-      context.imageSmoothingEnabled = true
+      context.imageSmoothingEnabled = !uiBitmap
       context.imageSmoothingQuality = 'high'
-      context.drawImage(ui, uiBox.x, y + uiBox.y - frame.y, uiBox.w, uiBox.h)
+      const uiY = y + uiBox.y - frame.y
+      if (uiRadius > 0) {
+        context.save()
+        context.beginPath()
+        context.roundRect(uiBox.x, uiY, uiBox.w, uiBox.h, uiRadius)
+        context.clip()
+      }
+      context.drawImage(uiBitmap ?? ui, uiBox.x, uiY, uiBox.w, uiBox.h)
+      if (uiRadius > 0) context.restore()
     }
     context.restore()
 

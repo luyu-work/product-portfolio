@@ -11,13 +11,10 @@ export function ContactItem({ icon, title, value, href }: ContactItemProps) {
         <Icon name={icon} />
       </span>
       <span className={styles.content}>
-        <Text variant="title-m">{title}</Text>
+        <Text variant="title-m" tone="body">{title}</Text>
         <Text variant="text-r" tone="secondary">
           {value}
         </Text>
-      </span>
-      <span className={`${styles.icon} ${styles.arrow}`}>
-        <Icon name="arrowUpRight" />
       </span>
     </a>
   )
