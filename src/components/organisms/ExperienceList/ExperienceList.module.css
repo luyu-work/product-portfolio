@@ -57,17 +57,5 @@
   list-style: none;
 }
 .list > * {
-  --reveal-delay: var(--intro-offset, 0ms);
-}
-.list > *:nth-child(2) {
-  --reveal-delay: calc(var(--intro-offset, 0ms) + 1 * var(--stagger));
-}
-.list > *:nth-child(3) {
-  --reveal-delay: calc(var(--intro-offset, 0ms) + 2 * var(--stagger));
-}
-.list > *:nth-child(4) {
-  --reveal-delay: calc(var(--intro-offset, 0ms) + 3 * var(--stagger));
-}
-.list > *:nth-child(5) {
-  --reveal-delay: calc(var(--intro-offset, 0ms) + 4 * var(--stagger));
+  --reveal-delay: calc(var(--intro-offset, 0ms) + var(--index, 0) * var(--stagger));
 }

@@ -1,0 +1,15 @@
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-column-min), 1fr));
+  gap: var(--space-8);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+.note {
+  display: flex;
+  align-items: center;
+  padding: var(--space-16) var(--space-20);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-card);
+}

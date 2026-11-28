@@ -1,6 +1,6 @@
 import { defaultLocale, isLocale, type Locale } from './locales'
 
-const STORAGE_KEY = 'icegrid-locale'
+const STORAGE_KEY = 'productfolio-locale'
 
 export function detectLocale(): Locale {
   try {

@@ -1,0 +1,38 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  border-radius: var(--radius-20);
+  background: var(--color-surface-card);
+}
+.section {
+  opacity: 0;
+}
+.visible {
+  composes: reveal from '../../../styles/reveal.module.css';
+  opacity: 1;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-0) var(--space-20);
+}
+.head {
+  padding-top: var(--space-20);
+}
+.block:last-child {
+  padding-bottom: var(--space-20);
+}
+.image {
+  padding: var(--space-0) var(--space-4);
+}
+.image:last-child {
+  padding-bottom: var(--space-4);
+}
+.image:has(+ .text) {
+  padding-bottom: var(--space-16);
+}
+.notes:last-child {
+  padding-bottom: var(--space-24);
+}

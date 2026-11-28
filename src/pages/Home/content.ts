@@ -45,7 +45,6 @@ export function buildContent(dictionary: Dictionary, locale: Locale) {
   const total = formatDuration(jobDates.reduce((sum, { start, end }) => sum + monthsBetween(start, end), 0), locale)
   return {
     tabs: dictionary.tabs,
-    labels: dictionary.detail,
     projects: projectMedia.map((media, index) => ({ ...media, ui: media.ui[locale], ...dictionary.projects[index], action: dictionary.projectAction })),
     experience: { ...dictionary.experience, total, jobs: jobDates.map((dates, index) => ({ ...dates, ...dictionary.experience.jobs[index] })) },
     contacts: [

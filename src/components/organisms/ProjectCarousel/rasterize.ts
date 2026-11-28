@@ -1,3 +1,4 @@
+import arrowSvg from '../../../assets/icons/arrow-up-right.svg?raw'
 import { readText as readColor, readToken as readNumber } from '../../../lib/tokens'
 
 type Run = { text: string; left: number; top: number; font: string; size: number; weight: string; color: string; spacing: number }
@@ -71,14 +72,16 @@ function mix(from: string, to: string, t: number) {
   return `rgba(${lerp(a.r, b.r)}, ${lerp(a.g, b.g)}, ${lerp(a.b, b.b)}, ${lerp(a.a, b.a)})`
 }
 
-const STEM = 0.1
 const LINE_TOLERANCE = 2
-const ARROW_GRID = 24
-const ARROW_STROKES = [
-  [[7, 17], [17, 7]],
-  [[17, 7], [9, 7]],
-  [[17, 7], [17, 15]],
-]
+const ARROW = (() => {
+  const svg = new DOMParser().parseFromString(arrowSvg, 'image/svg+xml').documentElement as unknown as SVGSVGElement
+  const path = svg.querySelector('path')
+  return {
+    path: new Path2D(path?.getAttribute('d') ?? ''),
+    grid: svg.viewBox.baseVal.width,
+    stroke: parseFloat(path?.getAttribute('stroke-width') ?? '1'),
+  }
+})()
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
 const easeOut = (t: number) => 1 - (1 - t) ** 4
 
@@ -95,7 +98,7 @@ type Action = {
   font: string
   color: string
   baseline: number
-  icon: { x: number; middle: number; size: number; stroke: number }
+  icon: { x: number; middle: number; size: number }
   step: number
   letterDuration: number
   distance: number
@@ -124,7 +127,7 @@ function readAction(context: CanvasRenderingContext2D, label: HTMLElement, outer
     font,
     color: readColor('--color-text-card-action'),
     baseline,
-    icon: { x: left + metrics.width + gap, middle, size, stroke: parseFloat(style.fontSize) * ratio * STEM },
+    icon: { x: left + metrics.width + gap, middle, size },
     step,
     letterDuration,
     distance: readNumber('--type-distance') * ratio,
@@ -148,19 +151,16 @@ function drawAction(context: CanvasRenderingContext2D, action: Action, reveal: n
 
   const p = progress(letters.length)
   if (p > 0) {
-    const unit = icon.size / ARROW_GRID
+    const unit = icon.size / ARROW.grid
     const y = icon.middle - icon.size / 2 + (1 - p) * distance
     context.globalAlpha = p
     context.strokeStyle = color
-    context.lineWidth = icon.stroke
+    context.lineWidth = ARROW.stroke
     context.lineCap = 'round'
     context.lineJoin = 'round'
-    context.beginPath()
-    for (const [[fromX, fromY], [toX, toY]] of ARROW_STROKES) {
-      context.moveTo(icon.x + fromX * unit, y + fromY * unit)
-      context.lineTo(icon.x + toX * unit, y + toY * unit)
-    }
-    context.stroke()
+    context.translate(icon.x, y)
+    context.scale(unit, unit)
+    context.stroke(ARROW.path)
   }
   context.restore()
 }

@@ -19,6 +19,14 @@
   background: var(--color-surface-control-accent);
   color: var(--color-control-accent);
 }
+.ghost {
+  gap: var(--space-2);
+  padding: var(--space-0) var(--space-8);
+  color: var(--color-control-ghost);
+}
+.accent.end {
+  padding: var(--space-0) var(--space-6) var(--space-0) var(--space-10);
+}
 .icon {
   position: relative;
   align-self: stretch;
@@ -34,6 +42,13 @@
 }
 .secondary:active {
   background: var(--color-surface-control-pressed);
+}
+.ghost:hover {
+  color: var(--color-control-hover);
+  background: var(--color-surface-icon-hover);
+}
+.ghost:active {
+  background: var(--color-surface-icon-pressed);
 }
 .accent:hover {
   background: var(--color-surface-control-accent-hover);

@@ -1,0 +1,14 @@
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-16);
+  opacity: var(--opacity-case-image);
+  -webkit-user-drag: none;
+}
+.chart {
+  max-width: var(--size-case-chart);
+  margin-inline: auto;
+  border-radius: var(--radius-12);
+  opacity: 1;
+}

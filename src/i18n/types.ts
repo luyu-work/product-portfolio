@@ -1,13 +1,13 @@
-export type ProjectDetails = {
-  about: string
-  problem: string
-  metrics: { value: string; caption: string }[]
-  stack: string[]
-}
+export type CaseBlock =
+  | { type: 'text'; text: string[] }
+  | { type: 'image'; image: string; variant?: 'chart' }
+  | { type: 'notes'; notes: string[] }
+
+export type CaseSection = { title: string; blocks: CaseBlock[] }
+
+export type CaseStudy = { cover: string; screen: string; story: { title: string; text: string }[]; sections: CaseSection[] }
 
 export type Job = { company: string; role: string; location: string; duties: string[] }
-
-export type DetailLabels = { about: string; problem: string; result: string; stack: string }
 
 export type Dictionary = {
   meta: { title: string }
@@ -15,8 +15,9 @@ export type Dictionary = {
   hero: { name: string; role: string; aboutTitle: string; about: string; skillsTitle: string; skills: string[] }
   header: { languageLabel: string; back: string; cv: string }
   projectAction: string
-  projects: { title: string; description: string; details?: ProjectDetails }[]
-  detail: DetailLabels
+  carousel: { prev: string; next: string }
+  projects: { title: string; description: string; study?: CaseStudy }[]
+  study: { top: string; next: string }
   experience: { totalLabel: string; present: string; jobs: Job[] }
   contacts: { telegram: string; whatsapp: string; email: string }
 }

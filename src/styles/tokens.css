@@ -24,6 +24,7 @@
   --color-surface-icon-pressed: var(--white-12);
   --color-control-primary: var(--white-80);
   --color-control-hover: var(--white-100);
+  --color-control-ghost: var(--white-40);
   --color-surface-control-pressed: var(--white-8);
   --color-surface-control-accent: var(--brand);
   --color-surface-control-accent-hover: var(--brand-hover);
@@ -33,7 +34,6 @@
   --color-surface-menu: var(--white-12);
   --color-menu-item: var(--white-80);
   --color-surface-card: var(--white-4);
-  --color-surface-project: var(--white-4);
   --color-border-control: var(--white-8);
   --color-scrollbar: var(--white-12);
   --color-scrollbar-hover: var(--white-40);
@@ -62,8 +62,10 @@
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
+  --space-10: 10px;
   --space-12: 12px;
   --space-16: 16px;
+  --space-20: 20px;
   --space-24: 24px;
   --space-40: 40px;
   --space-80: 80px;
@@ -71,6 +73,7 @@
   --radius-6: 6px;
   --radius-8: 8px;
   --radius-10: 10px;
+  --radius-12: 12px;
   --radius-16: 16px;
   --radius-20: 20px;
   --radius-24: 24px;
@@ -78,11 +81,10 @@
   --radius-full: 999px;
 
   --duration-tab: 300ms;
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-tab: cubic-bezier(0.34, 1.12, 0.64, 1);
   --duration-list: 400ms;
   --duration-height: 800ms;
-  --ease-list: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-scroll-top: 800ms;
   --duration-hover: 240ms;
   --duration-press: 120ms;
   --menu-shift: 6px;
@@ -91,7 +93,6 @@
   --type-distance: 6px;
   --step-action-letter: 20ms;
   --intro-header: 0ms;
-  --intro-logo: 100ms;
   --intro-tags: 900ms;
   --intro-tag-step: 14ms;
   --intro-content: 1200ms;
@@ -126,19 +127,12 @@
   --size-card-ui-narrow: 190px;
   --size-card-action: 36px;
   --size-column-min: 280px;
-  --size-metric-min: 180px;
   --ratio-media: 79 / 45;
+  --size-case-chart: 698px;
+  --opacity-case-image: 0.92;
+  --reveal-margin: -10%;
+  --reveal-margin-edge: 0px;
   --size-experience-period: 200px;
   --size-dot: 4px;
-  --size-logo-width: 91px;
-  --size-logo-height: 119px;
-  --size-logo-box-height: 140px;
-  --logo-slot-left: 53.81%;
-  --logo-slot-top: 41.12%;
-  --logo-slot-width: 41.39%;
-  --logo-slot-height: 31.63%;
-  --size-glow: 181.32px;
-  --offset-glow-top: -51.34px;
-  --offset-glow-left: 26.65px;
   --border-width: 1px;
 }

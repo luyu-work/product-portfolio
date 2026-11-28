@@ -1,4 +1,5 @@
 import type { CSSProperties, ElementType } from 'react'
+import { cx } from '../../../lib/cx'
 import styles from './Text.module.css'
 
 type Variant = 'h1' | 'title-m' | 'title-r' | 'large-text-r' | 'text-sb' | 'text-m' | 'text-r' | 'caption-m' | 'caption-r'
@@ -14,7 +15,7 @@ type TextProps = {
 }
 
 export function Text({ variant, tone = 'primary', as: Tag = 'span', center, typed, children }: TextProps) {
-  const classes = [`type-${variant}`, styles[tone], center ? styles.center : '', typed?.flat ? styles.flat : ''].join(' ')
+  const classes = cx(`type-${variant}`, styles[tone], center && styles.center, typed?.flat && styles.flat)
   if (!typed) return <Tag className={classes}>{children}</Tag>
 
   const text = Array.isArray(children) ? children.join('') : children

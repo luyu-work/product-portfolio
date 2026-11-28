@@ -9,8 +9,8 @@ type ContactListProps = { contacts: Contact[] }
 export function ContactList({ contacts }: ContactListProps) {
   return (
     <div className={styles.list}>
-      {contacts.map((contact) => (
-        <ContactItem key={contact.href} {...contact} />
+      {contacts.map((contact, index) => (
+        <ContactItem key={contact.href} index={index} {...contact} />
       ))}
     </div>
   )

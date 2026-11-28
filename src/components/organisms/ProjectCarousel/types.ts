@@ -2,7 +2,7 @@ import type { MutableRefObject, RefObject } from 'react'
 import type { CardPainter, CardState } from './rasterize'
 import type { BufferGeometry, CanvasTexture, Mesh, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
 
-import type { ProjectDetails } from '../../../i18n/types'
+import type { CaseStudy } from '../../../i18n/types'
 
 export type Project = {
   slug: string
@@ -13,7 +13,7 @@ export type Project = {
   uiRounded?: boolean
   action: string
   size?: 'wide' | 'narrow'
-  details?: ProjectDetails
+  study?: CaseStudy
 }
 
 export type CarouselHandle = { step: (direction: 1 | -1) => void }

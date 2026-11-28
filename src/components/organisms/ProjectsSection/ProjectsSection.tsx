@@ -13,6 +13,7 @@ import { whenIdle } from '../../../lib/idle'
 import { navigate, projectPath } from '../../../lib/router'
 import { loadProjectPage } from '../../../pages/Project/load'
 import { readToken } from '../../../lib/tokens'
+import { cx } from '../../../lib/cx'
 import styles from './ProjectsSection.module.css'
 
 type TabId = 'cases' | 'experience' | 'contacts'
@@ -42,7 +43,7 @@ export function ProjectsSection({ tabs, projects, experience, contacts }: Projec
     const timer = window.setTimeout(() => setIntro(false), TAB_INTRO_MS)
     return () => window.clearTimeout(timer)
   }, [])
-  const contentRef = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   useEffect(() => {
     decodeImages(projects.map((item) => item.image))
     return whenIdle(() => void loadProjectPage())
@@ -62,7 +63,7 @@ export function ProjectsSection({ tabs, projects, experience, contacts }: Projec
     getSmoothScroll()?.start()
     const from = previous.current
     previous.current = active
-    const page = contentRef.current?.closest('main')
+    const page = sectionRef.current?.closest('main')
     const smooth = active === 'contacts' || (from === 'experience' && active === 'cases')
     if (!smooth || jump <= 1 || !page) return
     const scroll = getSmoothScroll()
@@ -78,28 +79,27 @@ export function ProjectsSection({ tabs, projects, experience, contacts }: Projec
 
   return (
     <section
+      ref={sectionRef}
       className={styles.section}
       style={{ '--intro-offset': intro ? 'var(--intro-content)' : '0ms' } as CSSProperties}
     >
       <div className={styles.title}>
         <div className={styles.tabs}>
-          <div className={`${styles.tabSwap} ${swapping ? styles.tabSwapOut : ''}`}>
+          <div className={cx(styles.tabSwap, swapping && styles.tabSwapOut)}>
             <TabList tabs={tabList} active={active} onChange={change} />
           </div>
         </div>
         <div className={styles.navReveal}>
-          <div className={`${styles.nav} ${isCases ? '' : styles.navHidden}`} inert={!isCases}>
+          <div className={cx(styles.nav, !isCases && styles.navHidden)} inert={!isCases}>
             <CarouselNav onPrev={() => carouselRef.current?.step(-1)} onNext={() => carouselRef.current?.step(1)} />
           </div>
         </div>
       </div>
-      <div ref={contentRef}>
-        <div>
-          <h2 className="visually-hidden">{tabs[active]}</h2>
-          <ProjectCarousel ref={carouselRef} projects={projects} active={isCases} onOpen={(card) => navigate(projectPath(projects[card].slug))} />
-          {active === 'experience' && <ExperienceList {...experience} />}
-          {active === 'contacts' && <ContactList contacts={contacts} />}
-        </div>
+      <div className={styles.content}>
+        <h2 className="visually-hidden">{tabs[active]}</h2>
+        <ProjectCarousel ref={carouselRef} projects={projects} active={isCases} onOpen={(card) => navigate(projectPath(projects[card].slug))} />
+        {active === 'experience' && <ExperienceList {...experience} />}
+        {active === 'contacts' && <ContactList contacts={contacts} />}
       </div>
     </section>
   )

@@ -15,7 +15,7 @@ export function App() {
 
   return slug ? (
     <Suspense fallback={null}>
-      <ProjectPage slug={slug} />
+      <ProjectPage key={slug} slug={slug} />
     </Suspense>
   ) : (
     <Home />

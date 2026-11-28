@@ -1,21 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSmoothScroll } from '../../hooks/useSmoothScroll'
+import { getSmoothScroll, useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { useI18n } from '../../i18n/useI18n'
-import { goBack, replace } from '../../lib/router'
+import { caseImage } from '../../lib/caseImages'
+import { goBack, navigate, projectPath, replace } from '../../lib/router'
 import { projectMemory } from '../../lib/projectMemory'
+import { readToken } from '../../lib/tokens'
 import { Scrollbar } from '../../components/molecules/Scrollbar/Scrollbar'
+import { CaseFooter } from '../../components/organisms/CaseFooter/CaseFooter'
+import { CaseHero } from '../../components/organisms/CaseHero/CaseHero'
+import { CaseSection } from '../../components/organisms/CaseSection/CaseSection'
 import { Header } from '../../components/organisms/Header/Header'
-import { ProjectDetails } from '../../components/organisms/ProjectDetails/ProjectDetails'
 import { Page } from '../../components/templates/Page/Page'
 import { buildContent, header } from '../Home/content'
+import styles from './Project.module.css'
 
 type ProjectPageProps = { slug: string }
+
+const scrollTop = () => getSmoothScroll()?.scrollTo(0, { duration: readToken('--duration-scroll-top') / 1000 })
 
 export function ProjectPage({ slug }: ProjectPageProps) {
   useSmoothScroll()
   const { dictionary, locale } = useI18n()
-  const { projects, labels, languageLabel, back } = useMemo(() => buildContent(dictionary, locale), [dictionary, locale])
-  const project = projects.find((item) => item.slug === slug)
+  const { projects, languageLabel, back } = useMemo(() => buildContent(dictionary, locale), [dictionary, locale])
+  const index = projects.findIndex((item) => item.slug === slug)
+  const project = projects[index]
   const [resumed] = useState(() => projectMemory.seen.has(slug))
 
   useEffect(() => {
@@ -29,7 +37,7 @@ export function ProjectPage({ slug }: ProjectPageProps) {
   useEffect(() => {
     if (!project) return
     const previous = document.title
-    document.title = `${project.title} — ${previous}`
+    document.title = `${project.title} – ${previous}`
     return () => {
       document.title = previous
     }
@@ -37,10 +45,25 @@ export function ProjectPage({ slug }: ProjectPageProps) {
 
   if (!project) return null
 
+  const { study } = project
+  const resolve = (image: string) => caseImage(slug, image, locale)
+  const next = projects[(index + 1) % projects.length]
+  const cover = study ? { background: resolve(study.cover), screen: resolve(study.screen) } : { background: project.image }
+
   return (
     <Page resumed={resumed} aside={<Scrollbar />}>
       <Header languageLabel={languageLabel} cv={header.cv} telegram={header.telegram} back={{ label: back, onClick: goBack }} />
-      <ProjectDetails project={project} labels={labels} />
+      <article className={styles.case}>
+        <CaseHero title={project.title} description={project.description} cover={cover} story={study?.story} />
+        {study?.sections.map((section) => (
+          <CaseSection key={section.title} {...section} resolve={resolve} />
+        ))}
+      </article>
+      <CaseFooter
+        back={{ label: back, onClick: goBack }}
+        top={{ label: dictionary.study.top, onClick: scrollTop }}
+        next={{ label: dictionary.study.next, onClick: () => navigate(projectPath(next.slug)) }}
+      />
     </Page>
   )
 }

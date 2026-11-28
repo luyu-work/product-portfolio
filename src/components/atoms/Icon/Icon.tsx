@@ -3,11 +3,12 @@ import whatsapp from '../../../assets/icons/whatsapp.svg'
 import telegram from '../../../assets/icons/telegram.svg'
 import arrowLeft from '../../../assets/icons/arrow-left.svg'
 import arrowRight from '../../../assets/icons/arrow-right.svg'
+import arrowUp from '../../../assets/icons/arrow-up.svg'
 import arrowUpRight from '../../../assets/icons/arrow-up-right.svg'
 import gmail from '../../../assets/icons/gmail.svg'
 import styles from './Icon.module.css'
 
-const icons = { globe, whatsapp, telegram, arrowLeft, arrowRight, arrowUpRight, gmail }
+const icons = { globe, whatsapp, telegram, arrowLeft, arrowRight, arrowUp, arrowUpRight, gmail }
 export type IconName = keyof typeof icons
 const GLYPH = 16
 const LARGE: IconName[] = ['arrowUpRight', 'gmail']

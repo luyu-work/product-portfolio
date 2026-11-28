@@ -1,6 +1,7 @@
 import { Icon } from '../../atoms/Icon/Icon'
 import { Image } from '../../atoms/Image/Image'
 import { Text } from '../../atoms/Text/Text'
+import { cx } from '../../../lib/cx'
 import styles from './ProjectCard.module.css'
 
 type ProjectCardProps = {
@@ -30,7 +31,7 @@ export function ProjectCard({ title, description, image, ui, uiRounded, action, 
       </div>
       <div className={styles.image}>
         <Image src={image} alt="" />
-        {ui && <img className={`${styles.ui} ${uiRounded ? styles.rounded : ''}`} src={ui} alt={title} decoding="async" data-ui />}
+        {ui && <img className={cx(styles.ui, uiRounded && styles.rounded)} src={ui} alt={title} decoding="async" data-ui />}
       </div>
       <div className={styles.content}>
         <Text variant="title-m" tone="body" as="h3">

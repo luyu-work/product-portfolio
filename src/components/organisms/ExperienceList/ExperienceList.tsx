@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Text } from '../../atoms/Text/Text'
 import type { Job } from '../../../i18n/types'
 import { useI18n } from '../../../i18n/useI18n'
@@ -11,7 +12,7 @@ export function ExperienceList({ totalLabel, total, present, jobs }: Experience)
   const months = jobs.map((job) => monthsBetween(job.start, job.end))
   return (
     <div className={styles.list}>
-      <p className={`${styles.card} ${styles.total}`}>
+      <p className={`${styles.card} ${styles.total}`} style={{ '--index': 0 } as CSSProperties}>
         <Text variant="title-m" tone="secondary">
           {totalLabel}
         </Text>
@@ -20,7 +21,7 @@ export function ExperienceList({ totalLabel, total, present, jobs }: Experience)
         </Text>
       </p>
       {jobs.map((job, index) => (
-        <article key={job.company} className={`${styles.card} ${styles.job}`}>
+        <article key={job.company} className={`${styles.card} ${styles.job}`} style={{ '--index': index + 1 } as CSSProperties}>
           <div className={styles.stack}>
             <Text variant="large-text-r" tone="body" as="p">
               {formatDuration(months[index], locale)}
