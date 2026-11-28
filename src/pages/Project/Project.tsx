@@ -13,8 +13,8 @@ type ProjectPageProps = { slug: string }
 
 export function ProjectPage({ slug }: ProjectPageProps) {
   useSmoothScroll()
-  const { dictionary } = useI18n()
-  const { projects, labels, languageLabel, back } = useMemo(() => buildContent(dictionary), [dictionary])
+  const { dictionary, locale } = useI18n()
+  const { projects, labels, languageLabel, back } = useMemo(() => buildContent(dictionary, locale), [dictionary, locale])
   const project = projects.find((item) => item.slug === slug)
   const [resumed] = useState(() => projectMemory.seen.has(slug))
 

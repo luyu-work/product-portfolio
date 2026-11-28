@@ -45,7 +45,6 @@
   flex: none;
   width: var(--size-dot);
   height: var(--size-dot);
-  margin-top: var(--space-2);
   border-radius: var(--radius-full);
   background: var(--color-text-secondary);
 }

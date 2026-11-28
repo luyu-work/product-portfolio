@@ -1,10 +1,14 @@
 import { Text } from '../../atoms/Text/Text'
 import type { Job } from '../../../i18n/types'
+import { useI18n } from '../../../i18n/useI18n'
+import { formatDuration, formatPeriod, monthsBetween, type MonthStamp } from '../../../lib/experience'
 import styles from './ExperienceList.module.css'
 
-type ExperienceListProps = { totalLabel: string; total: string; jobs: Job[] }
+export type Experience = { totalLabel: string; total: string; present: string; jobs: (Job & { start: MonthStamp; end?: MonthStamp })[] }
 
-export function ExperienceList({ totalLabel, total, jobs }: ExperienceListProps) {
+export function ExperienceList({ totalLabel, total, present, jobs }: Experience) {
+  const { locale } = useI18n()
+  const months = jobs.map((job) => monthsBetween(job.start, job.end))
   return (
     <div className={styles.list}>
       <p className={`${styles.card} ${styles.total}`}>
@@ -15,14 +19,14 @@ export function ExperienceList({ totalLabel, total, jobs }: ExperienceListProps)
           {total}
         </Text>
       </p>
-      {jobs.map((job) => (
+      {jobs.map((job, index) => (
         <article key={job.company} className={`${styles.card} ${styles.job}`}>
           <div className={styles.stack}>
             <Text variant="large-text-r" tone="body" as="p">
-              {job.duration}
+              {formatDuration(months[index], locale)}
             </Text>
             <Text variant="caption-r" tone="secondary" as="p">
-              {job.period}
+              {formatPeriod(job.start, job.end, present, locale)}
             </Text>
           </div>
           <div className={styles.content}>
@@ -43,7 +47,7 @@ export function ExperienceList({ totalLabel, total, jobs }: ExperienceListProps)
             <ul className={styles.duties}>
               {job.duties.map((duty) => (
                 <li key={duty}>
-                  <Text variant="text-r" tone="body">
+                  <Text variant="text-r" tone="secondary">
                     {duty}
                   </Text>
                 </li>

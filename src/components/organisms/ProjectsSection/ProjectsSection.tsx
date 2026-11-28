@@ -2,9 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { TabList } from '../TabList/TabList'
 import { CarouselNav } from '../CarouselNav/CarouselNav'
 import { ProjectCarousel, type CarouselHandle, type Project } from '../ProjectCarousel/ProjectCarousel'
-import { ExperienceList } from '../ExperienceList/ExperienceList'
+import { ExperienceList, type Experience } from '../ExperienceList/ExperienceList'
 import { ContactList, type Contact } from '../ContactList/ContactList'
-import type { Dictionary } from '../../../i18n/types'
 import type { CSSProperties } from 'react'
 import gsap from 'gsap'
 import { HEIGHT_EASE, TAB_INTRO_MS } from '../../../config/timing'
@@ -22,7 +21,7 @@ type Tabs = Record<TabId, string>
 type ProjectsSectionProps = {
   tabs: Tabs
   projects: Project[]
-  experience: Dictionary['experience']
+  experience: Experience
   contacts: Contact[]
 }
 

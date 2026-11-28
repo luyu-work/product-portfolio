@@ -15,8 +15,8 @@ export function Home() {
   useEffect(() => {
     homeMemory.seen = true
   }, [])
-  const { dictionary } = useI18n()
-  const { tabs, projects, experience, contacts, hero, languageLabel } = useMemo(() => buildContent(dictionary), [dictionary])
+  const { dictionary, locale } = useI18n()
+  const { tabs, projects, experience, contacts, hero, languageLabel } = useMemo(() => buildContent(dictionary, locale), [dictionary, locale])
   return (
     <Page
       resumed={resumed}

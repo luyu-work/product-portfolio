@@ -5,7 +5,7 @@ export type ProjectDetails = {
   stack: string[]
 }
 
-export type Job = { duration: string; period: string; company: string; role: string; location: string; duties: string[] }
+export type Job = { company: string; role: string; location: string; duties: string[] }
 
 export type DetailLabels = { about: string; problem: string; result: string; stack: string }
 
@@ -17,6 +17,6 @@ export type Dictionary = {
   projectAction: string
   projects: { title: string; description: string; details?: ProjectDetails }[]
   detail: DetailLabels
-  experience: { totalLabel: string; total: string; jobs: Job[] }
+  experience: { totalLabel: string; present: string; jobs: Job[] }
   contacts: { telegram: string; whatsapp: string; email: string }
 }

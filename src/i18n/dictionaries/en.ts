@@ -7,7 +7,7 @@ export const en: Dictionary = {
     name: 'Danil Kharisov',
     role: 'Product designer, Middle',
     aboutTitle: 'About me',
-    about: 'Based in Bishkek. I specialize in B2B, B2G, B2E and B2C projects. Currently working on a fintech product. 3 years of experience',
+    about: 'Based in Bishkek. I specialize in B2B, B2G, B2E and B2C projects. Currently working on a fintech product. {experience} of experience',
     skillsTitle: 'Skills',
     skills: ['B2E', 'B2G', 'B2B', 'B2C', 'A/B tests', 'Usability testing', 'Analytics', 'Metrics', 'Animations', 'Job Story', 'Interviews', 'Hypotheses'],
   },
@@ -32,19 +32,15 @@ export const en: Dictionary = {
   ],
   experience: {
     totalLabel: 'Total experience:',
-    total: '3 years',
+    present: 'present',
     jobs: [
       {
-        duration: '4 months',
-        period: 'Sep 2026 - present',
         company: 'Kagan Tech',
         role: 'Product designer',
         location: 'Kyrgyzstan, Bishkek, 115a Sydykova St.',
         duties: ['- designing B2B interfaces for virtualization and monitoring systems and internal B2E services;', '- analyzing ATHT, FRT and ASAT metrics;'],
       },
       {
-        duration: '1 year 3 months',
-        period: 'May 2025 - Aug 2026',
         company: 'Digital Virtual Assistants',
         role: 'Product designer',
         location: 'Remote',
@@ -60,8 +56,6 @@ export const en: Dictionary = {
         ],
       },
       {
-        duration: '6 months',
-        period: 'Oct 2024 – Mar 2025',
         company: 'Tages',
         role: 'UI/UX designer',
         location: 'Bashkortostan, Ufa, 13/2 50-letiya Oktyabrya St.',
@@ -75,8 +69,6 @@ export const en: Dictionary = {
         ],
       },
       {
-        duration: '11 months',
-        period: 'Sep 2023 – Jul 2024',
         company: 'ITCode',
         role: 'UI/UX designer',
         location: 'Bashkortostan, Ufa, 54/1 Karaidelskaya St.',
