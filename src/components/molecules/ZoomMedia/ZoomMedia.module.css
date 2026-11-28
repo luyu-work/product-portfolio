@@ -16,6 +16,24 @@
   position: relative;
   cursor: pointer;
 }
+.still {
+  position: relative;
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.dim {
+  filter: brightness(var(--opacity-case-image));
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.empty {
+  visibility: hidden;
+}
 .play {
   position: absolute;
   top: 50%;
@@ -27,7 +45,13 @@
   background: var(--color-surface-viewer-close);
   color: var(--color-viewer-close);
   translate: -50% -50%;
-  transition: scale var(--duration-press) var(--ease-smooth);
+  transition:
+    scale var(--duration-press) var(--ease-smooth),
+    opacity var(--duration-reveal) var(--ease-smooth);
+}
+.away {
+  opacity: 0;
+  transition-duration: var(--duration-press), var(--duration-viewer);
 }
 .video:active .play {
   scale: var(--scale-video-play-pressed);

@@ -4,6 +4,7 @@
   gap: var(--space-8);
   height: var(--size-viewer-controls);
   padding-right: var(--space-12);
+  padding-left: calc((var(--size-viewer-controls) - var(--size-viewer-toggle)) / 2);
   border-radius: var(--radius-8);
   background: var(--color-surface-viewer-close);
   color: var(--color-viewer-time);
@@ -17,9 +18,9 @@
   position: relative;
   isolation: isolate;
   flex-shrink: 0;
-  width: var(--size-viewer-controls);
-  height: var(--size-viewer-controls);
-  border-radius: var(--radius-8);
+  width: var(--size-viewer-toggle);
+  height: var(--size-viewer-toggle);
+  border-radius: var(--radius-6);
   color: var(--color-viewer-close);
 }
 .toggle::before {
@@ -47,6 +48,8 @@
   outline: none;
 }
 .time {
+  position: relative;
+  top: var(--space-1);
   display: flex;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;

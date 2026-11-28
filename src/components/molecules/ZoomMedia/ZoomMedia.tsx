@@ -4,7 +4,7 @@ import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
 import { readText, readToken } from '../../../lib/tokens'
 import { Icon } from '../../atoms/Icon/Icon'
-import { MediaViewer, type MediaSource } from '../MediaViewer/MediaViewer'
+import { MediaViewer, type MediaSize } from '../MediaViewer/MediaViewer'
 import styles from './ZoomMedia.module.css'
 
 type ZoomMediaProps = {
@@ -17,51 +17,99 @@ type ZoomMediaProps = {
   dim?: boolean
   lazy?: boolean
 }
-type Opened = { source: MediaSource; keyboard: boolean }
+type Opened = { source: HTMLElement; natural: MediaSize; keyboard: boolean }
 
-function usePreload(video: RefObject<HTMLVideoElement | null>, enabled: boolean) {
+const SECONDS = 1000
+
+function createPlayer(src: string, poster?: string) {
+  const video = document.createElement('video')
+  video.muted = true
+  video.loop = true
+  video.playsInline = true
+  video.preload = 'metadata'
+  if (poster) video.poster = poster
+  video.src = src
+  video.currentTime = readToken('--video-poster-time') / SECONDS
+  return video
+}
+
+function usePlayer(src: string, poster: string | undefined, enabled: boolean) {
+  const player = useRef<HTMLVideoElement | null>(null)
+  const get = useCallback(() => {
+    if (!player.current) player.current = createPlayer(src, poster)
+    return player.current
+  }, [src, poster])
+
   useEffect(() => {
-    const element = video.current
+    return () => {
+      player.current?.removeAttribute('src')
+      player.current?.load()
+      player.current = null
+    }
+  }, [src, poster])
+
+  const warm = useCallback(() => {
+    if (enabled) get().preload = 'auto'
+  }, [enabled, get])
+
+  return { get, warm }
+}
+
+function useNearViewport(target: RefObject<HTMLElement | null>, enabled: boolean, onNear: () => void) {
+  useEffect(() => {
+    const element = target.current
     if (!enabled || !element) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
-        element.preload = 'metadata'
+        onNear()
         observer.disconnect()
       },
       { rootMargin: `${readText('--video-preload-margin')} 0px` },
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [video, enabled])
+  }, [target, enabled, onNear])
 }
-
-const whenLoaded = (video: HTMLVideoElement) =>
-  new Promise<void>((resolve) => {
-    if (video.videoWidth > 0) return resolve()
-    video.addEventListener('loadedmetadata', () => resolve(), { once: true })
-    video.preload = 'metadata'
-  })
 
 export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdrop, dim, lazy }: ZoomMediaProps) {
   const { dictionary } = useI18n()
   const trigger = useRef<HTMLButtonElement>(null)
   const image = useRef<HTMLImageElement>(null)
-  const video = useRef<HTMLVideoElement>(null)
+  const still = useRef<HTMLSpanElement>(null)
+  const frame = useRef<HTMLCanvasElement>(null)
   const [opened, setOpened] = useState<Opened | null>(null)
+  const [captured, setCaptured] = useState(false)
   const keyboard = opened?.keyboard ?? false
   const isVideo = kind === 'video'
   const size = readToken('--size-viewer-close')
+  const player = usePlayer(src, poster, isVideo)
+  const preload = useCallback(() => player.get(), [player])
 
-  usePreload(video, isVideo)
+  useNearViewport(still, isVideo, preload)
+  useEffect(() => setCaptured(false), [src])
 
   const open = (event: MouseEvent) => {
     const keyboard = event.detail === 0
-    if (video.current) {
-      const element = video.current
-      whenLoaded(element).then(() => setOpened({ source: element, keyboard }))
-    } else if (image.current && image.current.naturalWidth > 0) setOpened({ source: image.current, keyboard })
+    const picture = image.current
+    if (!picture || picture.naturalWidth === 0) return
+    const video = isVideo ? player.get() : null
+    if (video) video.preload = 'auto'
+    const natural = video?.videoWidth ? { width: video.videoWidth, height: video.videoHeight } : { width: picture.naturalWidth, height: picture.naturalHeight }
+    setOpened({ source: isVideo && still.current ? still.current : picture, natural, keyboard })
   }
+
+  const capture = useCallback((video: HTMLVideoElement) => {
+    const canvas = frame.current
+    const context = canvas?.getContext('2d')
+    if (!canvas || !context || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return
+    canvas.width = video.videoWidth
+    canvas.height = video.videoHeight
+    context.clearRect(0, 0, canvas.width, canvas.height)
+    context.drawImage(video, 0, 0)
+    setCaptured(true)
+  }, [])
+
   const closed = useCallback(() => {
     setOpened(null)
     if (keyboard) trigger.current?.focus({ preventScroll: true })
@@ -75,11 +123,16 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
         type="button"
         aria-label={isVideo ? dictionary.study.play : dictionary.study.zoom}
         onClick={open}
+        onPointerEnter={isVideo ? player.warm : undefined}
+        onFocus={isVideo ? player.warm : undefined}
       >
         {isVideo ? (
           <>
-            <video ref={video} className={styles.media} src={src} poster={poster} aria-label={alt} muted playsInline preload="none" />
-            <span className={styles.play}>
+            <span ref={still} className={cx(styles.still, dim && styles.dim)}>
+              <img ref={image} className={styles.media} src={poster} alt="" draggable={false} decoding="async" />
+              <canvas ref={frame} className={cx(styles.frame, !captured && styles.empty)} aria-hidden="true" />
+            </span>
+            <span className={cx(styles.play, opened && styles.away)}>
               <Icon name="play" frame={{ width: size, height: size }} />
             </span>
           </>
@@ -90,11 +143,14 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
       {opened && (
         <MediaViewer
           source={opened.source}
+          natural={opened.natural}
+          video={isVideo ? player.get() : undefined}
           keyboard={opened.keyboard}
           backdrop={backdrop}
           dim={dim}
           src={src}
           alt={alt}
+          onCapture={capture}
           onClosed={closed}
         />
       )}

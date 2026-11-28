@@ -145,13 +145,12 @@
   --ratio-case-video: 792 / 495;
   --video-preload-margin: 400px;
   --video-poster-time: 2000ms;
-  --viewer-video-wait: 800ms;
   --scale-video-play-pressed: 0.94;
   --size-viewer-controls: 32px;
+  --size-viewer-toggle: 28px;
   --space-viewer-controls: var(--space-8);
   --space-viewer-controls-side: var(--space-16);
   --size-viewer-controls-max: 600px;
-  --scale-viewer-fade: 0.96;
   --size-viewer-track: 4px;
   --size-viewer-thumb: 10px;
   --size-viewer-thumb-grow: 1px;
@@ -166,6 +165,7 @@
   --size-viewer-close: 36px;
   --layer-viewer: 30;
   --duration-viewer: 420ms;
+  --viewer-ease-trim: 0.6;
   --duration-viewer-drop: 260ms;
   --duration-viewer-pop: 360ms;
   --ease-viewer-pop: cubic-bezier(0.34, 1.8, 0.64, 1);

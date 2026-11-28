@@ -10,7 +10,6 @@ type ViewerOptions = {
   natural: { width: number; height: number }
   dim: boolean
   settling: string
-  entrance?: 'flight' | 'fade'
   onOpened?: () => void
   onClosing?: () => Promise<void> | void
   onClosed: () => void
@@ -20,6 +19,13 @@ type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number 
 
 const IDENTITY: Zoom = { s: 1, x: 0, y: 0 }
 const WARM_FRAMES = 2
+
+function trimmed(ease: (t: number) => number, cut: number) {
+  const end = ease(cut)
+  return (t: number) => ease(t * cut) / end
+}
+
+const snapToDevice = (value: number) => Math.round(value * devicePixelRatio) / devicePixelRatio
 
 function afterFrames(count: number, callback: () => void) {
   if (count === 0) return callback()
@@ -38,6 +44,7 @@ function readSettings() {
     slotScale: readToken('--scale-viewer-slot'),
     slotDrop: readToken('--viewer-slot-drop'),
     easing: readText('--ease-smooth'),
+    trim: readToken('--viewer-ease-trim'),
     max: readToken('--scale-viewer-max'),
     double: readToken('--scale-viewer-double'),
     swipe: readToken('--viewer-swipe-distance'),
@@ -52,15 +59,14 @@ function readSettings() {
     controlsGap: readToken('--space-viewer-controls'),
     controlsSide: readToken('--space-viewer-controls-side'),
     controlsMax: readToken('--size-viewer-controls-max'),
-    fadeScale: readToken('--scale-viewer-fade'),
   }
 }
 
-export function createViewer(el: ViewerElements, { source, natural, dim, settling, entrance = 'flight', onOpened, onClosing, onClosed }: ViewerOptions) {
+export function createViewer(el: ViewerElements, { source, natural, dim, settling, onOpened, onClosing, onClosed }: ViewerOptions) {
   const settings = readSettings()
   const brightness = dim ? settings.dim : 1
   const radius = settings.radius
-  const ease = parseBezier(settings.easing)
+  const ease = trimmed(parseBezier(settings.easing), settings.trim)
   const popEase = parseBezier(settings.popEasing)
   const sourceRadius = parseFloat(getComputedStyle(source).borderTopLeftRadius) || 0
 
@@ -87,13 +93,14 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
 
   function placeControls() {
     if (!el.controls) return
-    const { inset, controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max } = settings
-    const below = inset > height
+    const { controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max } = settings
     const bottom = box.top + box.height
+    const space = frame.height - bottom
+    const below = space > height
     const width = Math.min(max, frame.width - side * 2)
     Object.assign(el.controls.style, {
       left: `${box.left + (box.width - width) / 2}px`,
-      top: `${below ? bottom + (inset - height) / 2 : bottom - height - gap}px`,
+      top: `${below ? bottom + (space - height) / 2 : bottom - height - gap}px`,
       width: `${width}px`,
     })
   }
@@ -130,8 +137,10 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
 
   function sourcePose(): Pose {
     const rect = source.getBoundingClientRect()
-    const point = toLayer(frame, rect.left, rect.top)
-    return { x: point.x - box.left, y: point.y - box.top, k: (rect.width * frame.scale) / box.width }
+    const left = snapToDevice(rect.left)
+    const width = snapToDevice(rect.right) - left
+    const point = toLayer(frame, left, snapToDevice(rect.top))
+    return { x: point.x - box.left, y: point.y - box.top, k: (width * frame.scale) / box.width }
   }
 
   function sourceSlot(): Rect | undefined {
@@ -177,18 +186,6 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
     if (opening) return [{ ...drop, from: page, to: center }, { ...main, from: center, to: view }]
     return [{ ...main, from: view, to: center }, { ...drop, from: center, to: dropped }, { ...pop, ease: popEase, from: dropped, to: page }]
   }
-  function fadeIn() {
-    const s = settings.fadeScale
-    const shrunk = poseTransform({ x: (box.width * (1 - s)) / 2, y: (box.height * (1 - s)) / 2, k: s })
-    const timing = { duration: settings.duration, easing: settings.easing, fill: 'both' as const }
-    const appear = [{ opacity: 0 }, { opacity: 1 }]
-    return [
-      el.stage.animate([{ opacity: 0, transform: shrunk }, { opacity: 1, transform: poseTransform({ x: 0, y: 0, k: 1 }) }], timing),
-      el.overlay.animate(appear, timing),
-      ...chrome.map((element) => element.animate(appear, timing)),
-    ]
-  }
-
   function flight(segments: Segment[]) {
     const motion = buildMotion(segments, box)
     const timing = { duration: motion.duration, fill: 'both' as const }
@@ -211,13 +208,11 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
   function open() {
     layout()
     paint()
-    const fade = entrance === 'fade'
-    if (!fade) source.style.visibility = 'hidden'
-    play(fade ? fadeIn() : flight(path(true)), true)
+    source.style.visibility = 'hidden'
+    play(flight(path(true)), true)
       .then((animations) => {
         if (closing) return
         animations.forEach((animation) => animation.cancel())
-        source.style.visibility = 'hidden'
         onOpened?.()
       })
       .catch(() => {})

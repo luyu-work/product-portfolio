@@ -2,5 +2,4 @@
   width: 100%;
   aspect-ratio: var(--ratio-case-video);
   border-radius: var(--radius-case-image);
-  opacity: var(--opacity-case-image);
 }

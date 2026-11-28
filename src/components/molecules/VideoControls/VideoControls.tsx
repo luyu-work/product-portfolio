@@ -24,11 +24,11 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
   const scrubbing = useRef(false)
   const resume = useRef(false)
   const pending = useRef<number | null>(null)
+  const target = useRef<number | null>(null)
   const [playing, setPlaying] = useState(!video.paused)
   const [time, setTime] = useState(Math.floor(video.currentTime))
   const [duration, setDuration] = useState(video.duration || 0)
   const [visible, setVisible] = useState(false)
-
 
   useEffect(() => {
     const sync = () => {
@@ -46,7 +46,7 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
     let frame = 0
     const tick = () => {
       const input = seek.current
-      if (input && !scrubbing.current) {
+      if (input && !scrubbing.current && !video.seeking) {
         input.value = String(video.currentTime)
         input.style.setProperty('--progress', `${(video.currentTime / (video.duration || 1)) * 100}%`)
       }
@@ -89,14 +89,17 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
     }
   }, [video, surface])
 
+  const seekTo = (time: number) => {
+    if (video.seeking) pending.current = time
+    else video.currentTime = time
+  }
+
   const scrubTo = (value: number) => {
-    const target = Math.min(Math.max(value, 0), duration)
-    seek.current?.style.setProperty('--progress', `${(target / (duration || 1)) * 100}%`)
-    if (video.seeking) {
-      pending.current = target
-      return
-    }
-    video.currentTime = target
+    const time = Math.min(Math.max(value, 0), duration)
+    seek.current?.style.setProperty('--progress', `${(time / (duration || 1)) * 100}%`)
+    setTime(Math.floor(time))
+    if (scrubbing.current) target.current = time
+    else seekTo(time)
   }
 
   useEffect(() => {
@@ -117,6 +120,8 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
       'pointerup',
       () => {
         scrubbing.current = false
+        if (target.current !== null) seekTo(target.current)
+        target.current = null
         if (resume.current) video.play().catch(() => {})
       },
       { once: true },
@@ -131,7 +136,7 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
     scrubTo(video.currentTime + direction * step)
   }
 
-  const size = readToken('--size-viewer-controls')
+  const size = readToken('--size-viewer-toggle')
   const hover = (value: boolean) => (event: { pointerType: string }) => {
     if (event.pointerType === 'mouse') hovered.current = value
   }
