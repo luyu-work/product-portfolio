@@ -54,6 +54,7 @@
   padding-bottom: var(--space-1);
 }
 .icon {
+  --icon-stroke: 2.1px;
   width: var(--size-icon);
   height: var(--size-icon);
 }

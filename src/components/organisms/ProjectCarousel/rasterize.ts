@@ -79,7 +79,6 @@ const ARROW = (() => {
   return {
     path: new Path2D(path?.getAttribute('d') ?? ''),
     grid: svg.viewBox.baseVal.width,
-    stroke: parseFloat(path?.getAttribute('stroke-width') ?? '1'),
   }
 })()
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
@@ -98,7 +97,7 @@ type Action = {
   font: string
   color: string
   baseline: number
-  icon: { x: number; middle: number; size: number }
+  icon: { x: number; middle: number; size: number; stroke: number }
   step: number
   letterDuration: number
   distance: number
@@ -110,7 +109,9 @@ function readAction(context: CanvasRenderingContext2D, label: HTMLElement, outer
   const textBox = label.firstElementChild as HTMLElement
   const style = getComputedStyle(textBox.firstElementChild as HTMLElement)
   const gap = parseFloat(getComputedStyle(label).columnGap) * ratio
-  const size = (label.lastElementChild as HTMLElement).getBoundingClientRect().width * ratio
+  const iconBox = label.lastElementChild as HTMLElement
+  const size = iconBox.getBoundingClientRect().width * ratio
+  const stroke = parseFloat(getComputedStyle(iconBox).getPropertyValue('--icon-stroke')) || 1
   const font = `${style.fontWeight} ${parseFloat(style.fontSize) * ratio}px ${style.fontFamily}`
   context.font = font
   context.letterSpacing = '0px'
@@ -127,7 +128,7 @@ function readAction(context: CanvasRenderingContext2D, label: HTMLElement, outer
     font,
     color: readColor('--color-text-card-action'),
     baseline,
-    icon: { x: left + metrics.width + gap, middle, size },
+    icon: { x: left + metrics.width + gap, middle, size, stroke },
     step,
     letterDuration,
     distance: readNumber('--type-distance') * ratio,
@@ -155,7 +156,7 @@ function drawAction(context: CanvasRenderingContext2D, action: Action, reveal: n
     const y = icon.middle - icon.size / 2 + (1 - p) * distance
     context.globalAlpha = p
     context.strokeStyle = color
-    context.lineWidth = ARROW.stroke
+    context.lineWidth = icon.stroke
     context.lineCap = 'round'
     context.lineJoin = 'round'
     context.translate(icon.x, y)
