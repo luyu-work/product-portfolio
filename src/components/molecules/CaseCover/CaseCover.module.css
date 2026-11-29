@@ -4,6 +4,7 @@
   align-items: safe center;
   padding: var(--space-20);
   aspect-ratio: var(--ratio-media);
+  min-height: 0;
   overflow: clip;
   border-radius: var(--radius-16);
   background: var(--color-surface-card);

@@ -29,7 +29,7 @@ export const x: CaseStudy = {
         {
           type: 'text',
           text: ['I collected the results in a spreadsheet for quick work. It covers audience and competitor analysis, hypotheses and the scenario'],
-          link: { label: 'Open spreadsheet', href: 'https://docs.google.com/spreadsheets/d/1IzsuJAeZbcdvulhQvx3fBoZG2PLoqZSHW5dQs7WRcTc/edit?gid=456598918#gid=456598918' },
+          link: { label: 'Open spreadsheet', href: 'https://docs.google.com/spreadsheets/d/1A7781zzPFgl0WKekvPMkX1Mc4OXblRplg_8GX1ngXe0/edit?gid=456598918#gid=456598918' },
         },
       ],
     },

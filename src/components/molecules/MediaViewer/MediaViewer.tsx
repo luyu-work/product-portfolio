@@ -18,13 +18,14 @@ type MediaViewerProps = {
   keyboard: boolean
   backdrop?: boolean
   dim?: boolean
+  rounded?: boolean
   src: string
   alt: string
   onCapture?: (video: HTMLVideoElement) => void
   onClosed: () => void
 }
 
-export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = false, src, alt, onCapture, onClosed }: MediaViewerProps) {
+export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = false, rounded = true, src, alt, onCapture, onClosed }: MediaViewerProps) {
   const { dictionary } = useI18n()
   const layer = useRef<HTMLDivElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
@@ -67,6 +68,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       source,
       natural,
       dim,
+      rounded,
       settling: styles.settling,
       onOpened: () => {
         if (!active || !video) return
@@ -91,7 +93,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       instance.destroy()
       scroll?.start()
     }
-  }, [source, natural, video, keyboard, dim])
+  }, [source, natural, video, keyboard, dim, rounded])
 
   const size = readToken('--size-viewer-close')
   return createPortal(

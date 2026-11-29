@@ -7,7 +7,7 @@ export function CaseCover({ background, screen, alt }: CaseCoverProps) {
   return (
     <div className={styles.cover}>
       <img className={styles.background} src={background} alt="" decoding="async" />
-      {screen && <ZoomMedia src={screen} alt={alt} className={styles.screen} dim />}
+      {screen && <ZoomMedia src={screen} alt={alt} className={styles.screen} dim rounded={false} />}
     </div>
   )
 }

@@ -9,6 +9,7 @@ type ViewerOptions = {
   source: HTMLElement
   natural: { width: number; height: number }
   dim: boolean
+  rounded: boolean
   settling: string
   onOpened?: () => void
   onClosing?: () => Promise<void> | void
@@ -58,13 +59,13 @@ function readSettings() {
   }
 }
 
-export function createViewer(el: ViewerElements, { source, natural, dim, settling, onOpened, onClosing, onClosed }: ViewerOptions) {
+export function createViewer(el: ViewerElements, { source, natural, dim, rounded, settling, onOpened, onClosing, onClosed }: ViewerOptions) {
   const settings = readSettings()
   const brightness = dim ? settings.dim : 1
-  const radius = settings.radius
   const curve = trimBezier(readBezier(settings.easing), settings.trim)
   const popCurve = readBezier(settings.popEasing)
   const sourceRadius = parseFloat(getComputedStyle(source).borderTopLeftRadius) || 0
+  const radius = rounded ? settings.radius : sourceRadius
 
   let frame = readFrame()
   let box = fit(natural, frame, settings.inset)

@@ -16,6 +16,7 @@ type ZoomMediaProps = {
   className?: string
   backdrop?: boolean
   dim?: boolean
+  rounded?: boolean
   lazy?: boolean
 }
 type Opened = { source: HTMLElement; natural: MediaSize; keyboard: boolean }
@@ -50,7 +51,7 @@ function usePlayer(src: string, poster?: string, start?: number) {
   return get
 }
 
-export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, backdrop, dim, lazy }: ZoomMediaProps) {
+export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, backdrop, dim, rounded, lazy }: ZoomMediaProps) {
   const { dictionary } = useI18n()
   const trigger = useRef<HTMLButtonElement>(null)
   const image = useRef<HTMLImageElement>(null)
@@ -119,6 +120,7 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
           keyboard={opened.keyboard}
           backdrop={backdrop}
           dim={dim}
+          rounded={rounded}
           src={src}
           alt={alt}
           onCapture={capture}
