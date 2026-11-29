@@ -19,29 +19,27 @@ export function Text({ variant, tone = 'primary', as: Tag = 'span', center, type
   if (!typed) return <Tag className={classes}>{children}</Tag>
 
   const text = Array.isArray(children) ? children.join('') : children
-  let position = 0
+  const words = text.split(' ').map((word) => [...word])
+  const starts = words.map((_, index) => words.slice(0, index).reduce((sum, chars) => sum + chars.length + 1, 0))
   return (
     <Tag className={classes}>
       <span className="visually-hidden">{text}</span>
       <span aria-hidden="true" key={text}>
-        {text.split(' ').map((word, wordIndex) => {
-          if (wordIndex > 0) position++
-          return (
-            <span key={wordIndex}>
-              {wordIndex > 0 && ' '}
-              <span className={styles.word}>
-                {[...word].map((char, charIndex) => {
-                  const style = { '--char-delay': `${typed.delay + position++ * typed.step}ms` } as CSSProperties
-                  return (
-                    <span key={charIndex} className={styles.char} style={style}>
-                      {char}
-                    </span>
-                  )
-                })}
-              </span>
+        {words.map((chars, wordIndex) => (
+          <span key={wordIndex}>
+            {wordIndex > 0 && ' '}
+            <span className={styles.word}>
+              {chars.map((char, charIndex) => {
+                const style = { '--char-delay': `${typed.delay + (starts[wordIndex] + charIndex) * typed.step}ms` } as CSSProperties
+                return (
+                  <span key={charIndex} className={styles.char} style={style}>
+                    {char}
+                  </span>
+                )
+              })}
             </span>
-          )
-        })}
+          </span>
+        ))}
       </span>
     </Tag>
   )

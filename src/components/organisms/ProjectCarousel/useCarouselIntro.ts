@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { pixelRatio } from '../../../lib/tokens'
 import { decodeImages } from './rasterize'
@@ -11,9 +11,9 @@ import type { Geometry, Gl, Runtime } from './types'
 type IntroApi = { renderDom: () => void; renderGl: () => void; syncHover: () => void }
 
 export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: boolean, { renderDom, renderGl, syncHover }: IntroApi) {
-  const { sceneRef, cardsRef, canvasRef, gl, introPlayed, interactive, fallback, cardEls, hovers, reveals, hoverIndex, tween } = runtime
+  const { sceneRef, cardsRef, canvasRef, glRef, introPlayedRef, interactiveRef, fallbackRef, cardElsRef, hoversRef, revealsRef, hoverIndexRef, tweenRef } = runtime
 
-  useLayoutEffect(() => {
+  const mount = useEffectEvent(() => {
     const cards = cardsRef.current
     const canvas = canvasRef.current
     const sceneEl = sceneRef.current
@@ -27,26 +27,26 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: b
     let rebuilding = false
 
     const showFallback = () => {
-      fallback.current = true
-      interactive.current = true
-      introPlayed.current = true
+      fallbackRef.current = true
+      interactiveRef.current = true
+      introPlayedRef.current = true
       cards.style.opacity = '1'
       cards.style.pointerEvents = 'auto'
       renderDom()
     }
 
     const refit = async () => {
-      const context = gl.current
+      const context = glRef.current
       if (!context || sceneEl.clientWidth === 0 || rebuilding) return
       const ratio = pixelRatio()
       if (ratio !== context.ratio) {
         rebuilding = true
-        const done = await rebuildPieces(context, cardEls.current, ratio, geometry, () => cancelled)
+        const done = await rebuildPieces(context, cardElsRef.current, ratio, geometry, () => cancelled)
         rebuilding = false
         if (!done) return
-        hoverIndex.current = -1
-        hovers.current = cardEls.current.map(() => 0)
-        reveals.current = cardEls.current.map(() => 0)
+        hoverIndexRef.current = -1
+        hoversRef.current = cardElsRef.current.map(() => 0)
+        revealsRef.current = cardElsRef.current.map(() => 0)
       }
       fitGl(context, sceneEl)
       renderGl()
@@ -75,13 +75,13 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: b
           else window.setTimeout(resolve, FRAME_MS)
         })
 
-      const loading = Promise.all([import('./three'), decodeImages(cardEls.current)])
+      const loading = Promise.all([import('./three'), decodeImages(cardElsRef.current)])
       await document.fonts.ready
       if (!resumed) await Promise.race([new Promise((resolve) => window.setTimeout(resolve, PAGE_INTRO_MS)), arrived])
       if (cancelled) return
       const [[three]] = await Promise.all([loading])
       if (cancelled) return
-      const textures = await rasterizeAll(cardEls.current, pixelRatio(), () => cancelled, pause)
+      const textures = await rasterizeAll(cardElsRef.current, pixelRatio(), () => cancelled, pause)
       if (cancelled) return
 
       const scene = { three, runtime, geometry, textures, pause, isCancelled: () => cancelled, renderGl }
@@ -107,7 +107,7 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: b
 
       try {
         if (!prepared) await prepareScene(scene)
-        else fitGl(gl.current as Gl, sceneEl)
+        else fitGl(glRef.current as Gl, sceneEl)
         if (cancelled) return
       } catch {
         showFallback()
@@ -122,57 +122,63 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: b
 
     return () => {
       cancelled = true
-      if (introPlayed.current) {
+      if (introPlayedRef.current) {
         const { snaps } = geometry
-        const offset = runtime.state.current.offset
+        const offset = runtime.stateRef.current.offset
         carouselMemory.offset = snaps.reduce((best, snap) => (Math.abs(snap - offset) < Math.abs(best - offset) ? snap : best), snaps[0] ?? 0)
       }
       observer?.disconnect()
       timeline?.kill()
       window.cancelAnimationFrame(resizeFrame)
       window.removeEventListener('resize', onResize)
-      gsap.killTweensOf([canvas, hovers.current, reveals.current])
-      if (gl.current) {
-        disposePieces(gl.current)
-        gl.current.renderer.dispose()
-        gl.current = null
+      gsap.killTweensOf([canvas, hoversRef.current, revealsRef.current])
+      if (glRef.current) {
+        disposePieces(glRef.current)
+        glRef.current.renderer.dispose()
+        glRef.current = null
       }
-      interactive.current = false
-      introPlayed.current = false
+      interactiveRef.current = false
+      introPlayedRef.current = false
     }
-  }, [])
+  })
+
+  useLayoutEffect(() => mount(), [])
 
   const firstGeometry = useRef(geometry)
-  useLayoutEffect(() => {
-    const context = gl.current
+  const rebuild = useEffectEvent(() => {
+    const context = glRef.current
     if (firstGeometry.current === geometry) return
     firstGeometry.current = geometry
-    if (!context || fallback.current) return
+    if (!context || fallbackRef.current) return
     let stale = false
     void (async () => {
       const ratio = pixelRatio()
-      if (!(await rebuildPieces(context, cardEls.current, ratio, geometry, () => stale))) return
-      hoverIndex.current = -1
-      hovers.current = cardEls.current.map(() => 0)
-      reveals.current = cardEls.current.map(() => 0)
+      if (!(await rebuildPieces(context, cardElsRef.current, ratio, geometry, () => stale))) return
+      hoverIndexRef.current = -1
+      hoversRef.current = cardElsRef.current.map(() => 0)
+      revealsRef.current = cardElsRef.current.map(() => 0)
       renderGl()
     })()
     return () => {
       stale = true
     }
-  }, [geometry])
+  })
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => rebuild(), [geometry])
+
+  const reveal = useEffectEvent(() => {
     const canvas = canvasRef.current
     const sceneEl = sceneRef.current
-    const context = gl.current
-    if (!active || !introPlayed.current || !canvas || !sceneEl || !context || fallback.current) return
-    tween.current?.kill()
+    const context = glRef.current
+    if (!active || !introPlayedRef.current || !canvas || !sceneEl || !context || fallbackRef.current) return
+    tweenRef.current?.kill()
     fitGl(context, sceneEl)
     renderGl()
     const fade = gsap.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: REVEAL_FADE, ease: 'none' })
     return () => {
       fade.kill()
     }
-  }, [active])
+  })
+
+  useLayoutEffect(() => reveal(), [active])
 }

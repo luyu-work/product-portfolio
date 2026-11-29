@@ -46,7 +46,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
 
   useLayoutEffect(() => {
     if (!video || !stage.current) return
-    video.className = mediaClass
+    video.setAttribute('class', mediaClass)
     video.setAttribute('aria-label', alt)
     stage.current.append(video)
     return () => {

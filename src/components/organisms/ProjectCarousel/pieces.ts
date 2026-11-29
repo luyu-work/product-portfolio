@@ -4,7 +4,7 @@ import { pixelRatio, readToken } from '../../../lib/tokens'
 import { CURL } from './config'
 import type { Geometry, Gl, Piece } from './types'
 
-export function makeTexture(three: Gl['three'], renderer: WebGLRenderer, canvas: HTMLCanvasElement) {
+function makeTexture(three: Gl['three'], renderer: WebGLRenderer, canvas: HTMLCanvasElement) {
   const texture = new three.CanvasTexture(canvas)
   texture.colorSpace = three.SRGBColorSpace
   texture.premultiplyAlpha = true

@@ -13,6 +13,9 @@ const format = (seconds: number) => {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
 }
 const toggle = (video: HTMLVideoElement) => (video.paused ? video.play().catch(() => {}) : video.pause())
+const jump = (video: HTMLVideoElement, time: number) => {
+  video.currentTime = time
+}
 const isControl = (target: EventTarget | null) => target instanceof Element && target.closest('button, input') !== null
 
 export function VideoControls({ video, surface }: VideoControlsProps) {
@@ -90,7 +93,7 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
 
   const seekTo = (time: number) => {
     if (video.seeking) pending.current = time
-    else video.currentTime = time
+    else jump(video, time)
   }
 
   const scrubTo = (value: number) => {
@@ -104,7 +107,7 @@ export function VideoControls({ video, surface }: VideoControlsProps) {
   useEffect(() => {
     const next = () => {
       if (pending.current === null) return
-      video.currentTime = pending.current
+      jump(video, pending.current)
       pending.current = null
     }
     video.addEventListener('seeked', next)

@@ -32,7 +32,7 @@ function createRenderer(three: Gl['three'], canvas: HTMLCanvasElement) {
 }
 
 export async function prepareScene({ three, runtime, geometry, textures, pause, isCancelled, renderGl }: SceneArgs) {
-  const { canvasRef, sceneRef, state, gl, bendTable, bendCount } = runtime
+  const { canvasRef, sceneRef, stateRef, glRef, bendTableRef, bendCountRef } = runtime
   const canvas = canvasRef.current as HTMLCanvasElement
   const sceneEl = sceneRef.current as HTMLDivElement
   const renderer = createRenderer(three, canvas)
@@ -40,7 +40,7 @@ export async function prepareScene({ three, runtime, geometry, textures, pause, 
   fitGl(context, sceneEl)
   context.pieces = buildPieces(three, textures, renderer, geometry)
   context.pieces.forEach((piece) => context.scene.add(piece.mesh))
-  bendCount.current = buildTable(BEND_LENGTH, 1 / CURL.radius, bendTable.current)
+  bendCountRef.current = buildTable(BEND_LENGTH, 1 / CURL.radius, bendTableRef.current)
   for (const piece of context.pieces) {
     if (isCancelled()) return false
     renderer.initTexture(piece.texture)
@@ -48,11 +48,11 @@ export async function prepareScene({ three, runtime, geometry, textures, pause, 
   }
   await renderer.compileAsync(context.scene, context.camera)
   if (isCancelled()) return false
-  gl.current = context
-  state.current.offset = -INTRO.shift
-  state.current.lift = 1
-  state.current.front = 0
-  state.current.pull = 1
+  glRef.current = context
+  stateRef.current.offset = -INTRO.shift
+  stateRef.current.lift = 1
+  stateRef.current.front = 0
+  stateRef.current.pull = 1
   canvas.style.opacity = '0'
   renderGl()
   return true
@@ -61,32 +61,32 @@ export async function prepareScene({ three, runtime, geometry, textures, pause, 
 type PlayArgs = { runtime: Runtime; renderGl: () => void; syncHover: () => void }
 
 export function resumeScene({ runtime, renderGl, syncHover }: PlayArgs, offset: number) {
-  const { canvasRef, state, introPlayed, interactive } = runtime
-  state.current.offset = offset
-  state.current.lift = 0
-  state.current.front = 1
-  state.current.pull = 0
+  const { canvasRef, stateRef, introPlayedRef, interactiveRef } = runtime
+  stateRef.current.offset = offset
+  stateRef.current.lift = 0
+  stateRef.current.front = 1
+  stateRef.current.pull = 0
   if (canvasRef.current) canvasRef.current.style.opacity = '1'
-  introPlayed.current = true
-  interactive.current = true
+  introPlayedRef.current = true
+  interactiveRef.current = true
   renderGl()
   syncHover()
 }
 
 export function playIntro({ runtime, renderGl, syncHover }: PlayArgs) {
-  const { canvasRef, state, introPlayed, interactive } = runtime
+  const { canvasRef, stateRef, introPlayedRef, interactiveRef } = runtime
   const timeline = gsap.timeline({ delay: INTRO.delay })
   timeline.to(canvasRef.current, { opacity: 1, duration: INTRO.fade, ease: 'none' }, 0)
-  timeline.to(state.current, { offset: 0, duration: INTRO.duration, ease: INTRO.ease, onUpdate: renderGl }, 0)
-  timeline.to(state.current, { lift: 0, duration: INTRO.duration, ease: INTRO.liftEase, onUpdate: renderGl }, 0)
-  timeline.to(state.current, { front: 1, duration: INTRO.sweep.duration, ease: INTRO.sweep.ease, onUpdate: renderGl }, INTRO.sweep.delay)
+  timeline.to(stateRef.current, { offset: 0, duration: INTRO.duration, ease: INTRO.ease, onUpdate: renderGl }, 0)
+  timeline.to(stateRef.current, { lift: 0, duration: INTRO.duration, ease: INTRO.liftEase, onUpdate: renderGl }, 0)
+  timeline.to(stateRef.current, { front: 1, duration: INTRO.sweep.duration, ease: INTRO.sweep.ease, onUpdate: renderGl }, INTRO.sweep.delay)
   timeline.add(() => {
-    state.current.offset = 0
-    state.current.lift = 0
-    state.current.front = 1
-    state.current.pull = 0
-    introPlayed.current = true
-    interactive.current = true
+    stateRef.current.offset = 0
+    stateRef.current.lift = 0
+    stateRef.current.front = 1
+    stateRef.current.pull = 0
+    introPlayedRef.current = true
+    interactiveRef.current = true
     carouselMemory.played = true
     renderGl()
     syncHover()

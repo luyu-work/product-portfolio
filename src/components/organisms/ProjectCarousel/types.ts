@@ -58,16 +58,16 @@ export type Runtime = {
   sceneRef: RefObject<HTMLDivElement | null>
   cardsRef: RefObject<HTMLDivElement | null>
   canvasRef: RefObject<HTMLCanvasElement | null>
-  state: MutableRefObject<RibbonState>
-  gl: MutableRefObject<Gl | null>
-  introPlayed: MutableRefObject<boolean>
-  interactive: MutableRefObject<boolean>
-  fallback: MutableRefObject<boolean>
-  cardEls: MutableRefObject<HTMLElement[]>
-  hovers: MutableRefObject<number[]>
-  reveals: MutableRefObject<number[]>
-  hoverIndex: MutableRefObject<number>
-  tween: MutableRefObject<gsap.core.Tween | null>
-  bendTable: MutableRefObject<import('./bend').Table>
-  bendCount: MutableRefObject<number>
+  stateRef: MutableRefObject<RibbonState>
+  glRef: MutableRefObject<Gl | null>
+  introPlayedRef: MutableRefObject<boolean>
+  interactiveRef: MutableRefObject<boolean>
+  fallbackRef: MutableRefObject<boolean>
+  cardElsRef: MutableRefObject<HTMLElement[]>
+  hoversRef: MutableRefObject<number[]>
+  revealsRef: MutableRefObject<number[]>
+  hoverIndexRef: MutableRefObject<number>
+  tweenRef: MutableRefObject<gsap.core.Tween | null>
+  bendTableRef: MutableRefObject<import('./bend').Table>
+  bendCountRef: MutableRefObject<number>
 }
