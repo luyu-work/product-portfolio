@@ -1,4 +1,4 @@
-import { parseBezier } from '../../../lib/bezier'
+import { readBezier, trimBezier } from '../../../lib/bezier'
 import { readText, readToken } from '../../../lib/tokens'
 import { wheelUnit } from '../../../lib/wheel'
 import { clampZoom, fit, readFrame, toLayer, zoomAt, type Point, type Zoom } from './geometry'
@@ -20,11 +20,6 @@ type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number 
 const IDENTITY: Zoom = { s: 1, x: 0, y: 0 }
 const WARM_FRAMES = 2
 
-function trimmed(ease: (t: number) => number, cut: number) {
-  const end = ease(cut)
-  return (t: number) => ease(t * cut) / end
-}
-
 const snapToDevice = (value: number) => Math.round(value * devicePixelRatio) / devicePixelRatio
 
 function afterFrames(count: number, callback: () => void) {
@@ -40,6 +35,7 @@ function readSettings() {
     duration: readToken('--duration-viewer'),
     dropDuration: readToken('--duration-viewer-drop'),
     popDuration: readToken('--duration-viewer-pop'),
+    handoff: readToken('--duration-viewer-handoff'),
     popEasing: readText('--ease-viewer-pop'),
     slotScale: readToken('--scale-viewer-slot'),
     slotDrop: readToken('--viewer-slot-drop'),
@@ -66,8 +62,8 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
   const settings = readSettings()
   const brightness = dim ? settings.dim : 1
   const radius = settings.radius
-  const ease = trimmed(parseBezier(settings.easing), settings.trim)
-  const popEase = parseBezier(settings.popEasing)
+  const curve = trimBezier(readBezier(settings.easing), settings.trim)
+  const popCurve = readBezier(settings.popEasing)
   const sourceRadius = parseFloat(getComputedStyle(source).borderTopLeftRadius) || 0
 
   let frame = readFrame()
@@ -75,6 +71,7 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
   let zoom = IDENTITY
   let drag = 0
   let closing = false
+  let alive = true
   let settleTimer = 0
 
   const pointers = new Map<number, Point>()
@@ -138,9 +135,11 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
   function sourcePose(): Pose {
     const rect = source.getBoundingClientRect()
     const left = snapToDevice(rect.left)
+    const top = snapToDevice(rect.top)
     const width = snapToDevice(rect.right) - left
-    const point = toLayer(frame, left, snapToDevice(rect.top))
-    return { x: point.x - box.left, y: point.y - box.top, k: (width * frame.scale) / box.width }
+    const height = snapToDevice(rect.bottom) - top
+    const point = toLayer(frame, left, top)
+    return { x: point.x - box.left, y: point.y - box.top, k: (width * frame.scale) / box.width, ky: (height * frame.scale) / box.height }
   }
 
   function sourceSlot(): Rect | undefined {
@@ -177,21 +176,30 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
     const slot = sourceSlot()
     const page = sourceShot()
     const view = viewShot()
-    const main = { duration: settings.duration, ease }
+    const main = { duration: settings.duration, curve }
     if (!slot) return [opening ? { ...main, from: page, to: view } : { ...main, from: view, to: page }]
     const center = centerShot(slot)
     const dropped = { ...page, pose: { ...page.pose, y: page.pose.y + settings.slotDrop * frame.scale } }
-    const drop = { duration: settings.dropDuration, ease, slot }
+    const drop = { duration: settings.dropDuration, curve, slot }
     const pop = { duration: settings.popDuration, slot }
     if (opening) return [{ ...drop, from: page, to: center }, { ...main, from: center, to: view }]
-    return [{ ...main, from: view, to: center }, { ...drop, from: center, to: dropped }, { ...pop, ease: popEase, from: dropped, to: page }]
+    return [{ ...main, from: view, to: center }, { ...drop, from: center, to: dropped }, { ...pop, curve: popCurve, from: dropped, to: page }]
   }
+  function lift(on: boolean) {
+    const value = on ? 'transform' : ''
+    el.stage.style.willChange = value
+    el.image.style.willChange = value
+  }
+
   function flight(segments: Segment[]) {
     const motion = buildMotion(segments, box)
     const timing = { duration: motion.duration, fill: 'both' as const }
+    el.image.style.borderRadius = '0px'
+    lift(true)
     return [
       el.stage.animate(motion.stage, timing),
       el.image.animate(motion.image, timing),
+      el.image.animate(motion.clip, timing),
       el.overlay.animate(motion.fade, timing),
       ...chrome.map((element) => element.animate(motion.fade, timing)),
     ]
@@ -200,7 +208,7 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
   function play(animations: Animation[], warm = false) {
     if (warm) {
       animations.forEach((animation) => animation.pause())
-      afterFrames(WARM_FRAMES, () => animations.forEach((animation) => animation.play()))
+      afterFrames(WARM_FRAMES, () => alive && animations.forEach((animation) => animation.play()))
     }
     return Promise.all(animations.map((animation) => animation.finished)).then(() => animations)
   }
@@ -213,6 +221,8 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
       .then((animations) => {
         if (closing) return
         animations.forEach((animation) => animation.cancel())
+        lift(false)
+        paint()
         onOpened?.()
       })
       .catch(() => {})
@@ -228,8 +238,11 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
     play(flight(path(false)))
       .then(() => revealed)
       .then(() => {
-        el.layer.style.visibility = 'hidden'
         source.style.visibility = ''
+        return el.layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: settings.handoff, fill: 'forwards' }).finished
+      })
+      .then(() => {
+        el.layer.style.visibility = 'hidden'
         onClosed()
       })
       .catch(() => {})
@@ -391,6 +404,7 @@ export function createViewer(el: ViewerElements, { source, natural, dim, settlin
   return {
     close,
     destroy() {
+      alive = false
       clearTimeout(settleTimer)
       listeners.forEach(([target, type, listener]) => target.removeEventListener(type, listener))
       el.layer.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())

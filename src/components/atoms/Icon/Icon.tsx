@@ -9,12 +9,13 @@ import gmail from '../../../assets/icons/gmail.svg'
 import close from '../../../assets/icons/close.svg'
 import play from '../../../assets/icons/play.svg'
 import pause from '../../../assets/icons/pause.svg'
+import externalLink from '../../../assets/icons/external-link.svg'
 import styles from './Icon.module.css'
 
-const icons = { globe, whatsapp, telegram, arrowLeft, arrowRight, arrowUp, arrowUpRight, gmail, close, play, pause }
+const icons = { globe, whatsapp, telegram, arrowLeft, arrowRight, arrowUp, arrowUpRight, gmail, close, play, pause, externalLink }
 export type IconName = keyof typeof icons
 const GLYPH = 16
-const LARGE: IconName[] = ['arrowUpRight', 'gmail']
+const LARGE: IconName[] = ['arrowUpRight', 'gmail', 'externalLink']
 
 type IconProps = {
   name: IconName

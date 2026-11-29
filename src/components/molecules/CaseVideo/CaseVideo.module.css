@@ -3,3 +3,19 @@
   aspect-ratio: var(--ratio-case-video);
   border-radius: var(--radius-case-image);
 }
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: var(--ratio-case-phone-frame);
+  padding: var(--space-20);
+  border-radius: var(--radius-case-image);
+  background: var(--color-surface-card);
+}
+.phone {
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: var(--ratio-case-phone);
+}

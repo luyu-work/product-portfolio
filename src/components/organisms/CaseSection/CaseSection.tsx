@@ -5,23 +5,16 @@ import { cx } from '../../../lib/cx'
 import { Text } from '../../atoms/Text/Text'
 import { CaseImage } from '../../molecules/CaseImage/CaseImage'
 import { CaseNotes } from '../../molecules/CaseNotes/CaseNotes'
+import { CaseText } from '../../molecules/CaseText/CaseText'
 import { CaseVideo } from '../../molecules/CaseVideo/CaseVideo'
 import styles from './CaseSection.module.css'
 
 type CaseSectionProps = Section & { resolve: (name: string, kind?: MediaKind) => string }
 
-function Paragraphs({ text }: { text: string[] }) {
-  return text.map((paragraph) => (
-    <Text key={paragraph} variant="large-text-r" tone="secondary" as="p">
-      {paragraph}
-    </Text>
-  ))
-}
-
 function Block({ block, title, resolve }: { block: CaseBlock; title: string; resolve: CaseSectionProps['resolve'] }) {
-  if (block.type === 'text') return <Paragraphs text={block.text} />
+  if (block.type === 'text') return <CaseText {...block} />
   if (block.type === 'notes') return <CaseNotes notes={block.notes} variant={block.variant} />
-  if (block.type === 'video') return <CaseVideo src={resolve(block.video, 'video')} poster={resolve(block.video)} start={block.start} label={title} />
+  if (block.type === 'video') return <CaseVideo src={resolve(block.video, 'video')} poster={resolve(block.video)} start={block.start} label={title} variant={block.variant} />
   return <CaseImage src={resolve(block.image)} alt={title} variant={block.variant} />
 }
 
@@ -35,7 +28,7 @@ export function CaseSection({ title, blocks, resolve }: CaseSectionProps) {
         <Text variant="title-m" tone="body" as="h2">
           {title}
         </Text>
-        {intro && <Paragraphs text={intro.text} />}
+        {intro && <CaseText {...intro} />}
       </div>
       {(intro ? rest : blocks).map((block, index) => (
         <div key={index} className={cx(styles.block, styles[block.type])}>

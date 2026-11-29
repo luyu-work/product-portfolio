@@ -1,0 +1,23 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-4);
+  color: var(--color-text-body);
+  text-decoration: underline;
+  text-underline-offset: auto;
+  transition: color var(--duration-hover) var(--ease-smooth);
+}
+.link:hover {
+  color: var(--color-text-primary);
+}
+.icon {
+  width: var(--size-case-link-icon);
+  height: var(--size-case-link-icon);
+}
+.note {
+  margin: var(--space-0);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-case-note);
+}

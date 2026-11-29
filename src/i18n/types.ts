@@ -1,8 +1,10 @@
+export type CaseNote = string | { text: string; tag: string }
+
 export type CaseBlock =
-  | { type: 'text'; text: string[] }
-  | { type: 'image'; image: string; variant?: 'chart' }
-  | { type: 'notes'; notes: string[]; variant?: 'list' }
-  | { type: 'video'; video: string; start?: number }
+  | { type: 'text'; text: string[]; link?: { label: string; href: string }; note?: string }
+  | { type: 'image'; image: string; variant?: 'chart' | 'screens' | 'filled' }
+  | { type: 'notes'; notes: CaseNote[]; variant?: 'list' | 'compact' }
+  | { type: 'video'; video: string; start?: number; variant?: 'phone' }
 
 export type CaseSection = { title: string; blocks: CaseBlock[] }
 

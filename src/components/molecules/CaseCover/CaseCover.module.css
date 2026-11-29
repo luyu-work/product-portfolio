@@ -1,5 +1,8 @@
 .cover {
   position: relative;
+  display: flex;
+  align-items: safe center;
+  padding: var(--space-20);
   aspect-ratio: var(--ratio-media);
   overflow: clip;
   border-radius: var(--radius-16);
@@ -15,8 +18,7 @@
   -webkit-user-drag: none;
 }
 .screen {
-  position: absolute;
-  top: var(--space-20);
-  left: var(--space-20);
-  width: calc(100% - 2 * var(--space-20));
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
 }

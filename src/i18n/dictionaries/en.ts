@@ -1,6 +1,7 @@
 import type { Dictionary } from '../types'
 import { integration } from '../cases/integration.en'
 import { stories } from '../cases/stories.en'
+import { x } from '../cases/x.en'
 
 export const en: Dictionary = {
   meta: { title: 'Productfolio' },
@@ -22,7 +23,7 @@ export const en: Dictionary = {
       title: 'Void',
       description: 'Windows app for real-time call translation via Deepgram and LLM, with reply suggestions',
     },
-    { title: 'X', description: 'A mobile app for sending fiat money and crypto' },
+    { title: 'X', description: 'A mobile app for sending fiat money and crypto', study: x },
     { title: 'LM', description: 'P2P messenger for blockages and weak networks' },
     { title: '1C integration', description: 'Contracts, invoices and payments in one window. The module reminds you of deadlines', study: integration },
     { title: 'Stories builder', description: 'App that lets managers build promo stories without involving developers', study: stories },

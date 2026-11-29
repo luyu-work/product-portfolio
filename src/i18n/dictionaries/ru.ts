@@ -1,6 +1,7 @@
 import type { Dictionary } from '../types'
 import { integration } from '../cases/integration.ru'
 import { stories } from '../cases/stories.ru'
+import { x } from '../cases/x.ru'
 
 export const ru: Dictionary = {
   meta: { title: 'Productfolio' },
@@ -22,7 +23,7 @@ export const ru: Dictionary = {
       title: 'Void',
       description: 'Windows-приложение для перевода звонков в реальном времени через Deepgram и LLM, с подсказками ответов',
     },
-    { title: 'X', description: 'Приложение для переводов фиата и крипты' },
+    { title: 'X', description: 'Приложение для переводов фиата и крипты', study: x },
     { title: 'LM', description: 'Мессенджер P2P для блокировок и слабой сети' },
     { title: 'Интеграция с 1С', description: 'Договоры, счета и платежи в одном окне. Модуль сам напоминает о сроках', study: integration },
     { title: 'Конструктор сторисов', description: 'Приложение для менеджеров, позволяющая собирать промо без участия разработчиков', study: stories },

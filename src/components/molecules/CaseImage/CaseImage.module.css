@@ -8,3 +8,10 @@
   margin-inline: auto;
   opacity: 1;
 }
+.screens {
+  max-width: var(--size-case-screens);
+  margin-inline: auto;
+}
+.filled {
+  background: var(--color-surface-case-fill);
+}
