@@ -21,7 +21,7 @@ function Paragraphs({ text }: { text: string[] }) {
 function Block({ block, title, resolve }: { block: CaseBlock; title: string; resolve: CaseSectionProps['resolve'] }) {
   if (block.type === 'text') return <Paragraphs text={block.text} />
   if (block.type === 'notes') return <CaseNotes notes={block.notes} variant={block.variant} />
-  if (block.type === 'video') return <CaseVideo src={resolve(block.video, 'video')} poster={resolve(block.video)} label={title} />
+  if (block.type === 'video') return <CaseVideo src={resolve(block.video, 'video')} poster={resolve(block.video)} start={block.start} label={title} />
   return <CaseImage src={resolve(block.image)} alt={title} variant={block.variant} />
 }
 

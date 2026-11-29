@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useI18n } from '../../../i18n/useI18n'
 import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
-import { readSeconds, readText, readToken } from '../../../lib/tokens'
+import { readSeconds, readToken, toSeconds } from '../../../lib/tokens'
 import { Icon } from '../../atoms/Icon/Icon'
 import { MediaViewer, type MediaSize } from '../MediaViewer/MediaViewer'
 import styles from './ZoomMedia.module.css'
@@ -10,6 +10,7 @@ import styles from './ZoomMedia.module.css'
 type ZoomMediaProps = {
   src: string
   poster?: string
+  start?: number
   alt: string
   kind?: MediaKind
   className?: string
@@ -19,25 +20,24 @@ type ZoomMediaProps = {
 }
 type Opened = { source: HTMLElement; natural: MediaSize; keyboard: boolean }
 
-
-function createPlayer(src: string, poster?: string) {
+function createPlayer(src: string, poster?: string, start?: number) {
   const video = document.createElement('video')
   video.muted = true
   video.loop = true
   video.playsInline = true
-  video.preload = 'metadata'
+  video.preload = 'auto'
   if (poster) video.poster = poster
   video.src = src
-  video.currentTime = readSeconds('--video-poster-time')
+  video.currentTime = start === undefined ? readSeconds('--video-start') : toSeconds(start)
   return video
 }
 
-function usePlayer(src: string, poster: string | undefined, enabled: boolean) {
+function usePlayer(src: string, poster?: string, start?: number) {
   const player = useRef<HTMLVideoElement | null>(null)
   const get = useCallback(() => {
-    if (!player.current) player.current = createPlayer(src, poster)
+    if (!player.current) player.current = createPlayer(src, poster, start)
     return player.current
-  }, [src, poster])
+  }, [src, poster, start])
 
   useEffect(() => {
     return () => {
@@ -45,33 +45,12 @@ function usePlayer(src: string, poster: string | undefined, enabled: boolean) {
       player.current?.load()
       player.current = null
     }
-  }, [src, poster])
+  }, [src, poster, start])
 
-  const warm = useCallback(() => {
-    if (enabled) get().preload = 'auto'
-  }, [enabled, get])
-
-  return { get, warm }
+  return get
 }
 
-function useNearViewport(target: RefObject<HTMLElement | null>, enabled: boolean, onNear: () => void) {
-  useEffect(() => {
-    const element = target.current
-    if (!enabled || !element) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        onNear()
-        observer.disconnect()
-      },
-      { rootMargin: `${readText('--video-preload-margin')} 0px` },
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [target, enabled, onNear])
-}
-
-export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdrop, dim, lazy }: ZoomMediaProps) {
+export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, backdrop, dim, lazy }: ZoomMediaProps) {
   const { dictionary } = useI18n()
   const trigger = useRef<HTMLButtonElement>(null)
   const image = useRef<HTMLImageElement>(null)
@@ -82,17 +61,13 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
   const keyboard = opened?.keyboard ?? false
   const isVideo = kind === 'video'
   const size = readToken('--size-viewer-close')
-  const player = usePlayer(src, poster, isVideo)
-  const preload = useCallback(() => player.get(), [player])
-
-  useNearViewport(still, isVideo, preload)
+  const player = usePlayer(src, poster, start)
 
   const open = (event: MouseEvent) => {
     const keyboard = event.detail === 0
     const picture = image.current
     if (!picture || picture.naturalWidth === 0) return
-    const video = isVideo ? player.get() : null
-    if (video) video.preload = 'auto'
+    const video = isVideo ? player() : null
     const natural = video?.videoWidth ? { width: video.videoWidth, height: video.videoHeight } : { width: picture.naturalWidth, height: picture.naturalHeight }
     setOpened({ source: isVideo && still.current ? still.current : picture, natural, keyboard })
   }
@@ -121,8 +96,6 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
         type="button"
         aria-label={isVideo ? dictionary.study.play : dictionary.study.zoom}
         onClick={open}
-        onPointerEnter={isVideo ? player.warm : undefined}
-        onFocus={isVideo ? player.warm : undefined}
       >
         {isVideo ? (
           <>
@@ -142,7 +115,7 @@ export function ZoomMedia({ src, poster, alt, kind = 'image', className, backdro
         <MediaViewer
           source={opened.source}
           natural={opened.natural}
-          video={isVideo ? player.get() : undefined}
+          video={isVideo ? player() : undefined}
           keyboard={opened.keyboard}
           backdrop={backdrop}
           dim={dim}

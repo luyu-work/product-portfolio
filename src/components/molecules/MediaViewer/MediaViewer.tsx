@@ -58,6 +58,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
 
   useLayoutEffect(() => {
     let active = true
+    let autoplay = 0
     const scroll = getSmoothScroll()
     scroll?.stop()
     const media = video ?? image.current!
@@ -70,10 +71,11 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       onOpened: () => {
         if (!active || !video) return
         setSurface(elements.layer)
-        video.play().catch(() => {})
+        autoplay = window.setTimeout(() => video.play().catch(() => {}), readToken('--delay-viewer-autoplay'))
       },
       onClosing: () => {
         if (!video) return
+        clearTimeout(autoplay)
         video.pause()
         capture.current?.(video)
       },
@@ -85,6 +87,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
 
     return () => {
       active = false
+      clearTimeout(autoplay)
       instance.destroy()
       scroll?.start()
     }

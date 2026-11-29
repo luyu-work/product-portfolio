@@ -2,7 +2,7 @@ export type CaseBlock =
   | { type: 'text'; text: string[] }
   | { type: 'image'; image: string; variant?: 'chart' }
   | { type: 'notes'; notes: string[]; variant?: 'list' }
-  | { type: 'video'; video: string }
+  | { type: 'video'; video: string; start?: number }
 
 export type CaseSection = { title: string; blocks: CaseBlock[] }
 

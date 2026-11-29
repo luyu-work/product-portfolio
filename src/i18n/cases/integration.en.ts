@@ -89,7 +89,7 @@ export const integration: CaseStudy = {
             'In the Services tab I replaced months with exact validity dates and the source (contract or amendment), so the balance calculates without manual reconciliation',
           ],
         },
-        { type: 'video', video: 'card' },
+        { type: 'video', video: 'card', start: 2500 },
       ],
     },
     {
@@ -102,7 +102,7 @@ export const integration: CaseStudy = {
             'To move between documents quickly, I linked them, so one click from an invoice card opens the UTD or the contract',
           ],
         },
-        { type: 'video', video: 'utd' },
+        { type: 'video', video: 'utd', start: 2000 },
       ],
     },
     {

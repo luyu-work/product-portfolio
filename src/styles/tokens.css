@@ -142,8 +142,7 @@
   --size-case-chart: 698px;
   --opacity-case-image: 0.92;
   --ratio-case-video: 792 / 495;
-  --video-preload-margin: 400px;
-  --video-poster-time: 2000ms;
+  --video-start: 1400ms;
   --scale-video-play-pressed: 0.94;
   --size-viewer-controls: 32px;
   --size-viewer-toggle: 28px;
@@ -154,6 +153,7 @@
   --size-viewer-thumb: 10px;
   --size-viewer-thumb-grow: 1px;
   --delay-viewer-controls: 1000ms;
+  --delay-viewer-autoplay: 800ms;
   --duration-viewer-controls: var(--duration-reveal);
   --viewer-seek-step: 5000ms;
   --radius-case-image: var(--radius-16);
