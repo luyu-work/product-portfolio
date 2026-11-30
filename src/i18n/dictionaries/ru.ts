@@ -17,7 +17,7 @@ export const ru: Dictionary = {
   carousel: { prev: 'Назад', next: 'Вперед' },
   header: { languageLabel: 'Сменить язык', back: 'Назад', cv: 'Скачать CV' },
   projectAction: 'Прочитать о проекте',
-  study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть', play: 'Воспроизвести', pause: 'Пауза', seek: 'Перемотка' },
+  study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть', play: 'Воспроизвести', pause: 'Пауза', seek: 'Перемотка', metric: 'Метрика' },
   projects: [
     {
       title: 'Void',
@@ -25,8 +25,8 @@ export const ru: Dictionary = {
     },
     { title: 'X', description: 'Приложение для переводов фиата и крипты', study: x },
     { title: 'LM', description: 'Мессенджер P2P для блокировок и слабой сети' },
-    { title: 'Интеграция с 1С', description: 'Договоры, счета и платежи в одном окне. Модуль сам напоминает о сроках', study: integration },
-    { title: 'Конструктор сторисов', description: 'Приложение для менеджеров, позволяющая собирать промо без участия разработчиков', study: stories },
+    { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках', study: integration },
+    { title: 'Конструктор сторисов', description: 'Конструктор, в котором менеджеры собирают промо без разработчиков', study: stories },
   ],
   experience: {
     totalLabel: 'Общий стаж:',

@@ -32,3 +32,15 @@
   border-radius: var(--radius-4);
   background: var(--color-surface-case-tag);
 }
+.measured {
+  align-items: stretch;
+  gap: var(--space-16);
+}
+.divider {
+  border-top: var(--border-width) solid var(--color-border-card);
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

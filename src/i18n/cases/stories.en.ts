@@ -4,8 +4,9 @@ export const stories: CaseStudy = {
   cover: 'cover',
   screen: 'final',
   story: [
-    { title: 'Problem', text: 'To find out where a button leads, a manager had to open every screen of the story one by one, and that ate up a lot of time' },
+    { title: 'Problem', text: 'To find out where a button leads, a manager opened every page of the story one by one and checked transitions by hand' },
     { title: 'Task', text: 'Show every transition in a story at once and flag errors right away' },
+    { title: 'Role', text: 'Product designer, the project took 5 months. Worked with a PM, BA, QA, CTO, backend and frontend developers' },
   ],
   sections: [
     {
@@ -14,9 +15,8 @@ export const stories: CaseStudy = {
         {
           type: 'text',
           text: [
-            'The task came from a business analyst. A mistake in a promo costs the business deals, so both build speed and accuracy mattered. Together with the PM we picked two metrics, story build time (ToT) and the share of broken transitions (ER)',
-            'To get a baseline, I went through 17 published stories. Only 4% of transitions were broken, but a complex story with hidden branches and external links took 25 minutes to build on average. Quality relied on checking everything by hand',
-            'I ran contextual interviews with two managers and watched them build stories. Most of their time goes into checking transitions manually, and the diagram below shows how that check works',
+            'The task came from a business analyst. A broken transition sends the client to the wrong place, and the business loses a deal. So with the PM we picked two metrics, story build time (ToT) and the share of broken transitions (ER). Analytics on 17 published stories showed 4% of transitions were broken, and a complex story with hidden branches and external links took 25 minutes to build on average',
+            'I ran contextual interviews with two managers. Most of their time goes into checking transitions by hand, and the diagram below shows how that check works',
           ],
         },
         { type: 'image', image: 'problems' },
@@ -35,11 +35,12 @@ export const stories: CaseStudy = {
         { type: 'text', text: ['I framed hypotheses along with the metrics to test them'] },
         {
           type: 'notes',
+          variant: 'list',
           notes: [
-            'If the whole story structure fits on one screen, complex stories will take less time to build (ToT)',
-            'If the transition target sits next to the button, errors will be caught during setup instead of at the final check (ER and ToT)',
-            'If external links get a preview, a wrong link or a duplicate will be spotted without opening the site (ER)',
-            'If all errors are gathered in one list, the flow can be checked before publishing in a single pass (ToT)',
+            { text: 'If the whole story structure fits on one screen, complex stories will take less time to build', metric: 'Story build time (ToT)' },
+            { text: 'If the transition target sits next to the button, errors will be caught during setup instead of at the final check', metric: 'Share of broken transitions (ER) and build time (ToT)' },
+            { text: 'If external links get a preview, a wrong link will be spotted without opening the site', metric: 'Share of broken transitions (ER)' },
+            { text: 'If all errors are gathered in one list, the flow can be checked before publishing in a single pass', metric: 'Story build time (ToT)' },
           ],
         },
       ],
@@ -65,7 +66,7 @@ export const stories: CaseStudy = {
     {
       title: 'Usability testing',
       blocks: [
-        { type: 'text', text: ['I measured the effect on ToT and ER using complex flows. 7 iterations, in each one 2 managers built a story, 14 stories in total'] },
+        { type: 'text', text: ['I measured the effect on ToT and ER using complex flows. 7 iterations, in each one 2 managers built a story, 14 stories in total. Tasks across iterations were similar but differed in difficulty, so part of the speedup may come from habit'] },
         {
           type: 'notes',
           notes: [
@@ -78,7 +79,7 @@ export const stories: CaseStudy = {
     },
     {
       title: 'Outcome',
-      blocks: [{ type: 'text', text: ['Build time for a complex story dropped from 25 minutes to 20 minutes 16 seconds, about 19% faster, and from iteration 5 on there were no transition errors'] }],
+      blocks: [{ type: 'text', text: ['Build time for a complex story dropped by about 19%, and the share of broken transitions fell from 4% to zero'] }],
     },
     {
       title: 'Reflection',
@@ -86,7 +87,7 @@ export const stories: CaseStudy = {
         {
           type: 'text',
           text: [
-            'The project confirmed that tools for people without design experience need their state to be visible at a glance. Duplicate links are not highlighted yet, though search finds them. I left automatic highlighting for the next step',
+            'Duplicate links are not highlighted yet, though search finds them. I left automatic highlighting for the next step',
             'Next I would like to let managers edit transitions right on the map to cut build time even further',
           ],
         },

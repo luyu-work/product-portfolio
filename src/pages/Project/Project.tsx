@@ -56,7 +56,7 @@ export function ProjectPage({ slug }: ProjectPageProps) {
     <Page resumed={resumed} aside={<Scrollbar />}>
       <Header languageLabel={languageLabel} cv={header.cv} telegram={header.telegram} back={{ label: back, onClick: goBack }} />
       <article className={styles.case}>
-        <CaseHero title={study?.title ?? project.title} description={project.description} cover={cover} story={study?.story} />
+        <CaseHero title={project.title} description={project.description} cover={cover} story={study?.story} />
         {study?.sections.map((section) => (
           <CaseSection key={section.title} {...section} resolve={resolve} />
         ))}

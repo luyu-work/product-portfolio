@@ -1,7 +1,6 @@
 import type { CaseStudy } from '../types'
 
 export const integration: CaseStudy = {
-  title: 'Contracts, invoices and UTDs',
   cover: 'cover',
   screen: 'after',
   story: [
@@ -19,7 +18,7 @@ export const integration: CaseStudy = {
         {
           type: 'text',
           text: [
-            'I ran 3 interviews with a sales department manager, each going deeper than the last as new questions came up. This is what the manager’s workspace looks like',
+            'I ran 3 interviews with a sales department manager. Below is their workspace',
           ],
         },
         { type: 'image', image: 'before' },
@@ -54,17 +53,17 @@ export const integration: CaseStudy = {
         {
           type: 'text',
           text: [
-            'Together with the PM we picked two metrics, ToT (time on task) and ASAT (manager satisfaction). From the interviews and scenarios I wrote 4 hypotheses to test them',
+            'Together with the PM we picked two metrics, ToT (time on task) and the number of missed UTDs. From the interviews and scenarios I wrote 4 hypotheses',
           ],
         },
         {
           type: 'notes',
           variant: 'list',
           notes: [
-            'If contracts, invoices and files live in one window, the manager switches between systems less and gets tasks done faster (ToT)',
-            'If the UTD is built into invoice creation and data is filled in automatically, the manager issues invoices faster and fixes details by hand less often (ToT)',
-            'If services are linked to a contract and amendment with exact dates, the balance calculates itself, with no manual reconciliation (ToT)',
-            'If the UTD status and deadline show up after an invoice is paid, the manager doesn’t miss the deadline or have to keep it in mind (ASAT)',
+            { text: 'If contracts, invoices and files live in one window, the manager switches between systems less and gets tasks done faster', metric: 'Time on task (ToT)' },
+            { text: 'If the UTD is built into invoice creation and data is filled in automatically, the manager issues invoices faster and fixes details by hand less often', metric: 'Time on task (ToT)' },
+            { text: 'If services are linked to a contract and amendment with exact dates, the balance calculates itself, with no manual reconciliation', metric: 'Time on task (ToT)' },
+            { text: 'If the UTD status and deadline show up after an invoice is paid, the manager doesn’t miss the deadline or have to keep it in mind', metric: 'Missed UTDs' },
           ],
         },
       ],
@@ -86,7 +85,7 @@ export const integration: CaseStudy = {
           type: 'text',
           text: [
             'To keep everything about a contract in one place and stop storing files locally, I made a card with four tabs (invoices, contacts, services and documents) ordered by how often they’re used',
-            'In the Services tab I replaced months with exact validity dates and the source (contract or amendment), so the balance calculates without manual reconciliation',
+            'In the Services tab I replaced months with exact validity dates and the source, a contract or an amendment',
           ],
         },
         { type: 'video', video: 'card', start: 2500 },
@@ -131,7 +130,7 @@ export const integration: CaseStudy = {
     {
       title: 'All scenarios at a glance',
       blocks: [
-        { type: 'text', text: ['3 modules, 24 sections'] },
+        { type: 'text', text: ['3 modules, 24 scenarios'] },
         { type: 'image', image: 'overview' },
       ],
     },
@@ -142,9 +141,9 @@ export const integration: CaseStudy = {
           type: 'text',
           text: [
             'We set target values from the manager’s estimates in the interviews. After release we’ll compare actual measurements against them',
-            'The ToT goal is to cut time on repetitive tasks. By the manager’s estimate, updating 40+ counterparties now takes 2 working days, and the goal is 10 hours. Tab navigation and auto-filled data remove switching between 1C, the website and local folders',
-            'The UTD control goal is zero missed. By the manager’s estimate, UTDs for government contracts get forgotten once a quarter or less, but for commercial contracts they’re missed often because they’re usually issued on the 30th. Statuses and reminders won’t let the deadline slip',
-            'The ASAT goal is a score of at least 4 out of 5. The department has one manager for now, so we’ll run the survey after release, once the team grows',
+            'The ToT goal is to cut time on repetitive tasks. Updating data on 40+ counterparties now takes the manager 2 working days, because they cross-check 1C, the website and local folders. The goal is 10 hours, thanks to tabs and auto-filled data',
+            'The UTD goal is zero missed. By the manager’s estimate, UTDs for government contracts get forgotten once a quarter or less. For commercial contracts they’re missed often, because all UTDs are issued on one day, the 30th. Statuses and reminders won’t let the deadline slip',
+            'We kept ASAT (manager satisfaction) as a secondary metric. The department has one manager for now, so we’ll run the survey, targeting at least 4 out of 5, after release, once the team grows',
           ],
         },
       ],

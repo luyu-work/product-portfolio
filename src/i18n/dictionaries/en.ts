@@ -17,7 +17,7 @@ export const en: Dictionary = {
   carousel: { prev: 'Previous', next: 'Next' },
   header: { languageLabel: 'Change language', back: 'Back', cv: 'Download CV' },
   projectAction: 'Read about the project',
-  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close', play: 'Play', pause: 'Pause', seek: 'Seek' },
+  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close', play: 'Play', pause: 'Pause', seek: 'Seek', metric: 'Metric' },
   projects: [
     {
       title: 'Void',
@@ -25,8 +25,8 @@ export const en: Dictionary = {
     },
     { title: 'X', description: 'A mobile app for sending fiat money and crypto', study: x },
     { title: 'LM', description: 'P2P messenger for blockages and weak networks' },
-    { title: '1C integration', description: 'Contracts, invoices and payments in one window. The module reminds you of deadlines', study: integration },
-    { title: 'Stories builder', description: 'App that lets managers build promo stories without involving developers', study: stories },
+    { title: '1C integration', description: 'Contracts, invoices and UTDs in one window. The module reminds you of deadlines', study: integration },
+    { title: 'Stories builder', description: 'A builder where managers put together promos without developers', study: stories },
   ],
   experience: {
     totalLabel: 'Total experience:',
