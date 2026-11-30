@@ -5,6 +5,7 @@ import { cx } from '../../../lib/cx'
 import { Text } from '../../atoms/Text/Text'
 import { CaseImage } from '../../molecules/CaseImage/CaseImage'
 import { CaseNotes } from '../../molecules/CaseNotes/CaseNotes'
+import { CaseTable } from '../../molecules/CaseTable/CaseTable'
 import { CaseText } from '../../molecules/CaseText/CaseText'
 import { CaseVideo } from '../../molecules/CaseVideo/CaseVideo'
 import styles from './CaseSection.module.css'
@@ -14,6 +15,7 @@ type CaseSectionProps = Section & { resolve: (name: string, kind?: MediaKind) =>
 function Block({ block, title, resolve }: { block: CaseBlock; title: string; resolve: CaseSectionProps['resolve'] }) {
   if (block.type === 'text') return <CaseText {...block} />
   if (block.type === 'notes') return <CaseNotes notes={block.notes} variant={block.variant} />
+  if (block.type === 'table') return <CaseTable head={block.head} rows={block.rows} />
   if (block.type === 'video') return <CaseVideo src={resolve(block.video, 'video')} poster={resolve(block.video)} start={block.start} label={title} variant={block.variant} />
   return <CaseImage src={resolve(block.image)} alt={title} variant={block.variant} />
 }

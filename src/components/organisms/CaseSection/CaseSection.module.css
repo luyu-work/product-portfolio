@@ -25,11 +25,13 @@
   padding-bottom: var(--space-20);
 }
 .image,
-.video {
+.video,
+.table {
   padding: var(--space-0) var(--space-4);
 }
 .image:last-child,
-.video:last-child {
+.video:last-child,
+.table:last-child {
   padding-bottom: var(--space-4);
 }
 .image:has(+ .text) {

@@ -5,6 +5,7 @@ export type CaseBlock =
   | { type: 'image'; image: string; variant?: 'chart' | 'screens' | 'filled' }
   | { type: 'notes'; notes: CaseNote[]; variant?: 'list' | 'compact' }
   | { type: 'video'; video: string; start?: number; variant?: 'phone' }
+  | { type: 'table'; head: string[]; rows: string[][] }
 
 export type CaseSection = { title: string; blocks: CaseBlock[] }
 

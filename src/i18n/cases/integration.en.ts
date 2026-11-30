@@ -7,9 +7,9 @@ export const integration: CaseStudy = {
     { title: 'Problem', text: 'The manager kept contracts across several systems, which raised the risk of mistakes and overdue closing documents' },
     {
       title: 'Task',
-      text: 'At the business’s request, bring data from 1C and the website into one window, automate UTDs (universal transfer documents) for government contracts and tighten control over them',
+      text: 'At the business’s request, bring data from 1C and the website into one window, automate UTDs for government contracts and track their deadlines',
     },
-    { title: 'Role', text: 'Product designer. Worked with a PM, an analyst and developers, 2 months' },
+    { title: 'Role', text: 'Product designer, the project took 3.5 months. Worked with a PM, a design lead, a second designer, an analyst, QA, 2 backend and 1 frontend developers' },
   ],
   sections: [
     {
@@ -137,13 +137,14 @@ export const integration: CaseStudy = {
     {
       title: 'Expected impact',
       blocks: [
+        { type: 'text', text: ['We set the goals from the manager’s estimates in the interviews and will compare them with measurements after release'] },
         {
-          type: 'text',
-          text: [
-            'We set target values from the manager’s estimates in the interviews. After release we’ll compare actual measurements against them',
-            'The ToT goal is to cut time on repetitive tasks. Updating data on 40+ counterparties now takes the manager 2 working days, because they cross-check 1C, the website and local folders. The goal is 10 hours, thanks to tabs and auto-filled data',
-            'The UTD goal is zero missed. By the manager’s estimate, UTDs for government contracts get forgotten once a quarter or less. For commercial contracts they’re missed often, because all UTDs are issued on one day, the 30th. Statuses and reminders won’t let the deadline slip',
-            'We kept ASAT (manager satisfaction) as a secondary metric. The department has one manager for now, so we’ll run the survey, targeting at least 4 out of 5, after release, once the team grows',
+          type: 'table',
+          head: ['Metric', 'Now', 'Goal', 'How'],
+          rows: [
+            ['Time on task (ToT), updating 40+ counterparties', '2 working days', '10 hours', 'Data fills in by itself, with no cross-checking of 1C, the website and folders'],
+            ['Missed UTDs', 'Often, all are issued on the 30th', '0', 'Statuses and deadline reminders'],
+            ['Manager satisfaction (ASAT)', 'Not measured', 'At least 4 out of 5', 'Survey after release, once the department has more managers'],
           ],
         },
       ],

@@ -1,0 +1,33 @@
+.frame {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border-card);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-card);
+  opacity: var(--opacity-case-image);
+}
+.table {
+  width: 100%;
+  min-width: var(--size-case-table-min);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.row {
+  border-top: var(--border-width) solid var(--color-border-card);
+}
+.cell {
+  padding: var(--space-12) var(--space-8) var(--space-12) var(--space-16);
+  text-align: start;
+  vertical-align: middle;
+}
+.cell > * {
+  display: block;
+}
+.cell:nth-child(1) {
+  width: var(--size-case-table-col-1);
+}
+.cell:nth-child(2) {
+  width: var(--size-case-table-col-2);
+}
+.cell:nth-child(3) {
+  width: var(--size-case-table-col-3);
+}
