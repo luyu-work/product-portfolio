@@ -29,6 +29,13 @@
   transform-origin: 0 0;
   -webkit-user-drag: none;
 }
+.proxy {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
 .backdrop {
   background: var(--color-surface-viewer-image);
 }

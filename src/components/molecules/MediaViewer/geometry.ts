@@ -2,6 +2,9 @@ export type Frame = { x: number; y: number; scale: number; width: number; height
 export type Box = { left: number; top: number; width: number; height: number }
 export type Point = { x: number; y: number }
 export type Zoom = { s: number; x: number; y: number }
+export type Crop = { left: number; top: number; right: number; bottom: number }
+
+const NO_CROP: Crop = { left: 0, top: 0, right: 0, bottom: 0 }
 
 export function readFrame(): Frame {
   const view = window.visualViewport
@@ -11,12 +14,28 @@ export function readFrame(): Frame {
 
 export const toLayer = (frame: Frame, x: number, y: number): Point => ({ x: (x - frame.x) * frame.scale, y: (y - frame.y) * frame.scale })
 
-export function fit(natural: { width: number; height: number }, frame: Frame, inset: number): Box {
+export function fit(natural: { width: number; height: number }, frame: Frame, inset: number, crop: Crop = NO_CROP): Box {
   const room = { width: Math.max(frame.width - inset * 2, 0), height: Math.max(frame.height - inset * 2, 0) }
-  const scale = Math.min(room.width / natural.width, room.height / natural.height)
+  const shownX = 1 - crop.left - crop.right
+  const shownY = 1 - crop.top - crop.bottom
+  const scale = Math.min(room.width / (natural.width * shownX), room.height / (natural.height * shownY))
   const width = Math.floor(natural.width * scale)
   const height = Math.floor(natural.height * scale)
-  return { width, height, left: Math.floor((frame.width - width) / 2), top: Math.floor((frame.height - height) / 2) }
+  return {
+    width,
+    height,
+    left: Math.floor((frame.width - width * shownX) / 2 - width * crop.left),
+    top: Math.floor((frame.height - height * shownY) / 2 - height * crop.top),
+  }
+}
+
+export function shownBox(box: Box, crop: Crop = NO_CROP): Box {
+  return {
+    left: box.left + box.width * crop.left,
+    top: box.top + box.height * crop.top,
+    width: box.width * (1 - crop.left - crop.right),
+    height: box.height * (1 - crop.top - crop.bottom),
+  }
 }
 
 function clampAxis(offset: number, size: number, view: number, scale: number, value: number) {

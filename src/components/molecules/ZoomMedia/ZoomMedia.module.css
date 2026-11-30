@@ -19,6 +19,7 @@
 .still {
   position: relative;
   display: block;
+  margin: var(--media-bleed, 0);
   border-radius: inherit;
   overflow: hidden;
 }

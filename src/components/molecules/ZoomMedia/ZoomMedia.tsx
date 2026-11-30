@@ -4,6 +4,7 @@ import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
 import { readSeconds, readToken, toSeconds } from '../../../lib/tokens'
 import { Icon } from '../../atoms/Icon/Icon'
+import type { Crop } from '../MediaViewer/geometry'
 import { MediaViewer, type MediaSize } from '../MediaViewer/MediaViewer'
 import styles from './ZoomMedia.module.css'
 
@@ -19,7 +20,7 @@ type ZoomMediaProps = {
   rounded?: boolean
   lazy?: boolean
 }
-type Opened = { source: HTMLElement; natural: MediaSize; keyboard: boolean }
+type Opened = { source: HTMLElement; natural: MediaSize; crop?: Crop; cover: HTMLImageElement; keyboard: boolean }
 
 function createPlayer(src: string, poster?: string, start?: number) {
   const video = document.createElement('video')
@@ -31,6 +32,18 @@ function createPlayer(src: string, poster?: string, start?: number) {
   video.src = src
   video.currentTime = start === undefined ? readSeconds('--video-start') : toSeconds(start)
   return video
+}
+
+function cropOf(media: HTMLElement, frame: HTMLElement): Crop {
+  const outer = media.getBoundingClientRect()
+  const inner = frame.getBoundingClientRect()
+  const side = (value: number, size: number) => Math.max(value, 0) / size
+  return {
+    left: side(inner.left - outer.left, outer.width),
+    top: side(inner.top - outer.top, outer.height),
+    right: side(outer.right - inner.right, outer.width),
+    bottom: side(outer.bottom - inner.bottom, outer.height),
+  }
 }
 
 function usePlayer(src: string, poster?: string, start?: number) {
@@ -70,7 +83,9 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
     if (!picture || picture.naturalWidth === 0) return
     const video = isVideo ? player() : null
     const natural = video?.videoWidth ? { width: video.videoWidth, height: video.videoHeight } : { width: picture.naturalWidth, height: picture.naturalHeight }
-    setOpened({ source: isVideo && still.current ? still.current : picture, natural, keyboard })
+    const source = isVideo && still.current ? still.current : picture
+    const crop = isVideo && trigger.current ? cropOf(source, trigger.current) : undefined
+    setOpened({ source, natural, crop, cover: picture, keyboard })
   }
 
   const capture = useCallback((video: HTMLVideoElement) => {
@@ -116,7 +131,9 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
         <MediaViewer
           source={opened.source}
           natural={opened.natural}
+          crop={opened.crop}
           video={isVideo ? player() : undefined}
+          cover={opened.cover}
           keyboard={opened.keyboard}
           backdrop={backdrop}
           dim={dim}

@@ -1,16 +1,19 @@
 import { readBezier, trimBezier } from '../../../lib/bezier'
 import { readText, readToken } from '../../../lib/tokens'
 import { wheelUnit } from '../../../lib/wheel'
-import { clampZoom, fit, readFrame, toLayer, zoomAt, type Point, type Zoom } from './geometry'
+import { clampZoom, fit, readFrame, shownBox, toLayer, zoomAt, type Crop, type Point, type Zoom } from './geometry'
 import { buildMotion, poseTransform, zoomTransform, type Pose, type Rect, type Segment, type Shot } from './motion'
 
-export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement; controls?: HTMLElement | null }
+export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement; controls?: HTMLElement | null; proxy?: HTMLElement | null }
 type ViewerOptions = {
   source: HTMLElement
   natural: { width: number; height: number }
+  crop?: Crop
   dim: boolean
   rounded: boolean
   settling: string
+  onFlight?: () => void
+  onReveal?: (done: () => void) => void
   onOpened?: () => void
   onClosing?: () => Promise<void> | void
   onClosed: () => void
@@ -59,7 +62,7 @@ function readSettings() {
   }
 }
 
-export function createViewer(el: ViewerElements, { source, natural, dim, rounded, settling, onOpened, onClosing, onClosed }: ViewerOptions) {
+export function createViewer(el: ViewerElements, { source, natural, crop, dim, rounded, settling, onFlight, onReveal, onOpened, onClosing, onClosed }: ViewerOptions) {
   const settings = readSettings()
   const brightness = dim ? settings.dim : 1
   const curve = trimBezier(readBezier(settings.easing), settings.trim)
@@ -68,7 +71,7 @@ export function createViewer(el: ViewerElements, { source, natural, dim, rounded
   const radius = rounded ? settings.radius : sourceRadius
 
   let frame = readFrame()
-  let box = fit(natural, frame, settings.inset)
+  let box = fit(natural, frame, settings.inset, crop)
   let zoom = IDENTITY
   let drag = 0
   let closing = false
@@ -88,16 +91,18 @@ export function createViewer(el: ViewerElements, { source, natural, dim, rounded
   const limit = (s: number) => Math.min(Math.max(s, 1), settings.max)
   const fadeOf = () => String(1 - Math.min(Math.abs(drag) / settings.fade, 1))
   const chrome = [el.close, ...(el.controls ? [el.controls] : [])]
+  const media = [el.image, ...(el.proxy ? [el.proxy] : [])]
 
   function placeControls() {
     if (!el.controls) return
     const { controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max } = settings
-    const bottom = box.top + box.height
+    const shown = shownBox(box, crop)
+    const bottom = shown.top + shown.height
     const space = frame.height - bottom
     const below = space > height
     const width = Math.min(max, frame.width - side * 2)
     Object.assign(el.controls.style, {
-      left: `${box.left + (box.width - width) / 2}px`,
+      left: `${shown.left + (shown.width - width) / 2}px`,
       top: `${below ? bottom + (space - height) / 2 : bottom - height - gap}px`,
       width: `${width}px`,
     })
@@ -105,20 +110,22 @@ export function createViewer(el: ViewerElements, { source, natural, dim, rounded
 
   function layout() {
     frame = readFrame()
-    box = fit(natural, frame, settings.inset)
+    box = fit(natural, frame, settings.inset, crop)
     Object.assign(el.layer.style, {
       width: `${frame.width}px`,
       height: `${frame.height}px`,
       transform: `translate(${frame.x}px, ${frame.y}px) scale(${1 / frame.scale})`,
     })
-    el.image.style.filter = `brightness(${brightness})`
+    media.forEach((element) => (element.style.filter = `brightness(${brightness})`))
     Object.assign(el.stage.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
     placeControls()
   }
 
   function paint() {
-    el.image.style.transform = zoomTransform(zoom)
-    el.image.style.borderRadius = `${radius / zoom.s}px`
+    media.forEach((element) => {
+      element.style.transform = zoomTransform(zoom)
+      element.style.borderRadius = `${radius / zoom.s}px`
+    })
     el.stage.style.transform = poseTransform({ x: 0, y: drag, k: 1 })
     const fade = fadeOf()
     el.overlay.style.opacity = fade
@@ -189,18 +196,28 @@ export function createViewer(el: ViewerElements, { source, natural, dim, rounded
   function lift(on: boolean) {
     const value = on ? 'transform' : ''
     el.stage.style.willChange = value
-    el.image.style.willChange = value
+    media.forEach((element) => (element.style.willChange = value))
+  }
+
+  function swap(flying: boolean) {
+    const proxy = el.proxy
+    if (!proxy) return
+    el.image.style.visibility = flying ? 'hidden' : ''
+    if (flying) proxy.style.visibility = 'visible'
+    else if (onReveal) onReveal(() => !closing && (proxy.style.visibility = ''))
+    else proxy.style.visibility = ''
   }
 
   function flight(segments: Segment[]) {
     const motion = buildMotion(segments, box)
     const timing = { duration: motion.duration, fill: 'both' as const }
-    el.image.style.borderRadius = '0px'
+    onFlight?.()
+    swap(true)
+    media.forEach((element) => (element.style.borderRadius = '0px'))
     lift(true)
     return [
       el.stage.animate(motion.stage, timing),
-      el.image.animate(motion.image, timing),
-      el.image.animate(motion.clip, timing),
+      ...media.flatMap((element) => [element.animate(motion.image, timing), element.animate(motion.clip, timing)]),
       el.overlay.animate(motion.fade, timing),
       ...chrome.map((element) => element.animate(motion.fade, timing)),
     ]
@@ -223,6 +240,7 @@ export function createViewer(el: ViewerElements, { source, natural, dim, rounded
         if (closing) return
         animations.forEach((animation) => animation.cancel())
         lift(false)
+        swap(false)
         paint()
         onOpened?.()
       })

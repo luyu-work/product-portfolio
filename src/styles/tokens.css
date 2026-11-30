@@ -157,7 +157,8 @@
   --opacity-case-image: 0.92;
   --ratio-case-video: 792 / 495;
   --ratio-case-phone-frame: 792 / 440;
-  --ratio-case-phone: 227 / 440;
+  --ratio-case-phone: 785 / 1636;
+  --bleed-case-phone: calc(-62 / 785 * 100%) calc(-61 / 785 * 100%) calc(-62 / 785 * 100%) calc(-62 / 785 * 100%);
   --video-start: 1400ms;
   --scale-video-play-pressed: 0.94;
   --size-viewer-controls: 32px;

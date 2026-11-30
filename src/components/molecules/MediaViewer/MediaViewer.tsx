@@ -6,6 +6,7 @@ import { cx } from '../../../lib/cx'
 import { readToken } from '../../../lib/tokens'
 import { Icon } from '../../atoms/Icon/Icon'
 import { VideoControls } from '../VideoControls/VideoControls'
+import type { Crop } from './geometry'
 import { createViewer, type Viewer } from './viewer'
 import styles from './MediaViewer.module.css'
 
@@ -14,7 +15,9 @@ export type MediaSize = { width: number; height: number }
 type MediaViewerProps = {
   source: HTMLElement
   natural: MediaSize
+  crop?: Crop
   video?: HTMLVideoElement
+  cover?: HTMLImageElement
   keyboard: boolean
   backdrop?: boolean
   dim?: boolean
@@ -25,7 +28,7 @@ type MediaViewerProps = {
   onClosed: () => void
 }
 
-export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = false, rounded = true, src, alt, onCapture, onClosed }: MediaViewerProps) {
+export function MediaViewer({ source, natural, crop, video, cover, keyboard, backdrop, dim = false, rounded = true, src, alt, onCapture, onClosed }: MediaViewerProps) {
   const { dictionary } = useI18n()
   const layer = useRef<HTMLDivElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
@@ -33,6 +36,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
   const image = useRef<HTMLImageElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const controls = useRef<HTMLDivElement>(null)
+  const proxy = useRef<HTMLCanvasElement>(null)
   const viewer = useRef<Viewer | null>(null)
   const closed = useRef(onClosed)
   const capture = useRef(onCapture)
@@ -63,13 +67,28 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
     const scroll = getSmoothScroll()
     scroll?.stop()
     const media = video ?? image.current!
-    const elements = { layer: layer.current!, overlay: overlay.current!, stage: stage.current!, image: media, close: close.current!, controls: controls.current }
+    const elements = { layer: layer.current!, overlay: overlay.current!, stage: stage.current!, image: media, close: close.current!, controls: controls.current, proxy: proxy.current }
     const instance = createViewer(elements, {
       source,
       natural,
+      crop,
       dim,
       rounded,
       settling: styles.settling,
+      onFlight: () => {
+        const canvas = proxy.current
+        const context = canvas?.getContext('2d')
+        if (!canvas || !context || !video) return
+        const frame = video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ? video : cover
+        if (!frame) return
+        canvas.width = natural.width
+        canvas.height = natural.height
+        context.drawImage(frame, 0, 0, canvas.width, canvas.height)
+      },
+      onReveal: (done) => {
+        if (video && 'requestVideoFrameCallback' in video) video.requestVideoFrameCallback(() => done())
+        else window.setTimeout(done, readToken('--duration-viewer'))
+      },
       onOpened: () => {
         if (!active || !video) return
         setSurface(elements.layer)
@@ -93,7 +112,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       instance.destroy()
       scroll?.start()
     }
-  }, [source, natural, video, keyboard, dim, rounded])
+  }, [source, natural, crop, video, cover, keyboard, dim, rounded])
 
   const size = readToken('--size-viewer-close')
   return createPortal(
@@ -101,6 +120,7 @@ export function MediaViewer({ source, natural, video, keyboard, backdrop, dim = 
       <div ref={overlay} className={styles.overlay} />
       <div ref={stage} className={styles.stage}>
         {!video && <img ref={image} className={mediaClass} src={src} alt={alt} draggable={false} />}
+        {video && <canvas ref={proxy} className={cx(mediaClass, styles.proxy)} aria-hidden="true" />}
       </div>
       {video && (
         <div ref={controls} className={styles.controls}>
