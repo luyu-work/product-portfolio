@@ -1,4 +1,4 @@
-export type CaseNote = string | { text: string; tag?: string; metric?: string }
+export type CaseNote = string | { text: string; tag?: string; metric?: string; goal?: string; value?: string }
 
 export type CaseBlock =
   | { type: 'text'; text: string[]; link?: { label: string; href: string }; note?: string }
@@ -21,7 +21,7 @@ export type Dictionary = {
   projectAction: string
   carousel: { prev: string; next: string }
   projects: { title: string; description: string; study?: CaseStudy }[]
-  study: { top: string; next: string; zoom: string; close: string; play: string; pause: string; seek: string; metric: string }
+  study: { top: string; next: string; zoom: string; close: string; play: string; pause: string; seek: string; metric: string; goal: string }
   experience: { totalLabel: string; present: string; jobs: Job[] }
   contacts: { telegram: string; whatsapp: string; email: string }
 }

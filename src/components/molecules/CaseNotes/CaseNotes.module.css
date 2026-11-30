@@ -26,6 +26,7 @@
 }
 .tag {
   display: flex;
+  align-self: flex-start;
   align-items: center;
   height: var(--size-case-tag-height);
   padding: var(--space-0) var(--space-4);
@@ -39,8 +40,22 @@
 .divider {
   border-top: var(--border-width) solid var(--color-border-card);
 }
+.meta {
+  display: flex;
+  gap: var(--space-16);
+}
 .metric {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
+}
+.goal {
+  flex: 0 0 var(--size-case-goal);
+}
+.stat {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
 }
