@@ -1,12 +1,31 @@
 import { useEffect } from 'react'
-import Lenis from 'lenis'
+import Lenis, { type ScrollToOptions } from 'lenis'
 import { readSeconds, toSeconds } from '../lib/tokens'
 import { wheelUnit } from '../lib/wheel'
 
 const REST = 0.05
 
 let instance: Lenis | null = null
+let interrupt: (() => void) | null = null
+let heading: number | null = null
 export const getSmoothScroll = () => instance
+
+export function smoothScrollTo(top: number, options: ScrollToOptions) {
+  const lenis = instance
+  if (!lenis) return
+  if (heading === top && (lenis.isLocked || lenis.isScrolling === 'smooth')) return
+  interrupt?.()
+  lenis.scrollTo(window.scrollY, { immediate: true, force: true })
+  heading = top
+  lenis.scrollTo(top, {
+    ...options,
+    lock: true,
+    onComplete: (scroll) => {
+      heading = null
+      options.onComplete?.(scroll)
+    },
+  })
+}
 
 const isMac = () => /mac/i.test((navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform)
 
@@ -37,6 +56,10 @@ export function useSmoothScroll() {
     measure()
 
     const tick = (time: number) => {
+      if (lenis.isScrolling === 'smooth') {
+        frame = 0
+        return
+      }
       const dt = Math.min(toSeconds(time - (last || time)), 0.05)
       last = time
       const omega = 2 / smoothTime
@@ -53,7 +76,7 @@ export function useSmoothScroll() {
     }
 
     const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || event.defaultPrevented || lenis.isStopped) return
+      if (event.ctrlKey || event.defaultPrevented || lenis.isStopped || lenis.isLocked) return
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
       event.preventDefault()
       const unit = wheelUnit(event)
@@ -66,8 +89,13 @@ export function useSmoothScroll() {
       target = Math.min(Math.max(target + event.deltaY * unit, 0), limit)
     }
     window.addEventListener('wheel', onWheel, { passive: false })
+    interrupt = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+    }
 
     return () => {
+      interrupt = null
       cancelAnimationFrame(frame)
       window.removeEventListener('wheel', onWheel)
       observer.disconnect()

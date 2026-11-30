@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { getSmoothScroll, useSmoothScroll } from '../../hooks/useSmoothScroll'
+import { smoothScrollTo, useSmoothScroll } from '../../hooks/useSmoothScroll'
 import { useI18n } from '../../i18n/useI18n'
 import { caseMedia, type MediaKind } from '../../lib/caseMedia'
 import { easeInOutCubic } from '../../lib/easing'
@@ -17,8 +17,7 @@ import styles from './Project.module.css'
 
 type ProjectPageProps = { slug: string }
 
-const scrollTop = () =>
-  getSmoothScroll()?.scrollTo(0, { duration: readSeconds('--duration-scroll-top'), easing: easeInOutCubic })
+const scrollTop = () => smoothScrollTo(0, { duration: readSeconds('--duration-scroll-top'), easing: easeInOutCubic })
 
 export function ProjectPage({ slug }: ProjectPageProps) {
   useSmoothScroll()
