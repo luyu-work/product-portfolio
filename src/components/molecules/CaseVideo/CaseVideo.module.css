@@ -20,6 +20,13 @@
   aspect-ratio: var(--ratio-case-phone);
   --media-bleed: var(--bleed-case-phone);
 }
-.phone:focus {
+.flush {
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 796 / 1628;
+}
+.phone:focus,
+.flush:focus {
   outline: none;
 }

@@ -4,7 +4,7 @@ export type CaseBlock =
   | { type: 'text'; text: string[]; link?: { label: string; href: string }; note?: string }
   | { type: 'image'; image: string; variant?: 'chart' | 'screens' | 'filled' | 'solid' }
   | { type: 'notes'; notes: CaseNote[]; variant?: 'list' | 'compact' }
-  | { type: 'video'; video: string; start?: number; variant?: 'phone' }
+  | { type: 'video'; video: string; start?: number; variant?: 'phone' | 'flush' }
   | { type: 'table'; head: string[]; rows: string[][] }
 
 export type CaseSection = { title: string; blocks: CaseBlock[] }

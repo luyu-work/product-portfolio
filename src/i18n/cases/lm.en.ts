@@ -61,8 +61,11 @@ export const lm: CaseStudy = {
       title: 'Interface',
       blocks: [
         { type: 'text', text: ['A name is enough to sign in, no phone number needed. The invitation link is written in Latin letters and goes out as one SMS, even when other messengers are blocked'] },
+        { type: 'video', video: 'link', start: 450, variant: 'flush' },
         { type: 'text', text: ['Pressing and holding a message from the other person opens a menu. The "Select" item lets you mark messages and delete them'] },
+        { type: 'video', video: 'actions', start: 583, variant: 'flush' },
         { type: 'text', text: ['The chat history is stored only on the phone, so the cache limit ranges from 50 MB to 1 GB. Clearing the cache deletes messages, while the chats stay'] },
+        { type: 'video', video: 'settings', start: 667, variant: 'flush' },
       ],
     },
     {
