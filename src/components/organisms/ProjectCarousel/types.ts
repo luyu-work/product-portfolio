@@ -68,6 +68,7 @@ export type Runtime = {
   revealsRef: MutableRefObject<number[]>
   hoverIndexRef: MutableRefObject<number>
   tweenRef: MutableRefObject<gsap.core.Tween | null>
+  movingRef: MutableRefObject<boolean>
   bendTableRef: MutableRefObject<import('./bend').Table>
   bendCountRef: MutableRefObject<number>
 }

@@ -19,14 +19,14 @@ export const ru: Dictionary = {
   projectAction: 'Прочитать о проекте',
   study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть', play: 'Воспроизвести', pause: 'Пауза', seek: 'Перемотка', metric: 'Метрика', goal: 'Цель' },
   projects: [
+    { title: 'X', description: 'Приложение для переводов фиата и крипты', study: x },
+    { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках', study: integration },
+    { title: 'Конструктор сторисов', description: 'Конструктор, в котором менеджеры собирают промо без разработчиков', study: stories },
+    { title: 'LM', description: 'Мессенджер P2P для блокировок и слабой сети' },
     {
       title: 'Void',
       description: 'Windows-приложение для перевода звонков в реальном времени через Deepgram и LLM, с подсказками ответов',
     },
-    { title: 'X', description: 'Приложение для переводов фиата и крипты', study: x },
-    { title: 'LM', description: 'Мессенджер P2P для блокировок и слабой сети' },
-    { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках', study: integration },
-    { title: 'Конструктор сторисов', description: 'Конструктор, в котором менеджеры собирают промо без разработчиков', study: stories },
   ],
   experience: {
     totalLabel: 'Общий стаж:',

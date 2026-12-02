@@ -29,11 +29,11 @@ const jobDates: { start: MonthStamp; end?: MonthStamp }[] = [
 ]
 
 const projectMedia = [
-  { slug: 'void', image: voidImage, ui: { ru: voidUiRu, en: voidUiEn } },
   { slug: 'x', image: xImage, ui: { ru: xUiRu, en: xUiEn }, size: 'narrow' as const },
-  { slug: 'lm', image: lmImage, ui: { ru: lmUiRu, en: lmUiEn }, uiRounded: true, size: 'narrow' as const },
   { slug: '1c', image: integrationImage, ui: { ru: integrationUiRu, en: integrationUiEn } },
   { slug: 'stories', image: storiesImage, ui: { ru: storiesUiRu, en: storiesUiEn } },
+  { slug: 'lm', image: lmImage, ui: { ru: lmUiRu, en: lmUiEn }, uiRounded: true, size: 'narrow' as const },
+  { slug: 'void', image: voidImage, ui: { ru: voidUiRu, en: voidUiEn } },
 ]
 
 export const header = {

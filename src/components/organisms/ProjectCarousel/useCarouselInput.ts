@@ -13,7 +13,7 @@ type InputApi = {
 }
 
 export function useCarouselInput(
-  { sceneRef, stateRef, interactiveRef, tweenRef }: Runtime,
+  { sceneRef, stateRef, interactiveRef, tweenRef, movingRef }: Runtime,
   { max, snaps }: Geometry,
   handle: ForwardedRef<CarouselHandle>,
   pointerRef: MutableRefObject<{ x: number; y: number } | null>,
@@ -25,15 +25,32 @@ export function useCarouselInput(
   const clamp = (value: number) => Math.min(Math.max(value, 0), max)
   const nearestSnap = (value: number) => snaps.reduce((best, snap) => (Math.abs(snap - value) < Math.abs(best - value) ? snap : best), snaps[0] ?? 0)
 
-  const moveTo = (target: number) => {
+  const settle = () => {
+    movingRef.current = false
+    syncHover()
+  }
+
+  const moveTo = (target: number, duration: number = SNAP.duration) => {
     tweenRef.current?.kill()
+    if (Math.abs(stateRef.current.offset - target) < 0.5) {
+      stateRef.current.offset = target
+      render()
+      settle()
+      return
+    }
+    movingRef.current = true
+    syncHover()
     tweenRef.current = gsap.to(stateRef.current, {
       offset: target,
-      duration: SNAP.duration,
+      duration,
       ease: SNAP.ease,
       onUpdate: () => {
         render()
-        syncHover()
+        if (movingRef.current && Math.abs(stateRef.current.offset - target) < SNAP.hoverGap) settle()
+      },
+      onComplete: settle,
+      onInterrupt: () => {
+        movingRef.current = false
       },
     })
   }
@@ -113,11 +130,12 @@ export function useCarouselInput(
     event.preventDefault()
     if (!interactiveRef.current) return
     tweenRef.current?.kill()
+    movingRef.current = true
     stateRef.current.offset = clamp(stateRef.current.offset + event.deltaX)
     render()
     syncHover()
     window.clearTimeout(wheelTimer.current)
-    wheelTimer.current = window.setTimeout(() => moveTo(nearestSnap(stateRef.current.offset)), WHEEL_IDLE_MS)
+    wheelTimer.current = window.setTimeout(() => moveTo(nearestSnap(stateRef.current.offset), SNAP.wheelDuration), WHEEL_IDLE_MS)
   })
 
   useLayoutEffect(() => {

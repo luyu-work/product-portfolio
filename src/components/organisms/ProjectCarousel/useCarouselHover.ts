@@ -6,7 +6,7 @@ import styles from './ProjectCarousel.module.css'
 import type { DragState, Geometry, Runtime } from './types'
 
 export function useCarouselHover(
-  { sceneRef, stateRef, glRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef }: Runtime,
+  { sceneRef, stateRef, glRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef, movingRef }: Runtime,
   { starts, widths, page, height }: Geometry,
   render: () => void,
   pointerRef: MutableRefObject<{ x: number; y: number } | null>,
@@ -57,7 +57,7 @@ export function useCarouselHover(
 
   const syncHover = () => {
     const point = pointerRef.current
-    setHover(point && !dragRef.current?.moved ? cardAt(point.x, point.y) : -1)
+    setHover(point && !dragRef.current?.moved && !movingRef.current ? cardAt(point.x, point.y) : -1)
   }
 
   return { cardAt, setHover, syncHover }

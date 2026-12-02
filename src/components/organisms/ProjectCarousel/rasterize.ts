@@ -259,10 +259,9 @@ export async function createCardPainter(element: HTMLElement, ratio: number): Pr
       const scale = Math.max(frame.w / image.naturalWidth, h / image.naturalHeight) * (1 + (imageScaleHover - 1) * hover)
       const width = image.naturalWidth * scale
       const height = image.naturalHeight * scale
-      const moving = hover > 0 && hover < 1
       context.imageSmoothingEnabled = true
-      context.imageSmoothingQuality = moving ? 'low' : 'high'
-      context.drawImage(moving ? base : image, frame.x + (frame.w - width) / 2, y + (h - height) / 2, width, height)
+      context.imageSmoothingQuality = hover > 0 && hover < 1 ? 'low' : 'high'
+      context.drawImage(base, frame.x + (frame.w - width) / 2, y + (h - height) / 2, width, height)
     }
     if (ui && uiBox) {
       context.imageSmoothingEnabled = !uiBitmap

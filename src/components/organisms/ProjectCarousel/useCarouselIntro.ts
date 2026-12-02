@@ -8,9 +8,9 @@ import { carouselMemory } from '../../../lib/carouselMemory'
 import { playIntro, prepareScene, resumeScene } from './scene'
 import type { Geometry, Gl, Runtime } from './types'
 
-type IntroApi = { renderDom: () => void; renderGl: () => void; syncHover: () => void }
+type IntroApi = { renderDom: () => void; renderGl: () => void; renderFrame: () => void; syncHover: () => void }
 
-export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: boolean, { renderDom, renderGl, syncHover }: IntroApi) {
+export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: boolean, { renderDom, renderGl, renderFrame, syncHover }: IntroApi) {
   const { sceneRef, cardsRef, canvasRef, glRef, introPlayedRef, interactiveRef, fallbackRef, cardElsRef, hoversRef, revealsRef, hoverIndexRef, tweenRef } = runtime
 
   const mount = useEffectEvent(() => {
@@ -114,9 +114,8 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, active: b
         return
       }
 
-      const api = { runtime, renderGl, syncHover }
-      if (resumed) resumeScene(api, carouselMemory.offset)
-      else timeline = playIntro(api)
+      if (resumed) resumeScene({ runtime, renderGl, syncHover }, carouselMemory.offset)
+      else timeline = playIntro({ runtime, renderGl: renderFrame, syncHover })
     }
     void run()
 

@@ -1,4 +1,5 @@
 import { forwardRef, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react'
+import gsap from 'gsap'
 import { ProjectCard } from '../ProjectCard/ProjectCard'
 import { layoutRibbon } from './ribbon'
 import { paintPieces } from './pieces'
@@ -30,6 +31,7 @@ export const ProjectCarousel = forwardRef<CarouselHandle, ProjectCarouselProps>(
     revealsRef: useRef<number[]>([]),
     hoverIndexRef: useRef(-1),
     tweenRef: useRef<gsap.core.Tween | null>(null),
+    movingRef: useRef(false),
     bendTableRef: useRef(newTable()),
     bendCountRef: useRef(0),
   }
@@ -53,10 +55,29 @@ export const ProjectCarousel = forwardRef<CarouselHandle, ProjectCarouselProps>(
     context.renderer.render(context.scene, context.camera)
   }
 
-  const render = () => {
+  const draw = useRef(() => {})
+  draw.current = () => {
     if (glRef.current && !fallbackRef.current) renderGl()
     else renderDom()
   }
+  const queued = useRef(false)
+  const flush = useRef(() => {
+    gsap.ticker.remove(flush.current)
+    queued.current = false
+    draw.current()
+  })
+  const render = () => {
+    if (queued.current) return
+    queued.current = true
+    gsap.ticker.add(flush.current)
+  }
+  useLayoutEffect(() => {
+    const pending = flush.current
+    return () => {
+      gsap.ticker.remove(pending)
+      queued.current = false
+    }
+  }, [])
 
   const { cardAt, setHover, syncHover } = useCarouselHover(runtime, geometry, render, pointerRef, dragRef)
   const input = useCarouselInput(runtime, geometry, ref, pointerRef, dragRef, {
@@ -77,7 +98,7 @@ export const ProjectCarousel = forwardRef<CarouselHandle, ProjectCarouselProps>(
 
   useLayoutEffect(() => collectCards(), [geometry])
 
-  useCarouselIntro(runtime, geometry, active, { renderDom, renderGl, syncHover })
+  useCarouselIntro(runtime, geometry, active, { renderDom, renderGl, renderFrame: render, syncHover })
 
   return (
     <div className={styles.scene} ref={sceneRef} hidden={!active} {...input}>
