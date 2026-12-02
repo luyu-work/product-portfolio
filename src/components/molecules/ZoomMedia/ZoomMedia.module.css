@@ -11,6 +11,10 @@
   height: auto;
   border-radius: inherit;
   -webkit-user-drag: none;
+  transition: opacity var(--duration-image-fade) ease;
+}
+.media[data-fading] {
+  opacity: 0;
 }
 .video {
   position: relative;

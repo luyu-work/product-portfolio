@@ -8,7 +8,7 @@ import styles from './CaseHero.module.css'
 type CaseHeroProps = {
   title: string
   description: string
-  cover: { background: string; screen?: string }
+  cover: { background: string; screen?: string; fit?: boolean }
   story?: { title: string; text: string }[]
 }
 

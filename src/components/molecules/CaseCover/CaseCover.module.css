@@ -9,6 +9,9 @@
   border-radius: var(--radius-16);
   background: var(--color-surface-card);
 }
+.fit {
+  aspect-ratio: auto;
+}
 .background {
   position: absolute;
   inset: 0;
@@ -17,6 +20,10 @@
   object-fit: cover;
   filter: brightness(var(--opacity-case-image));
   -webkit-user-drag: none;
+  transition: opacity var(--duration-image-fade) ease;
+}
+.background[data-fading] {
+  opacity: 0;
 }
 .screen {
   position: relative;

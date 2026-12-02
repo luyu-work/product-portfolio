@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useFadeSrc } from '../../../hooks/useFadeSrc'
 import { useI18n } from '../../../i18n/useI18n'
 import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
@@ -76,6 +77,7 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
   const isVideo = kind === 'video'
   const size = readToken('--size-viewer-close')
   const player = usePlayer(src, poster, start)
+  const faded = useFadeSrc(isVideo ? poster : src)
 
   const open = (event: MouseEvent) => {
     const keyboard = event.detail === 0
@@ -116,7 +118,7 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
         {isVideo ? (
           <>
             <span ref={still} className={cx(styles.still, dim && styles.dim)}>
-              <img ref={image} className={styles.media} src={poster} alt="" draggable={false} loading="lazy" decoding="async" />
+              <img ref={image} className={styles.media} {...faded} alt="" draggable={false} loading="lazy" decoding="async" />
               <canvas ref={frame} className={cx(styles.frame, captured !== src && styles.empty)} aria-hidden="true" />
             </span>
             <span className={cx(styles.play, opened && styles.away)}>
@@ -124,7 +126,7 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
             </span>
           </>
         ) : (
-          <img ref={image} className={styles.media} src={src} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" />
+          <img ref={image} className={styles.media} {...faded} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" />
         )}
       </button>
       {opened && (

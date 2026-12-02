@@ -103,6 +103,7 @@
   --duration-press: 120ms;
   --menu-shift: 6px;
   --duration-reveal: 300ms;
+  --duration-image-fade: 200ms;
   --delay-scrollbar: 1200ms;
   --duration-type: 230ms;
   --type-distance: 6px;

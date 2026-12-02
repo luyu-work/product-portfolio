@@ -49,7 +49,7 @@ export function ProjectPage({ slug }: ProjectPageProps) {
   const { study } = project
   const resolve = (name: string, kind?: MediaKind) => caseMedia(slug, name, locale, kind)
   const next = projects[(index + 1) % projects.length]
-  const cover = study ? { background: resolve(study.cover), screen: resolve(study.screen) } : { background: project.image }
+  const cover = study ? { background: resolve(study.cover), screen: resolve(study.screen), fit: slug === 'x' || slug === 'lm' } : { background: project.image }
 
   return (
     <Page resumed={resumed} aside={<Scrollbar />}>

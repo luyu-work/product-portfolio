@@ -2,6 +2,7 @@ import type { Dictionary } from '../types'
 import { integration } from '../cases/integration.en'
 import { stories } from '../cases/stories.en'
 import { lm } from '../cases/lm.en'
+import { voidApp } from '../cases/void.en'
 import { x } from '../cases/x.en'
 
 export const en: Dictionary = {
@@ -24,10 +25,7 @@ export const en: Dictionary = {
     { title: '1C integration', description: 'Contracts, invoices and UTDs in one window. The module reminds you of deadlines', study: integration },
     { title: 'Stories builder', description: 'A builder where managers put together promos without developers', study: stories },
     { title: 'LM', description: 'P2P messenger for blockages and weak networks', study: lm },
-    {
-      title: 'Void',
-      description: 'Windows app for real-time call translation via Deepgram and LLM, with reply suggestions',
-    },
+    { title: 'Void', description: 'Windows app that translates calls on the fly and suggests an answer from your own notes', study: voidApp },
   ],
   experience: {
     totalLabel: 'Total experience:',

@@ -4,4 +4,8 @@
   height: 100%;
   object-fit: cover;
   -webkit-user-drag: none;
+  transition: opacity var(--duration-image-fade) ease;
+}
+.image[data-fading] {
+  opacity: 0;
 }
