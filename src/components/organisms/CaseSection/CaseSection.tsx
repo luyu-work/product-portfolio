@@ -33,7 +33,7 @@ export function CaseSection({ title, blocks, resolve }: CaseSectionProps) {
         {intro && <CaseText {...intro} />}
       </div>
       {(intro ? rest : blocks).map((block, index) => (
-        <div key={index} className={cx(styles.block, styles[block.type])}>
+        <div key={index} className={cx(styles.block, styles[block.type], block.type === 'video' && block.variant === 'flush' && styles.flush)}>
           <Block block={block} title={title} resolve={resolve} />
         </div>
       ))}

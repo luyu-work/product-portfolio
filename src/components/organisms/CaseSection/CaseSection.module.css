@@ -40,6 +40,9 @@
 .image:has(+ .text) {
   padding-bottom: var(--space-16);
 }
+.flush:has(+ .text) {
+  padding-bottom: var(--space-16);
+}
 .notes:last-child {
   padding-bottom: var(--space-24);
 }

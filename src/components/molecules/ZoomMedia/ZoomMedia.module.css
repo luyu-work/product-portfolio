@@ -41,15 +41,14 @@
 }
 .play {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 0;
+  margin: auto;
   isolation: isolate;
   width: var(--size-viewer-close);
   height: var(--size-viewer-close);
   border-radius: var(--radius-12);
   background: var(--color-surface-viewer-close);
   color: var(--color-viewer-close);
-  translate: -50% -50%;
   transition:
     scale var(--duration-press) var(--ease-smooth),
     opacity var(--duration-reveal) var(--ease-smooth);
