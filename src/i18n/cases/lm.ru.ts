@@ -85,7 +85,6 @@ export const lm: CaseStudy = {
       blocks: [
         { type: 'text', text: ['Целевая сеть EDGE, поэтому одно сообщение это один пакет без лишних запросов. Сообщение в 50 символов весит 88 байт, а вместе с заголовками WebSocket и TLS 116 байт по замеру на тестовом стенде'] },
         { type: 'image', image: 'packet', variant: 'solid' },
-        { type: 'image', image: 'weight', variant: 'solid' },
         {
           type: 'text',
           text: [
@@ -139,7 +138,6 @@ export const lm: CaseStudy = {
       blocks: [
         { type: 'text', text: ['Разобрал логи за 2 недели. Нашёл 3 проблемы и исправил их'] },
         { type: 'image', image: 'statuses', variant: 'solid' },
-        { type: 'image', image: 'fixes', variant: 'solid' },
       ],
     },
     {

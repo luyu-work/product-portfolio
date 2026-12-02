@@ -27,7 +27,15 @@ export function smoothScrollTo(top: number, options: ScrollToOptions) {
   })
 }
 
-const isMac = () => /mac/i.test((navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform)
+export function stopSmoothScroll() {
+  interrupt?.()
+  const lenis = instance
+  if (!lenis || !(lenis.isScrolling === 'smooth' || lenis.isLocked)) return
+  heading = null
+  lenis.scrollTo(window.scrollY, { immediate: true, force: true })
+}
+
+const isMac =() => /mac/i.test((navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform)
 
 export function useSmoothScroll() {
   useEffect(() => {
@@ -47,6 +55,7 @@ export function useSmoothScroll() {
     let velocity = 0
     let frame = 0
     let last = 0
+    let applied = 0
 
     const measure = () => {
       limit = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0)
@@ -57,6 +66,10 @@ export function useSmoothScroll() {
 
     const tick = (time: number) => {
       if (lenis.isScrolling === 'smooth') {
+        frame = 0
+        return
+      }
+      if (Math.abs(window.scrollY - applied) > 2) {
         frame = 0
         return
       }
@@ -72,6 +85,7 @@ export function useSmoothScroll() {
       const done = Math.abs(target - position) < REST && Math.abs(velocity) < REST
       if (done) position = target
       window.scrollTo({ top: position, behavior: 'instant' })
+      applied = window.scrollY
       frame = done ? 0 : requestAnimationFrame(tick)
     }
 
@@ -81,7 +95,7 @@ export function useSmoothScroll() {
       event.preventDefault()
       const unit = wheelUnit(event)
       if (!frame) {
-        target = position = window.scrollY
+        target = position = applied = window.scrollY
         velocity = 0
         last = 0
         frame = requestAnimationFrame(tick)

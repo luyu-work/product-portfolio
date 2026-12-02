@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { stopSmoothScroll } from '../../../hooks/useSmoothScroll'
 import { readToken } from '../../../lib/tokens'
 import styles from './Scrollbar.module.css'
 
@@ -56,6 +57,7 @@ export function Scrollbar() {
   if (!metrics || !ready) return null
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    stopSmoothScroll()
     event.currentTarget.setPointerCapture(event.pointerId)
     drag.current = { startY: event.clientY, startScroll: window.scrollY, ratio: metrics.ratio }
   }

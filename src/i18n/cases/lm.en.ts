@@ -85,7 +85,6 @@ export const lm: CaseStudy = {
       blocks: [
         { type: 'text', text: ['The target network is EDGE, so one message is one packet with no extra requests. A 50-character message weighs 88 bytes, and 116 bytes together with the WebSocket and TLS headers, as measured on a test stand'] },
         { type: 'image', image: 'packet', variant: 'solid' },
-        { type: 'image', image: 'weight', variant: 'solid' },
         {
           type: 'text',
           text: [
@@ -139,7 +138,6 @@ export const lm: CaseStudy = {
       blocks: [
         { type: 'text', text: ['I went through two weeks of logs. I found 3 problems and fixed them'] },
         { type: 'image', image: 'statuses', variant: 'solid' },
-        { type: 'image', image: 'fixes', variant: 'solid' },
       ],
     },
     {
