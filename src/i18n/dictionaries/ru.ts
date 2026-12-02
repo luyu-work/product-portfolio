@@ -24,7 +24,7 @@ export const ru: Dictionary = {
     { title: 'X', description: 'Приложение для переводов фиата и крипты', study: x },
     { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках', study: integration },
     { title: 'Конструктор сторисов', description: 'Конструктор, в котором менеджеры собирают промо без разработчиков', study: stories },
-    { title: 'LM', description: 'Мессенджер P2P для блокировок и слабой сети', study: lm },
+    { title: 'LM', description: 'Мессенджер без номера телефона и VPN, работает при слабой сети', study: lm },
     { title: 'Void', description: 'Windows-приложение, которое переводит созвоны на лету и подсказывает ответ', study: voidApp },
   ],
   experience: {

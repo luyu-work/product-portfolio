@@ -77,6 +77,7 @@ export function createViewer(el: ViewerElements, { source, natural, crop, dim, r
   let closing = false
   let alive = true
   let settleTimer = 0
+  const launched: Animation[] = []
 
   const pointers = new Map<number, Point>()
   let mode: Mode = 'idle'
@@ -215,12 +216,14 @@ export function createViewer(el: ViewerElements, { source, natural, crop, dim, r
     swap(true)
     media.forEach((element) => (element.style.borderRadius = '0px'))
     lift(true)
-    return [
+    const animations = [
       el.stage.animate(motion.stage, timing),
       ...media.flatMap((element) => [element.animate(motion.image, timing), element.animate(motion.clip, timing)]),
       el.overlay.animate(motion.fade, timing),
       ...chrome.map((element) => element.animate(motion.fade, timing)),
     ]
+    launched.push(...animations)
+    return animations
   }
 
   function play(animations: Animation[], warm = false) {
@@ -427,6 +430,7 @@ export function createViewer(el: ViewerElements, { source, natural, crop, dim, r
       clearTimeout(settleTimer)
       listeners.forEach(([target, type, listener]) => target.removeEventListener(type, listener))
       el.layer.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
+      launched.forEach((animation) => animation.cancel())
       source.style.visibility = ''
     },
   }
