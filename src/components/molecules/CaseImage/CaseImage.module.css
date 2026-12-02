@@ -12,6 +12,9 @@
   max-width: var(--size-case-screens);
   margin-inline: auto;
 }
+.solid {
+  opacity: 1;
+}
 .filled {
   background: var(--color-surface-case-fill);
 }
