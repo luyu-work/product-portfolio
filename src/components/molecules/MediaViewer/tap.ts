@@ -5,7 +5,10 @@ export function createTap({ el, state, settings, surface, close, local, bounded 
   let last = { time: 0, point: { x: 0, y: 0 } }
 
   return (point: Point, target: EventTarget | null) => {
-    if (!el.image.contains(target as Node)) return close()
+    if (!el.image.contains(target as Node)) {
+      if (!el.controls || settings.overlayCloses) close()
+      return
+    }
     const now = performance.now()
     const near = Math.hypot(point.x - last.point.x, point.y - last.point.y) < settings.doubleTapDistance
     const double = now - last.time < settings.doubleTap && near

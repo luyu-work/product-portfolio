@@ -29,6 +29,7 @@ export const readSettings = () => ({
   controlsMax: readToken('--size-viewer-controls-max'),
   controlsPinned: readToken('--viewer-controls-pinned') > 0,
   controlsBottom: readToken('--space-viewer-controls-bottom'),
+  overlayCloses: readToken('--viewer-overlay-closes') > 0,
 })
 
 export type Settings = ReturnType<typeof readSettings>

@@ -23,6 +23,7 @@
   --reveal-distance: 20px;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --scroll-smooth: 100ms;
+  --scroll-tail-gap: 160ms;
   --scale-press-card: 0.985;
   --scale-hover-image: 1.03;
   --reveal-margin: -10%;

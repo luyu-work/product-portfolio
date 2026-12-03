@@ -1,8 +1,10 @@
 import Lenis, { type ScrollToOptions } from 'lenis'
 import { createWheelSpring } from './wheelSpring'
+import { createWheelTail } from './wheelTail'
 
 let instance: Lenis | null = null
 let interrupt: (() => void) | undefined
+let muteTail: (() => void) | undefined
 let heading: number | null = null
 let driver = 0
 
@@ -27,6 +29,7 @@ export function smoothScrollTo(top: number, options: ScrollToOptions) {
   if (!lenis) return
   if (heading === top && (lenis.isLocked || lenis.isScrolling === 'smooth')) return
   interrupt?.()
+  muteTail?.()
   jumpHere(lenis)
   heading = top
   lenis.scrollTo(top, {
@@ -49,13 +52,17 @@ export function stopSmoothScroll() {
 }
 
 export function createSmoothScroll() {
+  const tail = createWheelTail()
   const lenis = new Lenis({ smoothWheel: false, respectReducedMotion: false })
   const spring = isMac() ? null : createWheelSpring(lenis)
   instance = lenis
   interrupt = spring?.stop
+  muteTail = tail.mute
 
   return () => {
     interrupt = undefined
+    muteTail = undefined
+    tail.destroy()
     cancelAnimationFrame(driver)
     spring?.destroy()
     lenis.destroy()

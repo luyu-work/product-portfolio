@@ -7,6 +7,7 @@
   --space-viewer-controls-side: var(--space-16);
   --size-viewer-controls-max: 600px;
   --viewer-controls-pinned: 0;
+  --viewer-overlay-closes: 1;
   --space-viewer-controls-bottom: var(--space-16);
   --size-viewer-track: 4px;
   --size-viewer-thumb: 10px;
@@ -42,5 +43,7 @@
 @media (max-width: 640px) {
   :root {
     --viewer-controls-pinned: 1;
+    --viewer-overlay-closes: 0;
+    --delay-viewer-controls: 3000ms;
   }
 }

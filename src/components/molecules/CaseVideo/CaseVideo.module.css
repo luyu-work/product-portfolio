@@ -4,20 +4,22 @@
   border-radius: var(--radius-case-image);
 }
 .stage {
-  display: grid;
-  place-items: center;
+  position: relative;
+  width: 100%;
   min-height: var(--size-case-stage-min);
   overflow: hidden;
   aspect-ratio: var(--ratio-case-phone-frame);
-  padding: var(--space-case-inset);
   border-radius: var(--radius-case-image);
   background: var(--color-surface-card);
 }
-.phone,
-.flush {
+.stage > .phone,
+.stage > .flush {
+  position: absolute;
+  top: var(--space-case-inset);
+  left: 50%;
   width: auto;
-  height: 100%;
-  min-height: 0;
+  height: calc(100% - var(--space-case-inset) * 2);
+  translate: -50% 0;
 }
 .phone {
   aspect-ratio: var(--ratio-case-phone);

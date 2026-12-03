@@ -32,7 +32,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
-  text-wrap: pretty;
+  text-wrap: var(--text-wrap);
 }
 
 p,
