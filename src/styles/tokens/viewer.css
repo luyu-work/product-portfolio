@@ -7,7 +7,7 @@
   --space-viewer-controls-side: var(--space-16);
   --size-viewer-controls-max: 600px;
   --viewer-controls-pinned: 0;
-  --space-viewer-controls-bottom: var(--space-24);
+  --space-viewer-controls-bottom: var(--space-16);
   --size-viewer-track: 4px;
   --size-viewer-thumb: 10px;
   --size-viewer-thumb-grow: 1px;
@@ -39,7 +39,7 @@
   --viewer-wheel-zoom: 0.01;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   :root {
     --viewer-controls-pinned: 1;
   }

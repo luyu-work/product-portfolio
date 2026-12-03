@@ -29,26 +29,23 @@
   --space-case-media-gap: var(--space-16);
   --space-case-end: var(--space-24);
   --space-card-gap: var(--space-16);
+  --space-panel-inset: var(--space-24);
+  --space-section: var(--space-80);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   :root {
-    --space-gutter: var(--space-24);
-    --space-case-gap: var(--space-16);
     --space-case-media-gap: var(--space-8);
     --space-case-end: var(--space-case-inset);
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 640px) {
   :root {
     --space-gutter: var(--space-16);
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
+    --space-panel-inset: var(--space-16);
+    --space-section: var(--space-40);
     --space-case-inset: var(--space-16);
-    --space-card-gap: var(--space-12);
+    --space-case-gap: var(--space-16);
   }
 }

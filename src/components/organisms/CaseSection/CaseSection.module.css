@@ -38,7 +38,8 @@
   margin-top: calc(var(--space-8) - var(--space-case-gap));
 }
 .image:has(+ .text),
-.flush:has(+ .text) {
+.video:has(+ .text),
+.table:has(+ .text) {
   padding-bottom: var(--space-case-media-gap);
 }
 .notes:last-child {

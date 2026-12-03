@@ -1,6 +1,3 @@
-.wrap {
-  container-type: inline-size;
-}
 .frame {
   overflow-x: auto;
   border: var(--border-width) solid var(--color-border-card);
@@ -37,7 +34,17 @@
 .cell:nth-child(3) {
   width: var(--size-case-table-col-3);
 }
-@container (width < 640px) {
+@media (max-width: 800px) {
+  .table {
+    min-width: 0;
+    table-layout: auto;
+  }
+  .cell:nth-child(n) {
+    width: auto;
+    padding-inline: var(--space-12) var(--space-4);
+  }
+}
+@media (max-width: 640px) {
   .frame {
     overflow: visible;
     border: none;
@@ -46,7 +53,6 @@
   }
   .table {
     display: block;
-    min-width: 0;
   }
   .table thead {
     display: none;
@@ -65,11 +71,8 @@
     border-radius: var(--radius-16);
     background: var(--color-surface-card);
   }
-  .cell {
-    padding: var(--space-0);
-  }
   .cell:nth-child(n) {
-    width: auto;
+    padding: var(--space-0);
   }
   .cell:first-child,
   .cell:last-child:nth-child(even) {

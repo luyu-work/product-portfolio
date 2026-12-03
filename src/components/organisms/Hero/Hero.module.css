@@ -2,12 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
-  padding-top: var(--space-80);
+  padding-top: var(--space-section);
 }
 .head {
   display: flex;
   align-items: center;
-  gap: min(var(--space-24), var(--space-gutter));
+  gap: var(--space-panel-inset);
 }
 .avatar {
   flex-shrink: 0;
