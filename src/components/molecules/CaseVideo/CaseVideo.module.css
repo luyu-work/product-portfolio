@@ -9,7 +9,7 @@
   min-height: var(--size-case-stage-min);
   overflow: hidden;
   aspect-ratio: var(--ratio-case-phone-frame);
-  padding: var(--space-20);
+  padding: var(--space-case-inset);
   border-radius: var(--radius-case-image);
   background: var(--color-surface-card);
 }

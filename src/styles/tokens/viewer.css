@@ -6,6 +6,8 @@
   --space-viewer-controls: var(--space-8);
   --space-viewer-controls-side: var(--space-16);
   --size-viewer-controls-max: 600px;
+  --viewer-controls-pinned: 0;
+  --space-viewer-controls-bottom: var(--space-24);
   --size-viewer-track: 4px;
   --size-viewer-thumb: 10px;
   --size-viewer-thumb-grow: 1px;
@@ -35,4 +37,10 @@
   --viewer-double-tap: 300ms;
   --viewer-double-tap-distance: 24px;
   --viewer-wheel-zoom: 0.01;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --viewer-controls-pinned: 1;
+  }
 }

@@ -27,6 +27,8 @@ export const readSettings = () => ({
   controlsGap: readToken('--space-viewer-controls'),
   controlsSide: readToken('--space-viewer-controls-side'),
   controlsMax: readToken('--size-viewer-controls-max'),
+  controlsPinned: readToken('--viewer-controls-pinned') > 0,
+  controlsBottom: readToken('--space-viewer-controls-bottom'),
 })
 
 export type Settings = ReturnType<typeof readSettings>

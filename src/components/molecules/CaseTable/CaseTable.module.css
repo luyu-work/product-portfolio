@@ -1,3 +1,6 @@
+.wrap {
+  container-type: inline-size;
+}
 .frame {
   overflow-x: auto;
   border: var(--border-width) solid var(--color-border-card);
@@ -22,6 +25,9 @@
 .cell > * {
   display: block;
 }
+.cell > .label {
+  display: none;
+}
 .cell:nth-child(1) {
   width: var(--size-case-table-col-1);
 }
@@ -30,4 +36,47 @@
 }
 .cell:nth-child(3) {
   width: var(--size-case-table-col-3);
+}
+@container (width < 640px) {
+  .frame {
+    overflow: visible;
+    border: none;
+    background: transparent;
+    opacity: 1;
+  }
+  .table {
+    display: block;
+    min-width: 0;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-case-inset);
+    border: var(--border-width) solid var(--color-border-card);
+    border-radius: var(--radius-16);
+    background: var(--color-surface-card);
+  }
+  .cell {
+    padding: var(--space-0);
+  }
+  .cell:nth-child(n) {
+    width: auto;
+  }
+  .cell:first-child,
+  .cell:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .cell > .label {
+    display: block;
+    margin-bottom: var(--space-4);
+  }
 }

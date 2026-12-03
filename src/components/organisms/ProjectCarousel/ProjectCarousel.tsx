@@ -1,5 +1,6 @@
 import { useMemo, useRef, type Ref } from 'react'
 import type { Project } from '../../../content/projects'
+import { cssVars } from '../../../lib/cssVars'
 import { ProjectCard } from '../ProjectCard/ProjectCard'
 import { buildGeometry } from './geometry'
 import styles from './ProjectCarousel.module.css'
@@ -40,7 +41,7 @@ export function ProjectCarousel({ ref, projects, active, onOpen }: ProjectCarous
   useCarouselReveal(runtime, active, renderGl, refresh)
 
   return (
-    <div className={styles.scene} ref={sceneRef} hidden={!active} {...input}>
+    <div className={styles.scene} ref={sceneRef} hidden={!active} style={cssVars({ '--size-card-height': `${geometry.height}px` })} {...input}>
       <div className={styles.cards} ref={cardsRef}>
         {projects.map((project, card) => (
           <div className={styles.card} key={project.slug} style={{ width: geometry.widths[card] }} data-card>

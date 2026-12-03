@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   align-items: safe center;
-  padding: var(--space-20);
+  padding: var(--space-case-inset);
   aspect-ratio: var(--ratio-media);
   min-height: 0;
   overflow: clip;

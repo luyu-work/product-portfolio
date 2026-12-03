@@ -12,7 +12,7 @@
 .note {
   display: flex;
   align-items: center;
-  padding: var(--space-16) var(--space-20);
+  padding: var(--space-16) var(--space-case-inset);
   border-radius: var(--radius-16);
   background: var(--color-surface-card);
 }

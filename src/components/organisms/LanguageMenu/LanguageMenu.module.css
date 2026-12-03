@@ -29,3 +29,13 @@
   transform: none;
   transition-delay: 0s;
 }
+@media (max-width: 640px) {
+  .menu {
+    top: calc(100% + var(--gap-menu));
+    right: var(--space-0);
+    transform: translateY(calc(var(--menu-shift) * -1));
+  }
+  .menu[data-open='true'] {
+    transform: none;
+  }
+}

@@ -13,14 +13,15 @@ export function createSurface(el: ViewerElements, state: ViewState, settings: Se
 
   function placeControls() {
     if (!el.controls) return
-    const { controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max } = settings
+    const { controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max, controlsPinned: pinned, controlsBottom: offset } = settings
     const shown = shownBox(state.box, crop)
     const bottom = shown.top + shown.height
     const space = state.frame.height - bottom
     const width = Math.min(max, state.frame.width - side * 2)
+    const floating = space > height ? bottom + (space - height) / 2 : bottom - height - gap
     Object.assign(el.controls.style, {
-      left: `${shown.left + (shown.width - width) / 2}px`,
-      top: `${space > height ? bottom + (space - height) / 2 : bottom - height - gap}px`,
+      left: `${pinned ? (state.frame.width - width) / 2 : shown.left + (shown.width - width) / 2}px`,
+      top: `${pinned ? state.frame.height - height - offset : floating}px`,
       width: `${width}px`,
     })
   }

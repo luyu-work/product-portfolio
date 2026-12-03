@@ -15,8 +15,8 @@ export function remapOffset(from: Track, to: Track, offset: number) {
 export function buildGeometry(projects: Project[], page: number): Geometry {
   const wide = Math.min(readToken('--size-card-wide'), page)
   const narrow = Math.min(readToken('--size-card-narrow'), page)
-  const gap = readToken('--space-16')
-  const height = readToken('--size-card-height')
+  const gap = readToken('--space-card-gap')
+  const height = Math.round(readToken('--size-card-height') - (readToken('--size-card-wide') - wide) / readToken('--ratio-card-ui'))
   const widths = projects.map((project) => (project.size === 'narrow' ? narrow : wide))
 
   const starts: number[] = []
