@@ -68,3 +68,10 @@
 .settling .controls {
   transition: opacity var(--duration-viewer) var(--ease-smooth);
 }
+@media (max-width: 640px) {
+  .controls::before {
+    content: '';
+    position: absolute;
+    inset: calc((var(--size-viewer-controls) - var(--size-viewer-seek-hit)) / 2) calc(var(--space-viewer-controls-side) * -1) calc(var(--space-viewer-controls-bottom) * -1);
+  }
+}

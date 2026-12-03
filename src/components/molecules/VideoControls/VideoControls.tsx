@@ -15,9 +15,11 @@ import styles from './VideoControls.module.css'
 export function VideoControls({ video, surface }: { video: HTMLVideoElement; surface: HTMLElement }) {
   const { study } = useI18n().dictionary
   const seek = useRef<HTMLInputElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLSpanElement>(null)
   const { playing, time, duration, setTime } = useVideoState(video)
-  const { scrubbing, scrubTo, startScrub, onSeekKey } = useScrubbing({ video, seek, duration, onTime: setTime })
-  useSeekBar(video, seek, scrubbing)
+  const { scrubbing, scrubTo, startScrub, onSeekKey } = useScrubbing({ video, seek, bar, rail, duration, onTime: setTime })
+  useSeekBar(video, seek, bar, scrubbing)
   const { root, visible, ...hover } = useAutoHide(video, surface, scrubbing)
 
   return (
@@ -26,21 +28,29 @@ export function VideoControls({ video, surface }: { video: HTMLVideoElement; sur
         <Icon name={playing ? 'pause' : 'play'} frame="--size-viewer-toggle" />
       </button>
       <TimeLabel seconds={time} />
-      <input
-        ref={seek}
-        className={styles.seek}
-        type="range"
-        min={0}
-        max={duration}
-        step="any"
-        defaultValue={0}
-        aria-label={study.seek}
-        aria-valuetext={`${formatClock(time)} / ${formatClock(duration)}`}
-        style={cssVars({ '--progress': '0%' })}
-        onPointerDown={startScrub}
-        onInput={(event) => scrubTo(Number(event.currentTarget.value))}
-        onKeyDown={onSeekKey}
-      />
+      <div ref={bar} className={styles.seek} style={cssVars({ '--progress': '0' })} onPointerDownCapture={(event) => startScrub(event, visible)}>
+        <input
+          ref={seek}
+          className={styles.input}
+          type="range"
+          min={0}
+          max={duration}
+          step="any"
+          defaultValue={0}
+          aria-label={study.seek}
+          aria-valuetext={`${formatClock(time)} / ${formatClock(duration)}`}
+          onInput={(event) => scrubTo(Number(event.currentTarget.value))}
+          onKeyDown={onSeekKey}
+        />
+        <span className={styles.track}>
+          <span className={styles.fill} />
+        </span>
+        <span ref={rail} className={styles.rail}>
+          <span className={styles.travel}>
+            <span className={styles.thumb} />
+          </span>
+        </span>
+      </div>
       <TimeLabel seconds={duration} />
     </div>
   )

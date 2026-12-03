@@ -3,6 +3,7 @@
   --scale-video-play-pressed: 0.94;
   --size-viewer-controls: 32px;
   --size-viewer-toggle: 28px;
+  --size-viewer-seek-hit: 44px;
   --space-viewer-controls: var(--space-8);
   --space-viewer-controls-side: var(--space-16);
   --size-viewer-controls-max: 600px;

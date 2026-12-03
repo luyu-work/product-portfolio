@@ -1,4 +1,4 @@
-import { listen } from '../../../lib/dom'
+import { combine, listen } from '../../../lib/dom'
 import type { Controller } from './controller'
 import { IDENTITY, type Point } from './geometry'
 import { createSwipe } from './swipe'
@@ -75,8 +75,15 @@ export function attachPointer(controller: Controller) {
     tainted = false
   }
 
+  function guard(event: Event) {
+    if (!(event.target as Element).closest('button')) event.preventDefault()
+  }
+
   return {
     busy: () => pointers.size > 0,
-    detach: listen(el.layer, { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up }),
+    detach: combine(
+      listen(el.layer, { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up }),
+      el.controls ? listen(el.controls, { touchstart: guard }, { passive: false }) : () => {},
+    ),
   }
 }

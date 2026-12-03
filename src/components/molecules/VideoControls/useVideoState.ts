@@ -16,7 +16,7 @@ export function useVideoState(video: HTMLVideoElement) {
     return listen(video, { play: sync, pause: sync, timeupdate: sync, durationchange: sync, seeked: sync })
   }, [video])
 
-  const setTime = (time: number) => setState((previous) => ({ ...previous, time }))
+  const setTime = (time: number) => setState((previous) => (previous.time === time ? previous : { ...previous, time }))
 
   return { ...state, setTime }
 }
