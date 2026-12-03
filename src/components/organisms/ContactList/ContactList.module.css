@@ -1,7 +1,5 @@
 .list {
+  composes: stagger from '../../../styles/reveal.module.css';
   display: flex;
   gap: var(--space-8);
-}
-.list > * {
-  --reveal-delay: calc(var(--intro-offset, 0ms) + var(--index, 0) * var(--stagger));
 }

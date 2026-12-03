@@ -19,6 +19,8 @@ export const INTRO = {
   sweep: { delay: 0.3, duration: 1, ease: 'power1.inOut' },
   fade: 0.15,
 }
+export const REST_POSE = { offset: 0, lift: 0, front: 1, pull: 0 }
+export const START_POSE = { offset: -INTRO.shift, lift: 1, front: 0, pull: 1 }
 export const PINCH = { amount: 0.3, lead: 380, peak: 130, length: 420, lift: 60, glow: 0.12 }
 export const PULL = { at: 530, soft: 220, strength: 0.6 }
 export const FLY = { start: 60, length: 480, z: 1100, power: 2 }
@@ -34,7 +36,5 @@ export const DRAG_START = 4
 export const CLICK_MAX_MS = 250
 export const WHEEL_IDLE_MS = 70
 export const RUBBER = 0.35
-
 export const FRONT_RUNOUT = 200
-
 export const BEND_LENGTH = 1400

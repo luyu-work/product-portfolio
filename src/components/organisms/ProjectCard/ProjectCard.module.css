@@ -54,7 +54,7 @@
   padding-bottom: var(--space-1);
 }
 .icon {
-  --icon-stroke: 2.1px;
+  --icon-stroke: var(--size-icon-stroke);
   width: var(--size-icon);
   height: var(--size-icon);
 }
@@ -73,7 +73,7 @@
   padding: var(--space-12);
   overflow: hidden;
 }
-.image > * {
+.card .image > * {
   transition: transform var(--duration-list) var(--ease-smooth);
 }
 .ui {

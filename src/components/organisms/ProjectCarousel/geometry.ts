@@ -1,6 +1,9 @@
+import type { Project } from '../../../content/projects'
 import { readToken } from '../../../lib/tokens'
 import { CURL } from './config'
-import type { Geometry, Project } from './types'
+import type { Geometry } from './types'
+
+export const nearestSnap = (snaps: number[], value: number) => snaps.reduce((best, snap) => (Math.abs(snap - value) < Math.abs(best - value) ? snap : best), snaps[0] ?? 0)
 
 export function buildGeometry(projects: Project[]): Geometry {
   const wide = readToken('--size-card-wide')

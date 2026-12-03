@@ -1,4 +1,5 @@
 import type { BufferAttribute } from 'three'
+import { clamp, mix } from '../../../lib/math'
 import { CURL, FLY, FRONT_RUNOUT, PINCH, PULL, SHADE } from './config'
 import { pinchAt, smooth, type Table } from './bend'
 import type { Geometry, Gl, RibbonState } from './types'
@@ -34,10 +35,10 @@ export function layoutRibbon(context: Gl, state: RibbonState, geometry: Geometry
         const index = Math.min(Math.floor(s), bend.count - 2)
         const f = s - index
         pivot = bendStart
-        fly = FLY.z * Math.min(Math.max((along - bendStart - FLY.start) / FLY.length, 0), 1) ** FLY.power
-        x = bendStart + tx[index] + (tx[index + 1] - tx[index]) * f
-        z = tz[index] + (tz[index + 1] - tz[index]) * f
-        theta = tt[index] + (tt[index + 1] - tt[index]) * f
+        fly = FLY.z * clamp((along - bendStart - FLY.start) / FLY.length, 0, 1) ** FLY.power
+        x = bendStart + mix(tx[index], tx[index + 1], f)
+        z = mix(tz[index], tz[index + 1], f)
+        theta = mix(tt[index], tt[index + 1], f)
       }
       const bulge = Math.max(1 - Math.cos(theta), 0)
       const worldX = pivot - page / 2 + snap + (x - pivot) * (1 + CURL.spread * bulge)

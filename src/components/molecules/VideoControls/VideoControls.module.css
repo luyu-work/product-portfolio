@@ -15,37 +15,15 @@
   pointer-events: none;
 }
 .toggle {
+  composes: surface from '../../../styles/surface.module.css';
+  --surface-hover: var(--color-surface-video-play-hover);
+  --surface-pressed: var(--color-surface-video-play-pressed);
   position: relative;
-  isolation: isolate;
   flex-shrink: 0;
   width: var(--size-viewer-toggle);
   height: var(--size-viewer-toggle);
   border-radius: var(--radius-6);
   color: var(--color-viewer-close);
-}
-.toggle::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--color-surface-video-play-hover);
-  opacity: 0;
-  transition:
-    opacity var(--duration-hover) var(--ease-smooth),
-    background-color var(--duration-hover) var(--ease-smooth);
-}
-.toggle:hover::before {
-  opacity: 1;
-}
-.toggle:active::before {
-  background: var(--color-surface-video-play-pressed);
-  opacity: 1;
-  transition-duration: var(--duration-press);
-}
-.toggle:focus:not(:focus-visible),
-.seek:focus:not(:focus-visible) {
-  outline: none;
 }
 .time {
   position: relative;
@@ -73,7 +51,7 @@
   width: var(--size-viewer-thumb);
   height: var(--size-viewer-thumb);
   margin-top: calc((var(--size-viewer-track) - var(--size-viewer-thumb)) / 2);
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--color-viewer-close);
   box-shadow: 0 0 0 0 var(--color-viewer-close);
   transition: box-shadow var(--duration-hover) var(--ease-smooth);
@@ -97,6 +75,6 @@
   width: var(--size-viewer-thumb);
   height: var(--size-viewer-thumb);
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--color-viewer-close);
 }

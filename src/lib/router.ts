@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { listen } from './dom'
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const listeners = new Set<() => void>()
@@ -10,10 +11,10 @@ const full = (path: string) => `${BASE}${path}`
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
-  window.addEventListener('popstate', listener)
+  const unlisten = listen(window, { popstate: listener })
   return () => {
     listeners.delete(listener)
-    window.removeEventListener('popstate', listener)
+    unlisten()
   }
 }
 

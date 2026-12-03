@@ -9,6 +9,8 @@ export type CaseBlock =
 
 export type CaseSection = { title: string; blocks: CaseBlock[] }
 
+export type ProjectSlug = 'x' | '1c' | 'stories' | 'lm' | 'void'
+
 export type CaseStudy = { cover: string; screen: string; story: { title: string; text: string }[]; sections: CaseSection[] }
 
 export type Job = { company: string; role: string; location: string; duties: string[] }
@@ -20,7 +22,7 @@ export type Dictionary = {
   header: { languageLabel: string; back: string; cv: string }
   projectAction: string
   carousel: { prev: string; next: string }
-  projects: { title: string; description: string; study?: CaseStudy }[]
+  projects: Record<ProjectSlug, { title: string; description: string }>
   study: { top: string; next: string; zoom: string; close: string; play: string; pause: string; seek: string; metric: string; goal: string }
   experience: { totalLabel: string; present: string; jobs: Job[] }
   contacts: { telegram: string; whatsapp: string; email: string }

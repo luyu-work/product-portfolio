@@ -2,19 +2,13 @@
   display: block;
   cursor: zoom-in;
 }
-.trigger:focus:not(:focus-visible) {
-  outline: none;
-}
 .media {
+  composes: fade from '../../../styles/fade.module.css';
   display: block;
   width: 100%;
   height: auto;
   border-radius: inherit;
   -webkit-user-drag: none;
-  transition: opacity var(--duration-image-fade) ease;
-}
-.media[data-fading] {
-  opacity: 0;
 }
 .video {
   position: relative;
@@ -40,10 +34,12 @@
   visibility: hidden;
 }
 .play {
+  composes: surface from '../../../styles/surface.module.css';
+  --surface-hover: var(--color-surface-video-play-hover);
+  --surface-pressed: var(--color-surface-video-play-pressed);
   position: absolute;
   inset: 0;
   margin: auto;
-  isolation: isolate;
   width: var(--size-viewer-close);
   height: var(--size-viewer-close);
   border-radius: var(--radius-12);
@@ -60,23 +56,11 @@
 .video:active .play {
   scale: var(--scale-video-play-pressed);
 }
-.play::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--color-surface-video-play-hover);
-  opacity: 0;
-  transition:
-    opacity var(--duration-hover) var(--ease-smooth),
-    background-color var(--duration-hover) var(--ease-smooth);
-}
 .video:hover .play::before {
   opacity: 1;
 }
 .video:active .play::before {
-  background: var(--color-surface-video-play-pressed);
+  background: var(--surface-pressed);
   opacity: 1;
   transition-duration: var(--duration-press);
 }

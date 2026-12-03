@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { cssVars } from '../../../lib/cssVars'
 import { cx } from '../../../lib/cx'
 import { Text } from '../../atoms/Text/Text'
 import { CaseCover } from '../../molecules/CaseCover/CaseCover'
@@ -12,8 +12,6 @@ type CaseHeroProps = {
   story?: { title: string; text: string }[]
 }
 
-const at = (delay: number) => ({ '--reveal-delay': `${delay}ms` }) as CSSProperties
-
 export function CaseHero({ title, description, cover, story }: CaseHeroProps) {
   return (
     <header className={styles.card}>
@@ -25,7 +23,7 @@ export function CaseHero({ title, description, cover, story }: CaseHeroProps) {
           {description}
         </Text>
       </div>
-      <div className={cx(styles.media, styles.reveal)} style={at(SEQUENCE.cover)}>
+      <div className={cx(styles.media, styles.reveal)} style={cssVars({ '--reveal-delay': `${SEQUENCE.cover}ms` })}>
         <CaseCover {...cover} alt={title} />
       </div>
       {story && (

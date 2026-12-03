@@ -1,3 +1,5 @@
+import { mix } from './math'
+
 const NEWTON_STEPS = 8
 const BISECT_STEPS = 20
 const EPSILON = 1e-6
@@ -7,7 +9,6 @@ export type Bezier = [number, number, number, number]
 
 const curve = (a: number, b: number, t: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3
 const slope = (a: number, b: number, t: number) => 3 * a * (1 - t) ** 2 + 6 * (b - a) * t * (1 - t) + 3 * (1 - b) * t * t
-const mix = (from: number, to: number, t: number) => from + (to - from) * t
 
 function solve([x1, , x2]: Bezier, progress: number) {
   if (progress <= 0 || progress >= 1) return progress

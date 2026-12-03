@@ -22,9 +22,6 @@
   transform: scale(var(--scale-press-card));
   transition-duration: var(--duration-press);
 }
-.item:focus:not(:focus-visible) {
-  outline: none;
-}
 .icon {
   flex-shrink: 0;
   width: var(--size-icon-large);

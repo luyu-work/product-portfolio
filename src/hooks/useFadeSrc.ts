@@ -1,27 +1,15 @@
-import { useEffect, useState } from 'react'
-import { readSeconds } from '../lib/tokens'
+import { sleep } from '../lib/async'
+import { decodeImage } from '../lib/images'
+import { readToken } from '../lib/tokens'
+import { useSwap } from './useSwap'
+
+function prepare(src: string | undefined) {
+  const loader = new Image()
+  loader.src = src ?? ''
+  return Promise.all([sleep(readToken('--duration-image-fade')), decodeImage(loader)])
+}
 
 export function useFadeSrc(src: string | undefined) {
-  const [shown, setShown] = useState(src)
-  const [hidden, setHidden] = useState(false)
-
-  useEffect(() => {
-    if (src === shown) return
-    let live = true
-    setHidden(true)
-    const wait = new Promise((resolve) => setTimeout(resolve, readSeconds('--duration-image-fade') * 1000))
-    const loader = new Image()
-    loader.src = src ?? ''
-    const ready = loader.decode().catch(() => undefined)
-    void Promise.all([wait, ready]).then(() => {
-      if (!live) return
-      setShown(src)
-      setHidden(false)
-    })
-    return () => {
-      live = false
-    }
-  }, [src, shown])
-
-  return { src: shown, 'data-fading': hidden || undefined }
+  const [shown, fading] = useSwap(src, prepare)
+  return { src: shown, 'data-fading': fading || undefined }
 }

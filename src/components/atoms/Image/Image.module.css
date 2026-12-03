@@ -1,11 +1,8 @@
 .image {
+  composes: fade from '../../../styles/fade.module.css';
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   -webkit-user-drag: none;
-  transition: opacity var(--duration-image-fade) ease;
-}
-.image[data-fading] {
-  opacity: 0;
 }

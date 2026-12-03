@@ -1,4 +1,4 @@
-import { useRef, type MutableRefObject } from 'react'
+import { useRef, type RefObject } from 'react'
 import gsap from 'gsap'
 import { toSeconds } from '../../../lib/tokens'
 import { HOVER } from './config'
@@ -9,10 +9,9 @@ export function useCarouselHover(
   { sceneRef, stateRef, glRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef, movingRef }: Runtime,
   { starts, widths, page, height }: Geometry,
   render: () => void,
-  pointerRef: MutableRefObject<{ x: number; y: number } | null>,
-  dragRef: MutableRefObject<DragState | null>,
+  pointerRef: RefObject<{ x: number; y: number } | null>,
+  dragRef: RefObject<DragState | null>,
 ) {
-
   const cardAt = (clientX: number, clientY: number) => {
     const sceneEl = sceneRef.current
     if (!sceneEl || !interactiveRef.current) return -1

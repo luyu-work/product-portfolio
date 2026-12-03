@@ -1,0 +1,23 @@
+.surface {
+  isolation: isolate;
+}
+.surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface-hover);
+  opacity: 0;
+  transition:
+    opacity var(--duration-hover) var(--ease-smooth),
+    background-color var(--duration-hover) var(--ease-smooth);
+}
+.surface:hover::before {
+  opacity: 1;
+}
+.surface:active::before {
+  background: var(--surface-pressed);
+  opacity: 1;
+  transition-duration: var(--duration-press);
+}

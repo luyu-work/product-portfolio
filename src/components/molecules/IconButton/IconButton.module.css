@@ -1,15 +1,10 @@
 .button {
+  composes: tint from '../../../styles/tint.module.css';
   position: relative;
   flex-shrink: 0;
   width: var(--size-control);
   height: var(--size-control);
   border-radius: var(--radius-8);
-  transition:
-    color var(--duration-hover) var(--ease-smooth),
-    background-color var(--duration-hover) var(--ease-smooth);
-}
-.button:active {
-  transition-duration: var(--duration-press);
 }
 .icon {
   position: absolute;
@@ -29,7 +24,4 @@
 .button[aria-expanded='true'] {
   color: var(--color-icon-hover);
   background: var(--color-surface-icon-pressed);
-}
-.button:focus:not(:focus-visible) {
-  outline: none;
 }

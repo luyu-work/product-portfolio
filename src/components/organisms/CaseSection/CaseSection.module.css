@@ -37,9 +37,7 @@
 .image + .image {
   margin-top: calc(var(--space-8) - var(--space-24));
 }
-.image:has(+ .text) {
-  padding-bottom: var(--space-16);
-}
+.image:has(+ .text),
 .flush:has(+ .text) {
   padding-bottom: var(--space-16);
 }

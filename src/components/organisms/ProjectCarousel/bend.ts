@@ -1,3 +1,4 @@
+import { clamp } from '../../../lib/math'
 import { CURL, PINCH } from './config'
 
 function bendAngle(s: number, curvature: number) {
@@ -20,7 +21,7 @@ export function buildTable(length: number, curvature: number, table: Table) {
   let frozen = false
   for (let i = 0; i < count; i++) {
     const raw = bendAngle(i * step, curvature)
-    const theta = Math.max(Math.min(raw, maxAngle), -maxAngle)
+    const theta = clamp(raw, -maxAngle, maxAngle)
     if (!frozen && Math.abs(raw) >= maxAngle && i > 0) frozen = true
     if (i > 0 && !frozen) {
       const prev = table.theta[i - 1]
@@ -36,7 +37,7 @@ export function buildTable(length: number, curvature: number, table: Table) {
 }
 
 export function smooth(value: number) {
-  const t = Math.min(Math.max(value, 0), 1)
+  const t = clamp(value, 0, 1)
   return t * t * (3 - 2 * t)
 }
 

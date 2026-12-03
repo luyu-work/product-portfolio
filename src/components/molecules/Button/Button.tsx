@@ -1,4 +1,3 @@
-import { readToken } from '../../../lib/tokens'
 import { cx } from '../../../lib/cx'
 import { Icon, type IconName } from '../../atoms/Icon/Icon'
 import { Text } from '../../atoms/Text/Text'
@@ -15,10 +14,9 @@ type ButtonProps = {
 }
 
 function ButtonIcon({ name }: { name: IconName }) {
-  const size = readToken('--size-icon')
   return (
     <span className={styles.icon}>
-      <Icon name={name} frame={{ width: size, height: size }} />
+      <Icon name={name} frame="--size-icon" />
     </span>
   )
 }

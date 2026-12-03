@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react'
 import { TYPED } from '../../../config/timing'
+import { cssVars } from '../../../lib/cssVars'
 import { Text } from '../../atoms/Text/Text'
 import { Tag } from '../../molecules/Tag/Tag'
 import styles from './StackBlock.module.css'
@@ -16,7 +16,7 @@ export function StackBlock({ title, tags }: StackBlockProps) {
       </div>
       <ul className={styles.list}>
         {tags.map((tag, index) => (
-          <li key={tag} className={styles.item} style={{ '--index': index } as CSSProperties}>
+          <li key={tag} className={styles.item} style={cssVars({ '--index': index })}>
             <Tag>{tag}</Tag>
           </li>
         ))}

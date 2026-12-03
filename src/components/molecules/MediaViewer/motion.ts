@@ -1,4 +1,5 @@
 import { cssBezier, easeOf, type Bezier } from '../../../lib/bezier'
+import { mix } from '../../../lib/math'
 import type { Box, Zoom } from './geometry'
 
 export type Pose = { x: number; y: number; k: number; ky?: number }
@@ -8,7 +9,6 @@ export type Segment = { from: Shot; to: Shot; duration: number; curve: Bezier; s
 
 const CLIP_STEP = 1000 / 120
 
-const mix = (from: number, to: number, t: number) => from + (to - from) * t
 const scaleY = (pose: Pose) => pose.ky ?? pose.k
 export const poseTransform = (pose: Pose) => `translate(${pose.x}px, ${pose.y}px) scale(${pose.k}, ${scaleY(pose)})`
 export const zoomTransform = (zoom: Zoom) => `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})`

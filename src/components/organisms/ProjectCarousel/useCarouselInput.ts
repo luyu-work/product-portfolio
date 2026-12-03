@@ -1,6 +1,9 @@
-import { useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, type ForwardedRef, type MutableRefObject, type PointerEvent } from 'react'
+import { useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, type PointerEvent, type Ref, type RefObject } from 'react'
 import gsap from 'gsap'
+import { listen } from '../../../lib/dom'
+import { clamp } from '../../../lib/math'
 import { CLICK_MAX_MS, DRAG_START, RUBBER, SNAP, WHEEL_IDLE_MS } from './config'
+import { nearestSnap } from './geometry'
 import type { CarouselHandle, DragState, Geometry, Runtime } from './types'
 
 type InputApi = {
@@ -15,15 +18,15 @@ type InputApi = {
 export function useCarouselInput(
   { sceneRef, stateRef, interactiveRef, tweenRef, movingRef }: Runtime,
   { max, snaps }: Geometry,
-  handle: ForwardedRef<CarouselHandle>,
-  pointerRef: MutableRefObject<{ x: number; y: number } | null>,
-  dragRef: MutableRefObject<DragState | null>,
+  handle: Ref<CarouselHandle> | undefined,
+  pointerRef: RefObject<{ x: number; y: number } | null>,
+  dragRef: RefObject<DragState | null>,
   { render, syncHover, setHover, dragging, cardAt, open }: InputApi,
 ) {
   const wheelTimer = useRef(0)
 
-  const clamp = (value: number) => Math.min(Math.max(value, 0), max)
-  const nearestSnap = (value: number) => snaps.reduce((best, snap) => (Math.abs(snap - value) < Math.abs(best - value) ? snap : best), snaps[0] ?? 0)
+  const bounded = (value: number) => clamp(value, 0, max)
+  const snapped = (value: number) => nearestSnap(snaps, value)
 
   const settle = () => {
     movingRef.current = false
@@ -57,7 +60,7 @@ export function useCarouselInput(
 
   const step = (direction: 1 | -1) => {
     if (!interactiveRef.current) return
-    const current = nearestSnap(stateRef.current.offset)
+    const current = snapped(stateRef.current.offset)
     const target = direction === 1 ? snaps.find((snap) => snap > current + 1) : [...snaps].reverse().find((snap) => snap < current - 1)
     if (target !== undefined) moveTo(target)
   }
@@ -114,7 +117,7 @@ export function useCarouselInput(
     dragRef.current = null
     if (!info?.moved) return
     dragging(false)
-    moveTo(nearestSnap(clamp(stateRef.current.offset + info.velocity * SNAP.throw)))
+    moveTo(snapped(bounded(stateRef.current.offset + info.velocity * SNAP.throw)))
   }
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -131,19 +134,17 @@ export function useCarouselInput(
     if (!interactiveRef.current) return
     tweenRef.current?.kill()
     movingRef.current = true
-    stateRef.current.offset = clamp(stateRef.current.offset + event.deltaX)
+    stateRef.current.offset = bounded(stateRef.current.offset + event.deltaX)
     render()
     syncHover()
     window.clearTimeout(wheelTimer.current)
-    wheelTimer.current = window.setTimeout(() => moveTo(nearestSnap(stateRef.current.offset), SNAP.wheelDuration), WHEEL_IDLE_MS)
+    wheelTimer.current = window.setTimeout(() => moveTo(snapped(stateRef.current.offset), SNAP.wheelDuration), WHEEL_IDLE_MS)
   })
 
   useLayoutEffect(() => {
     const scene = sceneRef.current
     if (!scene) return
-    const onWheel = (event: WheelEvent) => wheel(event)
-    scene.addEventListener('wheel', onWheel, { passive: false })
-    return () => scene.removeEventListener('wheel', onWheel)
+    return listen(scene, { wheel: (event: WheelEvent) => wheel(event) }, { passive: false })
   }, [sceneRef])
 
   return { onPointerDown, onPointerMove, onPointerLeave, onPointerUp, onPointerCancel: endDrag }

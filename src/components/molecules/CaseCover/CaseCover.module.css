@@ -13,6 +13,7 @@
   aspect-ratio: auto;
 }
 .background {
+  composes: fade from '../../../styles/fade.module.css';
   position: absolute;
   inset: 0;
   width: 100%;
@@ -20,10 +21,6 @@
   object-fit: cover;
   filter: brightness(var(--opacity-case-image));
   -webkit-user-drag: none;
-  transition: opacity var(--duration-image-fade) ease;
-}
-.background[data-fading] {
-  opacity: 0;
 }
 .screen {
   position: relative;

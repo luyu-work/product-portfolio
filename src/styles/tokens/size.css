@@ -1,0 +1,31 @@
+:root {
+  --menu-shift: 6px;
+  --size-canvas-bleed: 260px;
+  --cylinder-perspective: 1800px;
+  --size-icon: 16px;
+  --size-icon-large: 24px;
+  --size-scrollbar: 4px;
+  --size-scrollbar-hit: 8px;
+  --size-scrollbar-min-thumb: 32px;
+  --layer-scrollbar: 10;
+  --size-control: 28px;
+  --size-avatar: 96px;
+  --size-menu-padding: 4px;
+  --blur-menu: 4px;
+  --size-menu-width: 100px;
+  --gap-menu: 4px;
+  --layer-menu: 20;
+  --size-tag-height: 24px;
+  --size-page-width: 800px;
+  --size-card-height: 400px;
+  --size-card-wide: 460px;
+  --size-card-narrow: 280px;
+  --size-card-ui-narrow: 190px;
+  --size-card-action: 36px;
+  --size-column-min: 280px;
+  --size-column-compact-min: 200px;
+  --size-experience-period: 200px;
+  --size-dot: 4px;
+  --border-width: 1px;
+  --size-icon-stroke: 2.1px;
+}

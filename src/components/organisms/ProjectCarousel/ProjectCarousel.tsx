@@ -1,110 +1,54 @@
-import { forwardRef, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react'
-import gsap from 'gsap'
+import { useEffectEvent, useLayoutEffect, useMemo, useRef, type Ref } from 'react'
+import type { Project } from '../../../content/projects'
 import { ProjectCard } from '../ProjectCard/ProjectCard'
-import { layoutRibbon } from './ribbon'
-import { paintPieces } from './pieces'
-import { newTable } from './bend'
 import { buildGeometry } from './geometry'
+import styles from './ProjectCarousel.module.css'
+import { resetCards, useRuntime } from './runtime'
+import type { CarouselHandle, DragState } from './types'
 import { useCarouselHover } from './useCarouselHover'
 import { useCarouselInput } from './useCarouselInput'
 import { useCarouselIntro } from './useCarouselIntro'
-import type { CarouselHandle, DragState, Gl, Project, RibbonState, Runtime } from './types'
-import styles from './ProjectCarousel.module.css'
+import { useCarouselRebuild } from './useCarouselRebuild'
+import { useCarouselRender } from './useCarouselRender'
+import { useCarouselReveal } from './useCarouselReveal'
 
-export type { CarouselHandle, Project }
+export type { CarouselHandle }
 
-type ProjectCarouselProps = { projects: Project[]; active: boolean; onOpen: (card: number) => void }
+type ProjectCarouselProps = { ref?: Ref<CarouselHandle>; projects: Project[]; active: boolean; onOpen: (card: number) => void }
 
-export const ProjectCarousel = forwardRef<CarouselHandle, ProjectCarouselProps>(function ProjectCarousel({ projects, active, onOpen }, ref) {
+export function ProjectCarousel({ ref, projects, active, onOpen }: ProjectCarouselProps) {
   const geometry = useMemo(() => buildGeometry(projects), [projects])
-  const runtime: Runtime = {
-    sceneRef: useRef<HTMLDivElement>(null),
-    cardsRef: useRef<HTMLDivElement>(null),
-    canvasRef: useRef<HTMLCanvasElement>(null),
-    stateRef: useRef<RibbonState>({ offset: 0, lift: 0, front: 0, pull: 0 }),
-    glRef: useRef<Gl | null>(null),
-    introPlayedRef: useRef(false),
-    interactiveRef: useRef(false),
-    fallbackRef: useRef(false),
-    cardElsRef: useRef<HTMLElement[]>([]),
-    hoversRef: useRef<number[]>([]),
-    revealsRef: useRef<number[]>([]),
-    hoverIndexRef: useRef(-1),
-    tweenRef: useRef<gsap.core.Tween | null>(null),
-    movingRef: useRef(false),
-    bendTableRef: useRef(newTable()),
-    bendCountRef: useRef(0),
-  }
+  const runtime = useRuntime()
+  const { sceneRef, cardsRef, canvasRef, cardElsRef } = runtime
   const dragRef = useRef<DragState | null>(null)
   const pointerRef = useRef<{ x: number; y: number } | null>(null)
-  const { sceneRef, cardsRef, canvasRef, stateRef, glRef, fallbackRef, cardElsRef, hoversRef, revealsRef, bendTableRef, bendCountRef } = runtime
-  const { starts, widths } = geometry
-
-  const renderDom = () => {
-    const { offset } = stateRef.current
-    cardElsRef.current.forEach((element, card) => {
-      element.style.transform = `translate3d(${starts[card] - offset}px, 0, 0)`
-    })
-  }
-
-  const renderGl = () => {
-    const context = glRef.current
-    if (!context) return
-    layoutRibbon(context, stateRef.current, geometry, { table: bendTableRef.current, count: bendCountRef.current })
-    paintPieces(context, hoversRef.current, revealsRef.current)
-    context.renderer.render(context.scene, context.camera)
-  }
-
-  const draw = useRef(() => {})
-  draw.current = () => {
-    if (glRef.current && !fallbackRef.current) renderGl()
-    else renderDom()
-  }
-  const queued = useRef(false)
-  const flush = useRef(() => {
-    gsap.ticker.remove(flush.current)
-    queued.current = false
-    draw.current()
-  })
-  const render = () => {
-    if (queued.current) return
-    queued.current = true
-    gsap.ticker.add(flush.current)
-  }
-  useLayoutEffect(() => {
-    const pending = flush.current
-    return () => {
-      gsap.ticker.remove(pending)
-      queued.current = false
-    }
-  }, [])
-
+  const { renderDom, renderGl, render } = useCarouselRender(runtime, geometry)
   const { cardAt, setHover, syncHover } = useCarouselHover(runtime, geometry, render, pointerRef, dragRef)
   const input = useCarouselInput(runtime, geometry, ref, pointerRef, dragRef, {
     render,
     syncHover,
     setHover,
-    dragging: (on) => sceneRef.current?.classList.toggle(styles.dragging, on),
     cardAt,
     open: onOpen,
+    dragging: (on) => sceneRef.current?.classList.toggle(styles.dragging, on),
   })
 
   const collectCards = useEffectEvent(() => {
     cardElsRef.current = Array.from(cardsRef.current?.querySelectorAll<HTMLElement>('[data-card]') ?? [])
-    hoversRef.current = cardElsRef.current.map(() => 0)
-    revealsRef.current = cardElsRef.current.map(() => 0)
+    resetCards(runtime)
     renderDom()
   })
 
   useLayoutEffect(() => collectCards(), [geometry])
-
-  useCarouselIntro(runtime, geometry, active, { renderDom, renderGl, renderFrame: render, syncHover })
+  useCarouselIntro(runtime, geometry, { renderDom, renderGl, renderFrame: render, syncHover })
+  const refresh = useCarouselRebuild(runtime, geometry, renderGl)
+  useCarouselReveal(runtime, active, renderGl, refresh)
 
   return (
     <div className={styles.scene} ref={sceneRef} hidden={!active} {...input}>
       <div className={styles.cards} ref={cardsRef}>
         {projects.map((project, card) => (
-          <div className={styles.card} key={card} style={{ width: widths[card] }} data-card>
+          <div className={styles.card} key={project.slug} style={{ width: geometry.widths[card] }} data-card>
             <ProjectCard {...project} />
           </div>
         ))}
@@ -112,4 +56,4 @@ export const ProjectCarousel = forwardRef<CarouselHandle, ProjectCarouselProps>(
       <canvas className={styles.canvas} ref={canvasRef} />
     </div>
   )
-})
+}

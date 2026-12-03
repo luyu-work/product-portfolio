@@ -1,20 +1,7 @@
-import type { MutableRefObject, RefObject } from 'react'
-import type { CardPainter, CardState } from './rasterize'
+import type { RefObject } from 'react'
 import type { BufferGeometry, CanvasTexture, Mesh, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
-
-import type { CaseStudy } from '../../../i18n/types'
-
-export type Project = {
-  slug: string
-  title: string
-  description: string
-  image: string
-  ui?: string
-  uiRounded?: boolean
-  action: string
-  size?: 'wide' | 'narrow'
-  study?: CaseStudy
-}
+import type { Table } from './bend'
+import type { CardPainter, CardState } from './card/painter'
 
 export type CarouselHandle = { step: (direction: 1 | -1) => void }
 
@@ -58,17 +45,17 @@ export type Runtime = {
   sceneRef: RefObject<HTMLDivElement | null>
   cardsRef: RefObject<HTMLDivElement | null>
   canvasRef: RefObject<HTMLCanvasElement | null>
-  stateRef: MutableRefObject<RibbonState>
-  glRef: MutableRefObject<Gl | null>
-  introPlayedRef: MutableRefObject<boolean>
-  interactiveRef: MutableRefObject<boolean>
-  fallbackRef: MutableRefObject<boolean>
-  cardElsRef: MutableRefObject<HTMLElement[]>
-  hoversRef: MutableRefObject<number[]>
-  revealsRef: MutableRefObject<number[]>
-  hoverIndexRef: MutableRefObject<number>
-  tweenRef: MutableRefObject<gsap.core.Tween | null>
-  movingRef: MutableRefObject<boolean>
-  bendTableRef: MutableRefObject<import('./bend').Table>
-  bendCountRef: MutableRefObject<number>
+  stateRef: RefObject<RibbonState>
+  glRef: RefObject<Gl | null>
+  introPlayedRef: RefObject<boolean>
+  interactiveRef: RefObject<boolean>
+  fallbackRef: RefObject<boolean>
+  cardElsRef: RefObject<HTMLElement[]>
+  hoversRef: RefObject<number[]>
+  revealsRef: RefObject<number[]>
+  hoverIndexRef: RefObject<number>
+  tweenRef: RefObject<gsap.core.Tween | null>
+  movingRef: RefObject<boolean>
+  bendTableRef: RefObject<Table>
+  bendCountRef: RefObject<number>
 }

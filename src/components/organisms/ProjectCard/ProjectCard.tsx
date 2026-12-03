@@ -1,22 +1,13 @@
 import { Icon } from '../../atoms/Icon/Icon'
 import { Image } from '../../atoms/Image/Image'
 import { Text } from '../../atoms/Text/Text'
+import type { Project } from '../../../content/projects'
 import { cx } from '../../../lib/cx'
 import styles from './ProjectCard.module.css'
 
-type ProjectCardProps = {
-  title: string
-  description: string
-  image: string
-  ui?: string
-  uiRounded?: boolean
-  action: string
-  size?: 'wide' | 'narrow'
-}
-
-export function ProjectCard({ title, description, image, ui, uiRounded, action, size = 'wide' }: ProjectCardProps) {
+export function ProjectCard({ title, description, image, ui, uiRounded, action, size = 'wide' }: Omit<Project, 'slug' | 'fitCover'>) {
   return (
-    <article className={`${styles.card} ${styles[size]}`}>
+    <article className={cx(styles.card, styles[size])}>
       <div className={styles.action}>
         <span className={styles.label} data-action>
           <span className={styles.text}>

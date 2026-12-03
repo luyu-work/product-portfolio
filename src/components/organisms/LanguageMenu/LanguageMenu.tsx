@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { IconButton } from '../../molecules/IconButton/IconButton'
 import { MenuItem } from '../../molecules/MenuItem/MenuItem'
+import { useDismiss } from '../../../hooks/useDismiss'
 import { localeNames, locales, type Locale } from '../../../i18n/locales'
 import styles from './LanguageMenu.module.css'
 
@@ -10,23 +11,7 @@ export function LanguageMenu({ label, locale, onChange }: LanguageMenuProps) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!open) return
-    const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      rootRef.current?.querySelector('button')?.focus()
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open])
+  useDismiss(open, rootRef, () => setOpen(false))
 
   const choose = (next: Locale) => {
     onChange(next)

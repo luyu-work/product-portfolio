@@ -1,32 +1,26 @@
+import { cv, telegramUrl } from '../../../content/profile'
+import { useI18n } from '../../../i18n/useI18n'
+import { BackButton } from '../../molecules/BackButton/BackButton'
 import { Button } from '../../molecules/Button/Button'
 import { LanguageMenu } from '../LanguageMenu/LanguageMenu'
-import { useI18n } from '../../../i18n/useI18n'
 import styles from './Header.module.css'
 
-type HeaderProps = {
-  languageLabel: string
-  cv: { href: string; file: string }
-  telegram: string
-  back?: { label: string; onClick: () => void }
-}
-
-export function Header({ languageLabel, cv, telegram, back }: HeaderProps) {
+export function Header({ onBack }: { onBack?: () => void }) {
   const { locale, setLocale, dictionary } = useI18n()
+  const { header, contacts } = dictionary
   return (
     <header className={styles.header}>
-      {back && (
+      {onBack && (
         <div className={styles.back}>
-          <Button tone="ghost" icon="arrowLeft" onClick={back.onClick}>
-            {back.label}
-          </Button>
+          <BackButton onClick={onBack} />
         </div>
       )}
-      <LanguageMenu label={languageLabel} locale={locale} onChange={setLocale} />
+      <LanguageMenu label={header.languageLabel} locale={locale} onChange={setLocale} />
       <Button href={cv.href} download={cv.file}>
-        {dictionary.header.cv}
+        {header.cv}
       </Button>
-      <Button href={telegram} icon="telegram" tone="accent">
-        Telegram
+      <Button href={telegramUrl} icon="telegram" tone="accent">
+        {contacts.telegram}
       </Button>
     </header>
   )

@@ -1,9 +1,4 @@
 import type { Dictionary } from '../types'
-import { integration } from '../cases/integration.ru'
-import { stories } from '../cases/stories.ru'
-import { lm } from '../cases/lm.ru'
-import { voidApp } from '../cases/void.ru'
-import { x } from '../cases/x.ru'
 
 export const ru: Dictionary = {
   meta: { title: 'Productfolio' },
@@ -20,13 +15,13 @@ export const ru: Dictionary = {
   header: { languageLabel: 'Сменить язык', back: 'Назад', cv: 'Скачать CV' },
   projectAction: 'Прочитать о проекте',
   study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть', play: 'Воспроизвести', pause: 'Пауза', seek: 'Перемотка', metric: 'Метрика', goal: 'Цель' },
-  projects: [
-    { title: 'X', description: 'Приложение для переводов фиата и крипты', study: x },
-    { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках', study: integration },
-    { title: 'Конструктор сторисов', description: 'Конструктор, в котором менеджеры собирают промо без разработчиков', study: stories },
-    { title: 'LM', description: 'Мессенджер без номера телефона и VPN, работает при слабой сети', study: lm },
-    { title: 'Void', description: 'Windows-приложение, которое переводит созвоны на лету и подсказывает ответ', study: voidApp },
-  ],
+  projects: {
+    x: { title: 'X', description: 'Приложение для переводов фиата и крипты' },
+    '1c': { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках' },
+    stories: { title: 'Конструктор сторисов', description: 'Конструктор, в котором менеджеры собирают промо без разработчиков' },
+    lm: { title: 'LM', description: 'Мессенджер без номера телефона и VPN, работает при слабой сети' },
+    void: { title: 'Void', description: 'Windows-приложение, которое переводит созвоны на лету и подсказывает ответ' },
+  },
   experience: {
     totalLabel: 'Общий стаж:',
     present: 'настоящее время',

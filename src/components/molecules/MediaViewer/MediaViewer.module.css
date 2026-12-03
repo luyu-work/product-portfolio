@@ -43,38 +43,17 @@
   position: absolute;
 }
 .close {
+  composes: surface from '../../../styles/surface.module.css';
+  --surface-hover: var(--color-surface-icon-hover);
+  --surface-pressed: var(--color-surface-icon-pressed);
   position: absolute;
   top: var(--space-viewer-close);
   right: var(--space-viewer-close);
-  isolation: isolate;
   width: var(--size-viewer-close);
   height: var(--size-viewer-close);
   border-radius: var(--radius-12);
   background: var(--color-surface-viewer-close);
   color: var(--color-viewer-close);
-}
-.close::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--color-surface-icon-hover);
-  opacity: 0;
-  transition:
-    opacity var(--duration-hover) var(--ease-smooth),
-    background-color var(--duration-hover) var(--ease-smooth);
-}
-.close:hover::before {
-  opacity: 1;
-}
-.close:active::before {
-  background: var(--color-surface-icon-pressed);
-  opacity: 1;
-  transition-duration: var(--duration-press);
-}
-.close:focus:not(:focus-visible) {
-  outline: none;
 }
 .settling .stage {
   transition: transform var(--duration-viewer) var(--ease-smooth);

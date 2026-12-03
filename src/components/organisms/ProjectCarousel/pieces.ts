@@ -1,6 +1,9 @@
 import type { MeshBasicMaterial, WebGLRenderer } from 'three'
-import { createCardPainter, decodeImages, type CardPainter } from './rasterize'
+import { sleep } from '../../../lib/async'
+import { whenShown } from '../../../lib/dom'
+import { decodeWithin } from '../../../lib/images'
 import { pixelRatio, readToken } from '../../../lib/tokens'
+import { createCardPainter, type CardPainter } from './card/painter'
 import { CURL } from './config'
 import type { Geometry, Gl, Piece } from './types'
 
@@ -49,10 +52,16 @@ export function disposePieces(context: Gl) {
   context.pieces.forEach((piece) => {
     piece.geometry.dispose()
     piece.texture.dispose()
+    piece.painter.dispose()
     ;(piece.mesh.material as MeshBasicMaterial).dispose()
     context.scene.remove(piece.mesh)
   })
   context.pieces = []
+}
+
+export function releaseGl(context: Gl) {
+  disposePieces(context)
+  context.renderer.dispose()
 }
 
 export function fitGl(context: Gl, sceneEl: HTMLElement) {
@@ -72,9 +81,10 @@ export function fitGl(context: Gl, sceneEl: HTMLElement) {
   context.height = sceneHeight
 }
 
-export async function rasterizeAll(elements: HTMLElement[], ratio: number, isCancelled: () => boolean, pause: () => Promise<void> = () => new Promise((resolve) => window.setTimeout(resolve))) {
+export async function rasterizeAll(elements: HTMLElement[], ratio: number, isCancelled: () => boolean, pause: () => Promise<void> = () => sleep(0)) {
   const painters: CardPainter[] = []
   for (const element of elements) {
+    await whenShown(element)
     if (isCancelled()) return painters
     painters.push(await createCardPainter(element, ratio))
     await pause()
@@ -94,7 +104,7 @@ export function paintPieces(context: Gl, hovers: number[], reveals: number[]) {
 }
 
 export async function rebuildPieces(context: Gl, elements: HTMLElement[], ratio: number, geometry: Geometry, isCancelled: () => boolean) {
-  await decodeImages(elements)
+  await decodeWithin(elements)
   if (isCancelled()) return false
   const painters = await rasterizeAll(elements, ratio, isCancelled)
   if (isCancelled() || painters.length !== elements.length) return false

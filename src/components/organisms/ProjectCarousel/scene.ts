@@ -1,9 +1,9 @@
 import gsap from 'gsap'
-import { carouselMemory } from '../../../lib/carouselMemory'
+import { carouselMemory } from '../../../lib/memory'
 import { buildTable } from './bend'
-import { BEND_LENGTH, CURL, INTRO } from './config'
-import { buildPieces, fitGl } from './pieces'
-import type { CardPainter } from './rasterize'
+import type { CardPainter } from './card/painter'
+import { BEND_LENGTH, CURL, INTRO, REST_POSE, START_POSE } from './config'
+import { buildPieces, fitGl, releaseGl } from './pieces'
 import type { Geometry, Gl, Runtime } from './types'
 
 const SOFTWARE_RENDERER = /swiftshader|llvmpipe|software|basic render/i
@@ -41,18 +41,19 @@ export async function prepareScene({ three, runtime, geometry, textures, pause, 
   context.pieces = buildPieces(three, textures, renderer, geometry)
   context.pieces.forEach((piece) => context.scene.add(piece.mesh))
   bendCountRef.current = buildTable(BEND_LENGTH, 1 / CURL.radius, bendTableRef.current)
+  const abandon = () => {
+    releaseGl(context)
+    return false
+  }
   for (const piece of context.pieces) {
-    if (isCancelled()) return false
+    if (isCancelled()) return abandon()
     renderer.initTexture(piece.texture)
     await pause()
   }
   await renderer.compileAsync(context.scene, context.camera)
-  if (isCancelled()) return false
+  if (isCancelled()) return abandon()
   glRef.current = context
-  stateRef.current.offset = -INTRO.shift
-  stateRef.current.lift = 1
-  stateRef.current.front = 0
-  stateRef.current.pull = 1
+  Object.assign(stateRef.current, START_POSE)
   canvas.style.opacity = '0'
   renderGl()
   return true
@@ -60,36 +61,32 @@ export async function prepareScene({ three, runtime, geometry, textures, pause, 
 
 type PlayArgs = { runtime: Runtime; renderGl: () => void; syncHover: () => void }
 
-export function resumeScene({ runtime, renderGl, syncHover }: PlayArgs, offset: number) {
-  const { canvasRef, stateRef, introPlayedRef, interactiveRef } = runtime
-  stateRef.current.offset = offset
-  stateRef.current.lift = 0
-  stateRef.current.front = 1
-  stateRef.current.pull = 0
-  if (canvasRef.current) canvasRef.current.style.opacity = '1'
+function arrive({ runtime, renderGl, syncHover }: PlayArgs, offset: number) {
+  const { stateRef, introPlayedRef, interactiveRef } = runtime
+  Object.assign(stateRef.current, REST_POSE, { offset })
   introPlayedRef.current = true
   interactiveRef.current = true
   renderGl()
   syncHover()
 }
 
-export function playIntro({ runtime, renderGl, syncHover }: PlayArgs) {
-  const { canvasRef, stateRef, introPlayedRef, interactiveRef } = runtime
+export function resumeScene(args: PlayArgs, offset: number) {
+  const canvas = args.runtime.canvasRef.current
+  if (canvas) canvas.style.opacity = '1'
+  arrive(args, offset)
+}
+
+export function playIntro(args: PlayArgs) {
+  const { runtime, renderGl } = args
+  const { canvasRef, stateRef } = runtime
   const timeline = gsap.timeline({ delay: INTRO.delay })
   timeline.to(canvasRef.current, { opacity: 1, duration: INTRO.fade, ease: 'none' }, 0)
   timeline.to(stateRef.current, { offset: 0, duration: INTRO.duration, ease: INTRO.ease, onUpdate: renderGl }, 0)
   timeline.to(stateRef.current, { lift: 0, duration: INTRO.duration, ease: INTRO.liftEase, onUpdate: renderGl }, 0)
   timeline.to(stateRef.current, { front: 1, duration: INTRO.sweep.duration, ease: INTRO.sweep.ease, onUpdate: renderGl }, INTRO.sweep.delay)
   timeline.add(() => {
-    stateRef.current.offset = 0
-    stateRef.current.lift = 0
-    stateRef.current.front = 1
-    stateRef.current.pull = 0
-    introPlayedRef.current = true
-    interactiveRef.current = true
     carouselMemory.played = true
-    renderGl()
-    syncHover()
+    arrive(args, 0)
   })
   return timeline
 }
