@@ -1,0 +1,35 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-section) var(--space-0);
+}
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+.tabs {
+  composes: reveal from '../../../styles/reveal.module.css';
+  --reveal-delay: var(--intro-tabs);
+}
+.tabSwap {
+  transition:
+    opacity var(--duration-hover) var(--ease-smooth),
+    transform var(--duration-hover) var(--ease-smooth);
+}
+.tabSwapOut {
+  opacity: 0;
+  transform: translateY(var(--type-distance));
+}
+.navReveal {
+  composes: reveal from '../../../styles/reveal.module.css';
+  --reveal-delay: var(--intro-nav);
+}
+.nav {
+  transition: opacity var(--duration-hover) var(--ease-smooth);
+}
+.navHidden {
+  opacity: 0;
+}

@@ -1,0 +1,19 @@
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  height: var(--size-control);
+  padding: var(--space-0) var(--space-8);
+}
+.text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.text > * {
+  text-box: trim-both cap alphabetic;
+}

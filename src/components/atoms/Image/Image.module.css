@@ -1,0 +1,8 @@
+.image {
+  composes: fade from '../../../styles/fade.module.css';
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}

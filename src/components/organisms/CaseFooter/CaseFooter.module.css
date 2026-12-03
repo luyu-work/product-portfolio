@@ -1,0 +1,17 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-0);
+  opacity: 0;
+}
+.visible {
+  composes: reveal from '../../../styles/reveal.module.css';
+  opacity: 1;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}

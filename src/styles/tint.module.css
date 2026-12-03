@@ -1,0 +1,8 @@
+.tint {
+  transition:
+    color var(--duration-hover) var(--ease-smooth),
+    background-color var(--duration-hover) var(--ease-smooth);
+}
+.tint:active {
+  transition-duration: var(--duration-press);
+}

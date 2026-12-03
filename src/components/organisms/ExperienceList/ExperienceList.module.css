@@ -1,0 +1,80 @@
+.list {
+  composes: stagger from '../../../styles/reveal.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.card {
+  composes: reveal from '../../../styles/reveal.module.css';
+  margin: var(--space-0);
+  padding: var(--space-panel-inset);
+  border-radius: var(--radius-24);
+  background: var(--color-surface-card);
+}
+.total {
+  display: flex;
+  gap: var(--space-8);
+}
+.job {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-40);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.job > .stack {
+  flex: none;
+  width: var(--size-experience-period);
+}
+.content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-0);
+}
+.dot {
+  flex: none;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-text-secondary);
+}
+.duties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+@media (max-width: 640px) {
+  .job {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+  }
+  .job > .stack {
+    width: auto;
+  }
+  .content {
+    flex: none;
+  }
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .dot {
+    display: none;
+  }
+}

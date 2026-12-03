@@ -1,0 +1,27 @@
+.button {
+  composes: tint from '../../../styles/tint.module.css';
+  position: relative;
+  flex-shrink: 0;
+  width: var(--size-control);
+  height: var(--size-control);
+  border-radius: var(--radius-8);
+}
+.icon {
+  position: absolute;
+  inset: 0;
+}
+.primary {
+  color: var(--color-icon-primary);
+}
+.secondary {
+  color: var(--color-icon-secondary);
+}
+.button:hover {
+  color: var(--color-icon-hover);
+  background: var(--color-surface-icon-hover);
+}
+.button:active,
+.button[aria-expanded='true'] {
+  color: var(--color-icon-hover);
+  background: var(--color-surface-icon-pressed);
+}

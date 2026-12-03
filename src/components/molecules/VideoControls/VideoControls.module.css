@@ -1,0 +1,80 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-viewer-controls);
+  padding-right: var(--space-12);
+  padding-left: calc((var(--size-viewer-controls) - var(--size-viewer-toggle)) / 2);
+  border-radius: var(--radius-8);
+  background: var(--color-surface-viewer-close);
+  color: var(--color-viewer-time);
+  transition: opacity var(--duration-viewer-controls) var(--ease-smooth);
+}
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.toggle {
+  composes: surface from '../../../styles/surface.module.css';
+  --surface-hover: var(--color-surface-video-play-hover);
+  --surface-pressed: var(--color-surface-video-play-pressed);
+  position: relative;
+  flex-shrink: 0;
+  width: var(--size-viewer-toggle);
+  height: var(--size-viewer-toggle);
+  border-radius: var(--radius-6);
+  color: var(--color-viewer-close);
+}
+.time {
+  position: relative;
+  top: var(--space-1);
+  display: flex;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.seek {
+  flex: 1;
+  min-width: 0;
+  height: var(--size-viewer-controls);
+  margin: var(--space-0);
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.seek::-webkit-slider-runnable-track {
+  height: var(--size-viewer-track);
+  border-radius: var(--size-viewer-track);
+  background: linear-gradient(to right, var(--color-viewer-progress) var(--progress), var(--color-viewer-track) var(--progress));
+}
+.seek::-webkit-slider-thumb {
+  width: var(--size-viewer-thumb);
+  height: var(--size-viewer-thumb);
+  margin-top: calc((var(--size-viewer-track) - var(--size-viewer-thumb)) / 2);
+  border-radius: var(--radius-circle);
+  background: var(--color-viewer-close);
+  box-shadow: 0 0 0 0 var(--color-viewer-close);
+  transition: box-shadow var(--duration-hover) var(--ease-smooth);
+  -webkit-appearance: none;
+}
+.seek:hover::-webkit-slider-thumb,
+.seek:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 var(--size-viewer-thumb-grow) var(--color-viewer-close);
+}
+.seek::-moz-range-track {
+  height: var(--size-viewer-track);
+  border-radius: var(--size-viewer-track);
+  background: var(--color-viewer-track);
+}
+.seek::-moz-range-progress {
+  height: var(--size-viewer-track);
+  border-radius: var(--size-viewer-track);
+  background: var(--color-viewer-progress);
+}
+.seek::-moz-range-thumb {
+  width: var(--size-viewer-thumb);
+  height: var(--size-viewer-thumb);
+  border: none;
+  border-radius: var(--radius-circle);
+  background: var(--color-viewer-close);
+}

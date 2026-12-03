@@ -1,0 +1,46 @@
+:root {
+  --video-start: 1400ms;
+  --scale-video-play-pressed: 0.94;
+  --size-viewer-controls: 32px;
+  --size-viewer-toggle: 28px;
+  --space-viewer-controls: var(--space-8);
+  --space-viewer-controls-side: var(--space-16);
+  --size-viewer-controls-max: 600px;
+  --viewer-controls-pinned: 0;
+  --space-viewer-controls-bottom: var(--space-16);
+  --size-viewer-track: 4px;
+  --size-viewer-thumb: 10px;
+  --size-viewer-thumb-grow: 1px;
+  --delay-viewer-controls: 1000ms;
+  --delay-viewer-autoplay: 800ms;
+  --duration-viewer-controls: var(--duration-reveal);
+  --viewer-seek-step: 5000ms;
+  --space-viewer-inset: var(--space-gutter);
+  --space-viewer-close: 16px;
+  --size-viewer-close: 36px;
+  --layer-viewer: 30;
+  --duration-viewer: 240ms;
+  --viewer-ease-trim: 0.6;
+  --duration-viewer-drop: 260ms;
+  --duration-viewer-pop: 360ms;
+  --duration-viewer-handoff: 80ms;
+  --ease-viewer-pop: cubic-bezier(0.34, 1.8, 0.64, 1);
+  --scale-viewer-slot: 0.86;
+  --viewer-slot-drop: 40px;
+  --scale-viewer-max: 4;
+  --scale-viewer-double: 2.5;
+  --viewer-swipe-distance: 96px;
+  --viewer-swipe-velocity: 0.5;
+  --viewer-swipe-fade: 320px;
+  --viewer-velocity-window: 100ms;
+  --viewer-slop: 8px;
+  --viewer-double-tap: 300ms;
+  --viewer-double-tap-distance: 24px;
+  --viewer-wheel-zoom: 0.01;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --viewer-controls-pinned: 1;
+  }
+}

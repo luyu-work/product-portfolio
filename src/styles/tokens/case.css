@@ -1,0 +1,27 @@
+:root {
+  --ratio-media: 79 / 45;
+  --size-case-chart: 698px;
+  --size-case-screens: 582px;
+  --size-case-table-min: 640px;
+  --size-case-goal: 160px;
+  --size-case-table-col-1: 200px;
+  --size-case-table-col-2: 136px;
+  --size-case-table-col-3: 160px;
+  --size-case-tag-height: 18px;
+  --size-case-link-icon: 20px;
+  --opacity-case-image: 0.92;
+  --ratio-case-video: 792 / 495;
+  --ratio-case-phone-frame: 792 / 440;
+  --size-case-stage-min: 320px;
+  --ratio-case-phone: 785 / 1636;
+  --bleed-case-phone: calc(-62 / 785 * 100%) calc(-61 / 785 * 100%) calc(-62 / 785 * 100%) calc(-62 / 785 * 100%);
+  --radius-case-image: var(--radius-16);
+  --ratio-case-flush: 796 / 1628;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --size-case-chart: 100%;
+    --size-case-screens: 100%;
+  }
+}

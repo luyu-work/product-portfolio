@@ -1,0 +1,24 @@
+.frame {
+  width: 100%;
+  border-radius: var(--radius-case-image);
+  opacity: var(--opacity-case-image);
+}
+.chart {
+  max-width: var(--size-case-chart);
+  margin-inline: auto;
+  opacity: 1;
+}
+.screens {
+  max-width: var(--size-case-screens);
+  margin-inline: auto;
+}
+.solid {
+  opacity: 1;
+}
+.filled {
+  background: var(--color-surface-case-fill);
+}
+.window {
+  border-radius: 0;
+  opacity: 1;
+}

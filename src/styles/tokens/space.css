@@ -1,0 +1,51 @@
+:root {
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-80: 80px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-30: 30px;
+  --radius-full: 999px;
+  --radius-circle: 50%;
+  --space-gutter: var(--space-40);
+  --space-case-inset: var(--space-20);
+  --space-case-gap: var(--space-24);
+  --space-case-media-gap: var(--space-16);
+  --space-case-end: var(--space-24);
+  --space-card-gap: var(--space-16);
+  --space-panel-inset: var(--space-24);
+  --space-section: var(--space-80);
+}
+
+@media (max-width: 800px) {
+  :root {
+    --space-case-media-gap: var(--space-8);
+    --space-case-end: var(--space-case-inset);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-gutter: var(--space-16);
+    --space-panel-inset: var(--space-16);
+    --space-section: var(--space-40);
+    --space-case-inset: var(--space-16);
+    --space-case-gap: var(--space-16);
+  }
+}

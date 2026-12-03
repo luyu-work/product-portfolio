@@ -1,0 +1,12 @@
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+.reveal {
+  animation: reveal var(--duration-reveal) var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+}
+.stagger > * {
+  --reveal-delay: calc(var(--intro-offset, 0ms) + var(--index, 0) * var(--stagger));
+}

@@ -1,0 +1,12 @@
+.header {
+  composes: reveal from '../../../styles/reveal.module.css';
+  --reveal-delay: var(--intro-header);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-0);
+}
+.back {
+  margin-right: auto;
+}

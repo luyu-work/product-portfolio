@@ -1,0 +1,35 @@
+.card {
+  composes: card from '../CaseSection/CaseSection.module.css';
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 100vh;
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-case-inset) var(--space-case-inset) var(--space-0);
+}
+.media {
+  padding: var(--space-0) var(--space-4);
+}
+.media:last-child {
+  padding-bottom: var(--space-4);
+}
+.reveal {
+  composes: reveal from '../../../styles/reveal.module.css';
+}
+.story {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-column-min), 100%), 1fr));
+  gap: var(--space-16) var(--space-case-gap);
+  padding: var(--space-0) var(--space-case-inset) var(--space-case-inset);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.column:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

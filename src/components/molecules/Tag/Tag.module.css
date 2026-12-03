@@ -1,0 +1,10 @@
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-tag-height);
+  padding: var(--space-0) var(--space-6);
+  border-radius: var(--radius-6);
+  background: var(--color-surface-control);
+  color: var(--color-text-tag);
+}

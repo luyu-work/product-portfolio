@@ -1,0 +1,11 @@
+.list {
+  composes: stagger from '../../../styles/reveal.module.css';
+  display: flex;
+  gap: var(--space-8);
+}
+@media (max-width: 800px) {
+  .list {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

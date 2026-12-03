@@ -1,0 +1,61 @@
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-column-min), 100%), 1fr));
+  gap: var(--space-8);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+.list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.note {
+  display: flex;
+  align-items: center;
+  padding: var(--space-16) var(--space-case-inset);
+  border-radius: var(--radius-16);
+  background: var(--color-surface-card);
+}
+.compact {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-column-compact-min), 100%), 1fr));
+}
+.tagged {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.tag {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  height: var(--size-case-tag-height);
+  padding: var(--space-0) var(--space-4);
+  border-radius: var(--radius-4);
+  background: var(--color-surface-case-tag);
+}
+.measured {
+  align-items: stretch;
+  gap: var(--space-16);
+}
+.divider {
+  border-top: var(--border-width) solid var(--color-border-card);
+}
+.meta {
+  display: flex;
+  gap: var(--space-16);
+}
+.metric {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.goal {
+  flex: 0 0 min(var(--size-case-goal), 40%);
+}
+.stat {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}

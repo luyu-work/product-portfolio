@@ -1,0 +1,70 @@
+.layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--layer-viewer);
+  overflow: clip;
+  transform-origin: 0 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+}
+.layer:focus {
+  outline: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+.stage {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  -webkit-user-drag: none;
+}
+.proxy {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
+.backdrop {
+  background: var(--color-surface-viewer-image);
+}
+.controls {
+  position: absolute;
+}
+.close {
+  composes: surface from '../../../styles/surface.module.css';
+  --surface-hover: var(--color-surface-icon-hover);
+  --surface-pressed: var(--color-surface-icon-pressed);
+  position: absolute;
+  top: var(--space-viewer-close);
+  right: var(--space-viewer-close);
+  width: var(--size-viewer-close);
+  height: var(--size-viewer-close);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-viewer-close);
+  color: var(--color-viewer-close);
+}
+.settling .stage {
+  transition: transform var(--duration-viewer) var(--ease-smooth);
+}
+.settling .image {
+  transition:
+    transform var(--duration-viewer) var(--ease-smooth),
+    border-radius var(--duration-viewer) var(--ease-smooth);
+}
+.settling .overlay,
+.settling .close,
+.settling .controls {
+  transition: opacity var(--duration-viewer) var(--ease-smooth);
+}

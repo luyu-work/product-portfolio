@@ -1,0 +1,66 @@
+.trigger {
+  display: block;
+  cursor: zoom-in;
+}
+.media {
+  composes: fade from '../../../styles/fade.module.css';
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  -webkit-user-drag: none;
+}
+.video {
+  position: relative;
+  cursor: pointer;
+}
+.still {
+  position: relative;
+  display: block;
+  margin: var(--media-bleed, 0);
+  border-radius: inherit;
+  overflow: hidden;
+}
+.dim {
+  filter: brightness(var(--opacity-case-image));
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.empty {
+  visibility: hidden;
+}
+.play {
+  composes: surface from '../../../styles/surface.module.css';
+  --surface-hover: var(--color-surface-video-play-hover);
+  --surface-pressed: var(--color-surface-video-play-pressed);
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--size-viewer-close);
+  height: var(--size-viewer-close);
+  border-radius: var(--radius-12);
+  background: var(--color-surface-viewer-close);
+  color: var(--color-viewer-close);
+  transition:
+    scale var(--duration-press) var(--ease-smooth),
+    opacity var(--duration-reveal) var(--ease-smooth);
+}
+.away {
+  opacity: 0;
+  transition-duration: var(--duration-press), var(--duration-viewer);
+}
+.video:active .play {
+  scale: var(--scale-video-play-pressed);
+}
+.video:hover .play::before {
+  opacity: 1;
+}
+.video:active .play::before {
+  background: var(--surface-pressed);
+  opacity: 1;
+  transition-duration: var(--duration-press);
+}

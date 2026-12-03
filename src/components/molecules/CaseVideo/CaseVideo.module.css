@@ -1,0 +1,32 @@
+.frame {
+  width: 100%;
+  aspect-ratio: var(--ratio-case-video);
+  border-radius: var(--radius-case-image);
+}
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: var(--size-case-stage-min);
+  overflow: hidden;
+  aspect-ratio: var(--ratio-case-phone-frame);
+  padding: var(--space-case-inset);
+  border-radius: var(--radius-case-image);
+  background: var(--color-surface-card);
+}
+.phone,
+.flush {
+  width: auto;
+  height: 100%;
+  min-height: 0;
+}
+.phone {
+  aspect-ratio: var(--ratio-case-phone);
+  --media-bleed: var(--bleed-case-phone);
+}
+.flush {
+  aspect-ratio: var(--ratio-case-flush);
+}
+.phone:focus,
+.flush:focus {
+  outline: none;
+}

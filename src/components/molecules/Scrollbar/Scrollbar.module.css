@@ -1,0 +1,39 @@
+.scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--layer-scrollbar);
+  width: var(--size-scrollbar-hit);
+  pointer-events: none;
+  animation: appear var(--duration-reveal) var(--ease-smooth) both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.hit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  height: var(--thumb-height);
+  padding-right: var(--space-4);
+  transform: translateY(var(--thumb-top));
+  pointer-events: auto;
+  touch-action: none;
+  cursor: default;
+}
+.thumb {
+  width: var(--size-scrollbar);
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-scrollbar);
+}
+.hit:hover .thumb,
+.hit:active .thumb {
+  background: var(--color-scrollbar-hover);
+}
