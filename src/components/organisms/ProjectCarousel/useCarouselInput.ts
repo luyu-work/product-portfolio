@@ -61,7 +61,7 @@ export function useCarouselInput(
   const step = (direction: 1 | -1) => {
     if (!interactiveRef.current) return
     const current = snapped(stateRef.current.offset)
-    const target = direction === 1 ? snaps.find((snap) => snap > current + 1) : [...snaps].reverse().find((snap) => snap < current - 1)
+    const target = direction === 1 ? snaps.find((snap) => snap > current + 1) : snaps.findLast((snap) => snap < current - 1)
     if (target !== undefined) moveTo(target)
   }
 

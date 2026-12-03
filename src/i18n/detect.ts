@@ -6,8 +6,7 @@ export function detectLocale(): Locale {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY)
     if (isLocale(saved)) return saved
-  } catch {
-  }
+  } catch {}
   const preferred = navigator.languages?.map((language) => language.slice(0, 2).toLowerCase()) ?? []
   return preferred.find(isLocale) ?? defaultLocale
 }
@@ -15,6 +14,5 @@ export function detectLocale(): Locale {
 export function saveLocale(locale: Locale) {
   try {
     window.localStorage.setItem(STORAGE_KEY, locale)
-  } catch {
-  }
+  } catch {}
 }

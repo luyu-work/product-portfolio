@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { listen } from './dom'
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
+const PROJECT_PATH = /^\/projects\/([\w-]+)\/?$/
 const listeners = new Set<() => void>()
 const scrolls = new Map<string, number>()
 
@@ -21,7 +22,7 @@ function subscribe(listener: () => void) {
 export const usePath = () => useSyncExternalStore(subscribe, current)
 
 export const projectPath = (slug: string) => `/projects/${slug}`
-export const matchProject = (path: string) => /^\/projects\/([\w-]+)\/?$/.exec(path)?.[1] ?? null
+export const matchProject = (path: string) => PROJECT_PATH.exec(path)?.[1] ?? null
 
 export const savedScroll = (path: string) => scrolls.get(path) ?? 0
 
