@@ -1,15 +1,16 @@
 import { useRef } from 'react'
 import { newTable } from './bend'
 import { REST_POSE } from './config'
-import type { Gl, RibbonState, Runtime } from './types'
+import type { Geometry, Gl, RibbonState, Runtime } from './types'
 
-export function useRuntime(): Runtime {
+export function useRuntime(geometry: Geometry): Runtime {
   return {
     sceneRef: useRef<HTMLDivElement>(null),
     cardsRef: useRef<HTMLDivElement>(null),
     canvasRef: useRef<HTMLCanvasElement>(null),
     stateRef: useRef<RibbonState>({ ...REST_POSE, front: 0 }),
     glRef: useRef<Gl | null>(null),
+    geometryRef: useRef(geometry),
     introPlayedRef: useRef(false),
     interactiveRef: useRef(false),
     fallbackRef: useRef(false),

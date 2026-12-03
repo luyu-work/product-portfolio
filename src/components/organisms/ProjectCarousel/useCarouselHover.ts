@@ -3,11 +3,10 @@ import gsap from 'gsap'
 import { toSeconds } from '../../../lib/tokens'
 import { HOVER } from './config'
 import styles from './ProjectCarousel.module.css'
-import type { DragState, Geometry, Runtime } from './types'
+import type { DragState, Runtime } from './types'
 
 export function useCarouselHover(
-  { sceneRef, stateRef, glRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef, movingRef }: Runtime,
-  { starts, widths, page, height }: Geometry,
+  { sceneRef, stateRef, glRef, geometryRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef, movingRef }: Runtime,
   render: () => void,
   pointerRef: RefObject<{ x: number; y: number } | null>,
   dragRef: RefObject<DragState | null>,
@@ -15,6 +14,7 @@ export function useCarouselHover(
   const cardAt = (clientX: number, clientY: number) => {
     const sceneEl = sceneRef.current
     if (!sceneEl || !interactiveRef.current) return -1
+    const { starts, widths, page, height } = geometryRef.current
     const rect = sceneEl.getBoundingClientRect()
     const x = clientX - rect.left - (rect.width / 2 - page / 2)
     const y = clientY - rect.top

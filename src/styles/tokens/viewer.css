@@ -13,7 +13,7 @@
   --delay-viewer-autoplay: 800ms;
   --duration-viewer-controls: var(--duration-reveal);
   --viewer-seek-step: 5000ms;
-  --space-viewer-inset: 40px;
+  --space-viewer-inset: var(--space-gutter);
   --space-viewer-close: 16px;
   --size-viewer-close: 36px;
   --layer-viewer: 30;
@@ -35,10 +35,4 @@
   --viewer-double-tap: 300ms;
   --viewer-double-tap-distance: 24px;
   --viewer-wheel-zoom: 0.01;
-}
-
-@media (max-width: 600px) {
-  :root {
-    --space-viewer-inset: 16px;
-  }
 }

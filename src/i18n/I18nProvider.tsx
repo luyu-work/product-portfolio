@@ -4,15 +4,12 @@ import { detectLocale, saveLocale } from './detect'
 import { dictionaries } from './dictionaries'
 import type { Locale } from './locales'
 
-function applyMeta(locale: Locale) {
-  document.documentElement.lang = locale
-  document.title = dictionaries[locale].meta.title
-}
-
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(detectLocale)
 
-  useEffect(() => applyMeta(locale), [locale])
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
 
   const setLocale = useCallback((next: Locale) => {
     saveLocale(next)

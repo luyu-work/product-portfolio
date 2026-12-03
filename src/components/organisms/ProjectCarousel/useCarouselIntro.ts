@@ -6,15 +6,15 @@ import { carouselMemory } from '../../../lib/memory'
 import { pixelRatio } from '../../../lib/tokens'
 import { watchArrival } from './arrival'
 import { PAGE_INTRO_MS, PAGE_READY_MS } from './config'
-import { nearestSnap } from './geometry'
+import { nearestSnap, remapOffset } from './geometry'
 import { fitGl, rasterizeAll, releaseGl } from './pieces'
 import { playIntro, prepareScene, resumeScene } from './scene'
-import type { Geometry, Gl, Runtime } from './types'
+import type { Gl, Runtime } from './types'
 
-type IntroApi = { renderDom: () => void; renderGl: () => void; renderFrame: () => void; syncHover: () => void }
+type IntroApi = { renderDom: () => void; renderGl: () => void; renderFrame: () => void; syncHover: () => void; refresh: () => Promise<void> }
 
-export function useCarouselIntro(runtime: Runtime, geometry: Geometry, { renderDom, renderGl, renderFrame, syncHover }: IntroApi) {
-  const { sceneRef, cardsRef, canvasRef, stateRef, glRef, introPlayedRef, interactiveRef, fallbackRef, cardElsRef, hoversRef, revealsRef } = runtime
+export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, renderFrame, syncHover, refresh }: IntroApi) {
+  const { sceneRef, cardsRef, canvasRef, stateRef, glRef, geometryRef, introPlayedRef, interactiveRef, fallbackRef, cardElsRef, hoversRef, revealsRef } = runtime
 
   const mount = useEffectEvent(() => {
     const cards = cardsRef.current
@@ -44,10 +44,12 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, { renderD
       if (cancelled) return false
       const [three] = await loading
       if (cancelled) return false
-      const textures = await rasterizeAll(cardElsRef.current, pixelRatio(), isCancelled, arrival.pause)
+      const geometry = geometryRef.current
+      const ratio = pixelRatio()
+      const textures = await rasterizeAll(cardElsRef.current, ratio, isCancelled, arrival.pause)
       if (cancelled) return false
 
-      const scene = { three, runtime, geometry, textures, pause: arrival.pause, isCancelled, renderGl }
+      const scene = { three, runtime, geometry, ratio, textures, pause: arrival.pause, isCancelled, renderGl }
       const early = sceneEl.clientWidth > 0 && (await prepareScene(scene))
       if (cancelled) return false
       if (!resumed) {
@@ -64,15 +66,18 @@ export function useCarouselIntro(runtime: Runtime, geometry: Geometry, { renderD
     prepare().then(
       (ready) => {
         if (!ready) return
-        if (resumed) resumeScene({ runtime, renderGl, syncHover }, carouselMemory.offset)
+        const { track, offset } = carouselMemory
+        if (resumed) resumeScene({ runtime, renderGl, syncHover }, track ? remapOffset(track, geometryRef.current, offset) : offset)
         else timeline = playIntro({ runtime, renderGl: renderFrame, syncHover })
+        void refresh()
       },
       () => !cancelled && showFallback(),
     )
 
     return () => {
       cancelled = true
-      if (introPlayedRef.current) carouselMemory.offset = nearestSnap(geometry.snaps, stateRef.current.offset)
+      const track = geometryRef.current
+      if (introPlayedRef.current) Object.assign(carouselMemory, { track, offset: nearestSnap(track.snaps, stateRef.current.offset) })
       arrival.disconnect()
       timeline?.kill()
       gsap.killTweensOf([canvas, hoversRef.current, revealsRef.current])

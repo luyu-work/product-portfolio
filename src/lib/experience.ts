@@ -13,7 +13,7 @@ const today = () => {
 export const monthsBetween = (start: MonthStamp, end?: MonthStamp) => (end ? index(end) : today()) - index(start) + 1
 
 export function formatDuration(months: number, locale: string) {
-  const unit = (value: number, name: 'year' | 'month') => new Intl.NumberFormat(locale, { style: 'unit', unit: name, unitDisplay: 'long' }).format(value)
+  const unit = (value: number, name: 'year' | 'month') => new Intl.NumberFormat(locale, { style: 'unit', unit: name, unitDisplay: 'long' }).format(value).replace(' ', ' ')
   const years = Math.floor(months / 12)
   const rest = months % 12
   return [years > 0 && unit(years, 'year'), (rest > 0 || years === 0) && unit(rest, 'month')].filter(Boolean).join(' ')

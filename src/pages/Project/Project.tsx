@@ -5,7 +5,7 @@ import { CaseSection } from '../../components/organisms/CaseSection/CaseSection'
 import { Header } from '../../components/organisms/Header/Header'
 import { Page } from '../../components/templates/Page/Page'
 import { useContent } from '../../content/useContent'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { usePageMeta } from '../../hooks/usePageMeta'
 import { caseStudies } from '../../i18n/cases'
 import { useI18n } from '../../i18n/useI18n'
 import { caseMedia, type MediaKind } from '../../lib/caseMedia'
@@ -17,7 +17,7 @@ export function ProjectPage({ slug }: { slug: string }) {
   const { projects } = useContent()
   const index = projects.findIndex((item) => item.slug === slug)
   const project = projects[index]
-  useDocumentTitle(project?.title)
+  usePageMeta(projectPath(slug).slice(1), project?.title, project?.description)
 
   useEffect(() => {
     if (!project) replace('/')

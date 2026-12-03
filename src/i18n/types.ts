@@ -16,7 +16,7 @@ export type CaseStudy = { cover: string; screen: string; story: { title: string;
 export type Job = { company: string; role: string; location: string; duties: string[] }
 
 export type Dictionary = {
-  meta: { title: string }
+  meta: { title: string; description: string }
   tabs: { cases: string; experience: string; contacts: string }
   hero: { name: string; role: string; aboutTitle: string; about: string; skillsTitle: string; skills: string[] }
   header: { languageLabel: string; back: string; cv: string }

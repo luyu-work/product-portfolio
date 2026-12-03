@@ -30,6 +30,7 @@ export const VISIBLE = 0.9
 export const IDLE_TIMEOUT_MS = 200
 export const FRAME_MS = 16
 export const REVEAL_FADE = 0.4
+export const RESIZE_SETTLE_MS = 150
 export const SNAP = { duration: 0.9, wheelDuration: 0.45, ease: 'power3.out', throw: 0.25, hoverGap: 80 }
 export const HOVER = { shrink: 0.32, ease: 'power3.out', textDelay: 0.16, back: 0.5, backAfter: 0.75, hideSpeed: 2, hideEase: 'power2.inOut' }
 export const DRAG_START = 4

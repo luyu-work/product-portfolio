@@ -16,10 +16,10 @@
   padding-top: var(--space-0);
 }
 .wide {
-  width: var(--size-card-wide);
+  width: min(var(--size-card-wide), 100%);
 }
 .narrow {
-  width: var(--size-card-narrow);
+  width: min(var(--size-card-narrow), 100%);
 }
 .action {
   display: flex;
@@ -65,6 +65,7 @@
   overflow: hidden;
   border-radius: var(--radius-16);
   background: var(--color-surface-card);
+  container-type: inline-size;
 }
 .content {
   display: flex;
@@ -90,4 +91,10 @@
 }
 .narrow .ui {
   width: var(--size-card-ui-narrow);
+}
+@container (width < 450px) {
+  .wide .ui {
+    top: 50%;
+    translate: 0 -50%;
+  }
 }

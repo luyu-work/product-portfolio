@@ -12,6 +12,7 @@
   --opacity-case-image: 0.92;
   --ratio-case-video: 792 / 495;
   --ratio-case-phone-frame: 792 / 440;
+  --size-case-stage-min: 320px;
   --ratio-case-phone: 785 / 1636;
   --bleed-case-phone: calc(-62 / 785 * 100%) calc(-61 / 785 * 100%) calc(-62 / 785 * 100%) calc(-62 / 785 * 100%);
   --radius-case-image: var(--radius-16);

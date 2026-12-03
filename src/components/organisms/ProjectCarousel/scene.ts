@@ -12,6 +12,7 @@ type SceneArgs = {
   three: Gl['three']
   runtime: Runtime
   geometry: Geometry
+  ratio: number
   textures: CardPainter[]
   pause: () => Promise<void>
   isCancelled: () => boolean
@@ -31,12 +32,12 @@ function createRenderer(three: Gl['three'], canvas: HTMLCanvasElement) {
   return renderer
 }
 
-export async function prepareScene({ three, runtime, geometry, textures, pause, isCancelled, renderGl }: SceneArgs) {
+export async function prepareScene({ three, runtime, geometry, ratio, textures, pause, isCancelled, renderGl }: SceneArgs) {
   const { canvasRef, sceneRef, stateRef, glRef, bendTableRef, bendCountRef } = runtime
   const canvas = canvasRef.current as HTMLCanvasElement
   const sceneEl = sceneRef.current as HTMLDivElement
   const renderer = createRenderer(three, canvas)
-  const context: Gl = { three, renderer, camera: new three.PerspectiveCamera(), scene: new three.Scene(), pieces: [], width: 0, height: 0, ratio: 1 }
+  const context: Gl = { three, renderer, camera: new three.PerspectiveCamera(), scene: new three.Scene(), pieces: [], width: 0, height: 0, ratio: 1, geometry, textureRatio: ratio }
   fitGl(context, sceneEl)
   context.pieces = buildPieces(three, textures, renderer, geometry)
   context.pieces.forEach((piece) => context.scene.add(piece.mesh))

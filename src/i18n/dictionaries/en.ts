@@ -1,7 +1,7 @@
 import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
-  meta: { title: 'Productfolio' },
+  meta: { title: 'Danil Kharisov, product designer', description: 'Portfolio of a product designer based in Bishkek. Case studies of B2B, B2G, B2E and B2C products, from crypto transfers to a 1C integration' },
   tabs: { cases: 'Cases', experience: 'Experience', contacts: 'Contacts' },
   hero: {
     name: 'Danil Kharisov',

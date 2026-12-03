@@ -4,7 +4,7 @@ import { REVEAL_FADE } from './config'
 import { fitGl } from './pieces'
 import type { Runtime } from './types'
 
-export function useCarouselReveal({ sceneRef, canvasRef, glRef, introPlayedRef, fallbackRef, tweenRef }: Runtime, active: boolean, renderGl: () => void, refresh: (isCancelled: () => boolean) => Promise<void>) {
+export function useCarouselReveal({ sceneRef, canvasRef, glRef, introPlayedRef, fallbackRef, tweenRef }: Runtime, active: boolean, renderGl: () => void, refresh: () => Promise<void>) {
   const reveal = useEffectEvent(() => {
     const canvas = canvasRef.current
     const sceneEl = sceneRef.current
@@ -14,7 +14,7 @@ export function useCarouselReveal({ sceneRef, canvasRef, glRef, introPlayedRef, 
     gsap.set(canvas, { opacity: 0 })
     let stale = false
     let fade: gsap.core.Tween | undefined
-    void refresh(() => stale).then(() => {
+    void refresh().then(() => {
       if (stale) return
       fitGl(context, sceneEl)
       renderGl()

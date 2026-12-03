@@ -6,7 +6,7 @@
 .stage {
   display: grid;
   place-items: center;
-  min-height: 0;
+  min-height: var(--size-case-stage-min);
   overflow: hidden;
   aspect-ratio: var(--ratio-case-phone-frame);
   padding: var(--space-20);

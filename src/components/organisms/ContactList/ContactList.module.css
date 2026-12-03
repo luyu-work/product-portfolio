@@ -3,3 +3,8 @@
   display: flex;
   gap: var(--space-8);
 }
+@media (max-width: 809px) {
+  .list {
+    flex-direction: column;
+  }
+}

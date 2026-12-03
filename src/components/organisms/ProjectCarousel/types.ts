@@ -27,6 +27,8 @@ export type Gl = {
   width: number
   height: number
   ratio: number
+  geometry: Geometry
+  textureRatio: number
 }
 
 export type DragState = {
@@ -47,6 +49,7 @@ export type Runtime = {
   canvasRef: RefObject<HTMLCanvasElement | null>
   stateRef: RefObject<RibbonState>
   glRef: RefObject<Gl | null>
+  geometryRef: RefObject<Geometry>
   introPlayedRef: RefObject<boolean>
   interactiveRef: RefObject<boolean>
   fallbackRef: RefObject<boolean>

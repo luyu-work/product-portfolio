@@ -1,9 +1,9 @@
-import { useEffectEvent, useLayoutEffect, useMemo, useRef, type Ref } from 'react'
+import { useMemo, useRef, type Ref } from 'react'
 import type { Project } from '../../../content/projects'
 import { ProjectCard } from '../ProjectCard/ProjectCard'
 import { buildGeometry } from './geometry'
 import styles from './ProjectCarousel.module.css'
-import { resetCards, useRuntime } from './runtime'
+import { useRuntime } from './runtime'
 import type { CarouselHandle, DragState } from './types'
 import { useCarouselHover } from './useCarouselHover'
 import { useCarouselInput } from './useCarouselInput'
@@ -11,19 +11,21 @@ import { useCarouselIntro } from './useCarouselIntro'
 import { useCarouselRebuild } from './useCarouselRebuild'
 import { useCarouselRender } from './useCarouselRender'
 import { useCarouselReveal } from './useCarouselReveal'
+import { usePageWidth } from './usePageWidth'
 
 export type { CarouselHandle }
 
 type ProjectCarouselProps = { ref?: Ref<CarouselHandle>; projects: Project[]; active: boolean; onOpen: (card: number) => void }
 
 export function ProjectCarousel({ ref, projects, active, onOpen }: ProjectCarouselProps) {
-  const geometry = useMemo(() => buildGeometry(projects), [projects])
-  const runtime = useRuntime()
-  const { sceneRef, cardsRef, canvasRef, cardElsRef } = runtime
+  const page = usePageWidth()
+  const geometry = useMemo(() => buildGeometry(projects, page), [projects, page])
+  const runtime = useRuntime(geometry)
+  const { sceneRef, cardsRef, canvasRef } = runtime
   const dragRef = useRef<DragState | null>(null)
   const pointerRef = useRef<{ x: number; y: number } | null>(null)
-  const { renderDom, renderGl, render } = useCarouselRender(runtime, geometry)
-  const { cardAt, setHover, syncHover } = useCarouselHover(runtime, geometry, render, pointerRef, dragRef)
+  const { renderDom, renderGl, render } = useCarouselRender(runtime)
+  const { cardAt, setHover, syncHover } = useCarouselHover(runtime, render, pointerRef, dragRef)
   const input = useCarouselInput(runtime, geometry, ref, pointerRef, dragRef, {
     render,
     syncHover,
@@ -33,15 +35,8 @@ export function ProjectCarousel({ ref, projects, active, onOpen }: ProjectCarous
     dragging: (on) => sceneRef.current?.classList.toggle(styles.dragging, on),
   })
 
-  const collectCards = useEffectEvent(() => {
-    cardElsRef.current = Array.from(cardsRef.current?.querySelectorAll<HTMLElement>('[data-card]') ?? [])
-    resetCards(runtime)
-    renderDom()
-  })
-
-  useLayoutEffect(() => collectCards(), [geometry])
-  useCarouselIntro(runtime, geometry, { renderDom, renderGl, renderFrame: render, syncHover })
-  const refresh = useCarouselRebuild(runtime, geometry, renderGl)
+  const refresh = useCarouselRebuild(runtime, geometry, renderDom, renderGl)
+  useCarouselIntro(runtime, { renderDom, renderGl, renderFrame: render, syncHover, refresh })
   useCarouselReveal(runtime, active, renderGl, refresh)
 
   return (

@@ -10,7 +10,7 @@ export function watchArrival(element: Element, urgent: boolean) {
         urgent = true
         resolve()
       },
-      { threshold: VISIBLE },
+      { threshold: Math.min(VISIBLE, (window.innerHeight / element.clientHeight) * VISIBLE) },
     )
     observer.observe(element)
   })

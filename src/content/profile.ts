@@ -1,11 +1,11 @@
+import { TELEGRAM_HANDLE, TELEGRAM_URL } from '../config/site'
 import type { Dictionary } from '../i18n/types'
 
-const TELEGRAM_HANDLE = 'Evillazy'
 const WHATSAPP_NUMBER = '+996 704 130-802'
 const EMAIL = 'lubu.lanfen@gmail.com'
 const CV_FILE = 'cv-kharisov.pdf'
 
-export const telegramUrl = `https://t.me/${TELEGRAM_HANDLE}`
+export const telegramUrl = TELEGRAM_URL
 
 export const cv = { href: `${import.meta.env.BASE_URL}files/${CV_FILE}`, file: CV_FILE }
 

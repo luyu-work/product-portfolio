@@ -107,9 +107,13 @@ export async function rebuildPieces(context: Gl, elements: HTMLElement[], ratio:
   await decodeWithin(elements)
   if (isCancelled()) return false
   const painters = await rasterizeAll(elements, ratio, isCancelled)
-  if (isCancelled() || painters.length !== elements.length) return false
+  if (isCancelled() || painters.length !== elements.length) {
+    painters.forEach((painter) => painter.dispose())
+    return false
+  }
   disposePieces(context)
   context.pieces = buildPieces(context.three, painters, context.renderer, geometry)
+  Object.assign(context, { geometry, textureRatio: ratio })
   context.pieces.forEach((piece) => context.scene.add(piece.mesh))
   return true
 }

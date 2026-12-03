@@ -1,13 +1,13 @@
 .notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--size-column-min), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-column-min), 100%), 1fr));
   gap: var(--space-8);
   margin: var(--space-0);
   padding: var(--space-0);
   list-style: none;
 }
 .list {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 .note {
   display: flex;
@@ -17,7 +17,7 @@
   background: var(--color-surface-card);
 }
 .compact {
-  grid-template-columns: repeat(auto-fit, minmax(var(--size-column-compact-min), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-column-compact-min), 100%), 1fr));
 }
 .tagged {
   flex-direction: column;
@@ -52,7 +52,7 @@
   min-width: 0;
 }
 .goal {
-  flex: 0 0 var(--size-case-goal);
+  flex: 0 0 min(var(--size-case-goal), 40%);
 }
 .stat {
   flex-direction: column;

@@ -2,20 +2,20 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { paintPieces } from './pieces'
 import { layoutRibbon } from './ribbon'
-import type { Geometry, Runtime } from './types'
+import type { Runtime } from './types'
 
-export function useCarouselRender({ stateRef, glRef, fallbackRef, cardElsRef, hoversRef, revealsRef, bendTableRef, bendCountRef }: Runtime, geometry: Geometry) {
+export function useCarouselRender({ stateRef, glRef, geometryRef, fallbackRef, cardElsRef, hoversRef, revealsRef, bendTableRef, bendCountRef }: Runtime) {
   const renderDom = () => {
     const { offset } = stateRef.current
     cardElsRef.current.forEach((element, card) => {
-      element.style.transform = `translate3d(${geometry.starts[card] - offset}px, 0, 0)`
+      element.style.transform = `translate3d(${geometryRef.current.starts[card] - offset}px, 0, 0)`
     })
   }
 
   const renderGl = () => {
     const context = glRef.current
     if (!context) return
-    layoutRibbon(context, stateRef.current, geometry, { table: bendTableRef.current, count: bendCountRef.current })
+    layoutRibbon(context, stateRef.current, context.geometry, { table: bendTableRef.current, count: bendCountRef.current })
     paintPieces(context, hoversRef.current, revealsRef.current)
     context.renderer.render(context.scene, context.camera)
   }

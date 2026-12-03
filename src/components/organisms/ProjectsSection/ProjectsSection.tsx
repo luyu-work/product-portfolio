@@ -4,12 +4,13 @@ import type { Experience } from '../../../content/experience'
 import type { contactList } from '../../../content/profile'
 import type { Project } from '../../../content/projects'
 import { useElapsed } from '../../../hooks/useElapsed'
+import { useI18n } from '../../../i18n/useI18n'
 import { whenIdle } from '../../../lib/async'
 import { cssVars } from '../../../lib/cssVars'
 import { cx } from '../../../lib/cx'
 import { preloadImages } from '../../../lib/images'
 import { navigate, projectPath } from '../../../lib/router'
-import { loadProjectPage } from '../../../pages/Project/load'
+import { loadCaseWarmup, loadProjectPage } from '../../../pages/Project/load'
 import { CarouselNav } from '../CarouselNav/CarouselNav'
 import { ContactList } from '../ContactList/ContactList'
 import { ExperienceList } from '../ExperienceList/ExperienceList'
@@ -31,11 +32,16 @@ export function ProjectsSection({ tabs, projects, experience, contacts }: Projec
   const [active, change] = useTabGlide(sectionRef)
   const introDone = useElapsed(() => TAB_INTRO_MS)
   const isCases = active === 'cases'
+  const { locale } = useI18n()
 
   useEffect(() => {
     preloadImages(projects.map((item) => item.image))
-    return whenIdle(() => void loadProjectPage())
-  }, [projects])
+    const slugs = projects.map((item) => item.slug)
+    return whenIdle(() => {
+      void loadProjectPage()
+      void loadCaseWarmup().then(({ warmCases }) => warmCases(slugs, locale))
+    })
+  }, [projects, locale])
 
   return (
     <section ref={sectionRef} className={styles.section} style={cssVars({ '--intro-offset': introDone ? '0ms' : 'var(--intro-content)' })}>

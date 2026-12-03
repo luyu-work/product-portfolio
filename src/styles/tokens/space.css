@@ -23,4 +23,17 @@
   --radius-30: 30px;
   --radius-full: 999px;
   --radius-circle: 50%;
+  --space-gutter: var(--space-40);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-gutter: var(--space-24);
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --space-gutter: var(--space-16);
+  }
 }
