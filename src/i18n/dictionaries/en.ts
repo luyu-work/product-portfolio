@@ -30,7 +30,14 @@ export const en: Dictionary = {
         company: 'Kagan Tech',
         role: 'Product designer',
         location: 'Kyrgyzstan, Bishkek, 115a Sydykova St.',
-        duties: ['- designing B2B interfaces for virtualization and monitoring systems and internal B2E services;', '- analyzing ATHT, FRT and ASAT metrics;'],
+        duties: [
+          '- support 4 fintech products of the holding (crypto exchange, brokerage, payments and investing);',
+          '- built the order book, plus hidden currency and access settings in the admin panel;',
+          '- designed crypto conversion, transfers and OTC deal execution in the mobile app and on the web;',
+          '- shape product logic together with a business analyst;',
+          '- help the design lead update and maintain the design system;',
+          '- create 3D animations in three.js, graphics on canvas 2D and build prototypes with React+TS',
+        ],
       },
       {
         company: 'Digital Virtual Assistants',

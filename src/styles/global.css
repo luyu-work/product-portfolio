@@ -8,18 +8,38 @@
   box-sizing: border-box;
 }
 
-html,
-* {
+body,
+body * {
   scrollbar-width: none;
   scrollbar-gutter: auto;
   -ms-overflow-style: none;
 }
 
-html::-webkit-scrollbar,
-*::-webkit-scrollbar {
+body::-webkit-scrollbar,
+body *::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+@media not all and (hover: none) and (pointer: coarse) {
+  html {
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html {
+    color-scheme: dark;
+  }
 }
 
 html,

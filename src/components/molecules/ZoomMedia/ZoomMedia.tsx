@@ -21,10 +21,11 @@ type ZoomMediaProps = {
   dim?: boolean
   rounded?: boolean
   lazy?: boolean
+  cutout?: boolean
 }
 type Opened = { source: HTMLElement; natural: Size; crop?: Crop; cover: HTMLImageElement; keyboard: boolean }
 
-export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, backdrop, dim, rounded, lazy }: ZoomMediaProps) {
+export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, backdrop, dim, rounded, lazy, cutout }: ZoomMediaProps) {
   const { study } = useI18n().dictionary
   const trigger = useRef<HTMLButtonElement>(null)
   const image = useRef<HTMLImageElement>(null)
@@ -55,12 +56,12 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
     <>
       <button ref={trigger} className={cx(styles.trigger, isVideo && styles.video, className)} type="button" aria-label={isVideo ? study.play : study.zoom} onClick={open}>
         {isVideo ? (
-          <VideoStill stillRef={still} imageRef={image} frameRef={frame} poster={faded} filled={filled} playing={Boolean(opened)} dim={dim} />
+          <VideoStill stillRef={still} imageRef={image} frameRef={frame} poster={faded} filled={filled} playing={Boolean(opened)} dim={dim} mask={cutout ? faded.src : undefined} />
         ) : (
           <img ref={image} className={styles.media} {...faded} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" />
         )}
       </button>
-      {opened && <MediaViewer {...opened} video={isVideo ? player() : undefined} backdrop={backdrop} dim={dim} rounded={rounded} src={src} alt={alt} onCapture={capture} onClosed={closed} />}
+      {opened && <MediaViewer {...opened} video={isVideo ? player() : undefined} backdrop={backdrop} dim={dim} rounded={rounded} src={src} alt={alt} mask={cutout ? poster : undefined} onCapture={capture} onClosed={closed} />}
     </>
   )
 }

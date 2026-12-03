@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n } from '../../../i18n/useI18n'
 import { cx } from '../../../lib/cx'
+import { maskVars } from '../../../lib/mask'
 import { getSmoothScroll } from '../../../lib/scroll'
+import cutout from '../../../styles/cutout.module.css'
 import { Icon } from '../../atoms/Icon/Icon'
 import { VideoControls } from '../VideoControls/VideoControls'
 import type { Crop, Size } from './geometry'
@@ -23,11 +25,12 @@ type MediaViewerProps = {
   rounded?: boolean
   src: string
   alt: string
+  mask?: string
   onCapture?: (video: HTMLVideoElement) => void
   onClosed: () => void
 }
 
-export function MediaViewer({ source, natural, crop, video, cover, keyboard, backdrop, dim = false, rounded = true, src, alt, onCapture, onClosed }: MediaViewerProps) {
+export function MediaViewer({ source, natural, crop, video, cover, keyboard, backdrop, dim = false, rounded = true, src, alt, mask, onCapture, onClosed }: MediaViewerProps) {
   const { study } = useI18n().dictionary
   const layer = useRef<HTMLDivElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
@@ -39,7 +42,7 @@ export function MediaViewer({ source, natural, crop, video, cover, keyboard, bac
   const viewer = useRef<Viewer | null>(null)
   const callbacks = useRef({ onCapture, onClosed })
   const [surface, setSurface] = useState<HTMLElement | null>(null)
-  const mediaClass = cx(styles.image, backdrop && styles.backdrop)
+  const mediaClass = cx(styles.image, backdrop && styles.backdrop, mask && cutout.cutout)
 
   useLayoutEffect(() => {
     callbacks.current = { onCapture, onClosed }
@@ -68,7 +71,7 @@ export function MediaViewer({ source, natural, crop, video, cover, keyboard, bac
   return createPortal(
     <div ref={layer} className={styles.layer} role="dialog" aria-modal="true" aria-label={alt} tabIndex={-1}>
       <div ref={overlay} className={styles.overlay} />
-      <div ref={stage} className={styles.stage}>
+      <div ref={stage} className={styles.stage} style={maskVars(mask)}>
         {video ? <canvas ref={proxy} className={cx(mediaClass, styles.proxy)} aria-hidden="true" /> : <img ref={image} className={mediaClass} src={src} alt={alt} draggable={false} />}
       </div>
       {video && (

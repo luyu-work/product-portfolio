@@ -37,3 +37,8 @@
 .hit:active .thumb {
   background: var(--color-scrollbar-hover);
 }
+@media (hover: none) and (pointer: coarse) {
+  .scrollbar {
+    display: none;
+  }
+}
