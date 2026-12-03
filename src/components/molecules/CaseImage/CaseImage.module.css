@@ -18,3 +18,7 @@
 .filled {
   background: var(--color-surface-case-fill);
 }
+.window {
+  border-radius: 0;
+  opacity: 1;
+}

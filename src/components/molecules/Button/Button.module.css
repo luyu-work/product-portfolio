@@ -28,9 +28,11 @@
   padding: var(--space-1) var(--space-6) var(--space-0) var(--space-10);
 }
 .icon {
+  flex-shrink: 0;
   position: relative;
-  align-self: stretch;
   width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc(-1 * var(--space-1));
   transition: color var(--duration-hover) var(--ease-smooth);
 }
 .button:active,

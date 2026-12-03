@@ -15,9 +15,10 @@ type ButtonProps = {
 }
 
 function ButtonIcon({ name }: { name: IconName }) {
+  const size = readToken('--size-icon')
   return (
     <span className={styles.icon}>
-      <Icon name={name} frame={{ width: readToken('--size-icon'), height: readToken('--size-control') }} />
+      <Icon name={name} frame={{ width: size, height: size }} />
     </span>
   )
 }

@@ -261,6 +261,7 @@ export function createViewer(el: ViewerElements, { source, natural, crop, dim, r
       .then(() => revealed)
       .then(() => {
         source.style.visibility = ''
+        if (el.image instanceof HTMLImageElement) return
         return el.layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: settings.handoff, fill: 'forwards' }).finished
       })
       .then(() => {

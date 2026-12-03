@@ -12,7 +12,7 @@ export const voidApp: CaseStudy = {
     {
       title: 'First launch',
       blocks: [
-        { type: 'text', text: ['If Void cannot find the vault, a quiz launches instead of slides. 8 questions about work, projects and people fill the vault and explain how Void works'] },
+        { type: 'text', text: ['If Void cannot find the vault, a quiz launches instead of slides. 13 questions about work, projects and people fill the vault and explain how Void works'] },
         {
           type: 'notes',
           notes: [
@@ -20,18 +20,21 @@ export const voidApp: CaseStudy = {
             { value: '91%', text: 'among those who read them. The tutorial did not speed up work, and the tasks felt harder' },
           ],
         },
+        { type: 'image', image: 'quiz', variant: 'window' },
       ],
     },
     {
       title: 'Call translation',
       blocks: [
         { type: 'text', text: ['Void listens to system audio and translates only the other person. The window does not appear in screen sharing, so colleagues do not see it'] },
+        { type: 'image', image: 'translate', variant: 'window' },
       ],
     },
     {
       title: 'Auto reply',
       blocks: [
         { type: 'text', text: ['On a hotkey, Void suggests an answer in English with a translation. If the notes lack a detail, an ellipsis stands in its place: you type the missing part into it, and on Enter the answer is translated right away. If there is no data at all, Void says it does not know'] },
+        { type: 'image', image: 'answer', variant: 'window' },
       ],
     },
     {
