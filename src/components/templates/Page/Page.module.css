@@ -6,6 +6,15 @@
   overflow: clip;
   background: var(--color-bg);
 }
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(var(--appear-distance));
+  }
+}
+.page[data-resumed] .main {
+  animation: appear var(--duration-appear) var(--ease-smooth) backwards;
+}
 .main {
   display: flex;
   flex-direction: column;

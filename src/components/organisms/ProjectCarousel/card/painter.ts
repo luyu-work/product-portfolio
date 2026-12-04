@@ -1,6 +1,6 @@
 import { readText, readToken } from '../../../../lib/tokens'
 import { drawAction, readAction } from './action'
-import { createBase, resizeOffThread } from './assets'
+import { createBase, createOverlay } from './assets'
 import { drawMedia, drawShell } from './draw'
 import { readLayout } from './layout'
 import { createTextLayer, prepareText } from './textRuns'
@@ -24,7 +24,7 @@ export async function createCardPainter(element: HTMLElement, ratio: number): Pr
   const zoom = readToken('--scale-hover-image') || 1
   const textLayer = createTextLayer(element, layout.label, layout.size, ratio)
   const action = layout.label ? readAction(context, layout.label, layout, ratio) : null
-  const media = { bitmap: await resizeOffThread(layout), base: createBase(layout, zoom), zoom }
+  const media = { overlay: await createOverlay(layout), base: createBase(layout, zoom), zoom }
 
   const paint = ({ hover, reveal }: CardState) => {
     context.clearRect(0, 0, canvas.width, canvas.height)
@@ -36,5 +36,5 @@ export async function createCardPainter(element: HTMLElement, ratio: number): Pr
   }
 
   paint({ hover: 0, reveal: 0 })
-  return { canvas, revealDuration: action?.duration ?? 0, paint, dispose: () => media.bitmap?.close() }
+  return { canvas, revealDuration: action?.duration ?? 0, paint, dispose: () => media.overlay?.close() }
 }

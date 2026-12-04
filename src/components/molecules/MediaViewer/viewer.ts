@@ -79,6 +79,8 @@ export function createViewer(el: ViewerElements, options: ViewerOptions) {
       surface.dispose()
       detach()
       flight.destroy()
+      el.layer.getAnimations().forEach((animation) => animation.cancel())
+      Object.assign(el.layer.style, { pointerEvents: '', visibility: '' })
       source.style.visibility = ''
     },
   }

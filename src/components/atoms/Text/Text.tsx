@@ -16,6 +16,6 @@ type TextProps = {
 }
 
 export function Text({ variant, tone = 'primary', as: Tag = 'span', center, typed, children }: TextProps) {
-  const className = cx(`type-${variant}`, styles[tone], center && styles.center, typed?.flat && styles.flat)
+  const className = cx(`type-${variant}`, styles[tone], center && styles.center)
   return <Tag className={className}>{typed ? <TypedText {...typed} text={[children].flat().join('')} /> : children}</Tag>
 }

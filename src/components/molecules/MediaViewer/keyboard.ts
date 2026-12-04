@@ -9,6 +9,7 @@ function cycleFocus(root: HTMLElement, step: number) {
 export const attachKeyboard = (root: HTMLElement, close: () => void) =>
   listen(window, {
     keydown: (event: KeyboardEvent) => {
+      if (document.fullscreenElement) return
       if (event.key === 'Escape') close()
       if (event.key !== 'Tab') return
       event.preventDefault()

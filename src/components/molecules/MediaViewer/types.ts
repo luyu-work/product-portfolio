@@ -1,6 +1,6 @@
 import type { Box, Crop, Frame, Size, Zoom } from './geometry'
 
-export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement; controls?: HTMLElement | null; proxy?: HTMLElement | null }
+export type ViewerElements = { layer: HTMLElement; overlay: HTMLElement; stage: HTMLElement; image: HTMLElement; close: HTMLElement; expand?: HTMLElement | null; controls?: HTMLElement | null; proxy?: HTMLElement | null }
 
 export type ViewerHooks = {
   onFlight?: () => void

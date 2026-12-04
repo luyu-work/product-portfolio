@@ -25,7 +25,7 @@ export function useAutoHide(video: HTMLVideoElement, surface: HTMLElement, scrub
     }
     const onKey = (event: KeyboardEvent) => {
       show()
-      if (event.key !== ' ' || isControl(event.target)) return
+      if (event.key !== ' ' || document.fullscreenElement || isControl(event.target)) return
       event.preventDefault()
       togglePlayback(video)
     }

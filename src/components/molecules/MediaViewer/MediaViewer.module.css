@@ -42,19 +42,32 @@
 .controls {
   position: absolute;
 }
-.close {
+.action {
   composes: surface from '../../../styles/surface.module.css';
   --surface-hover: var(--color-surface-icon-hover);
   --surface-pressed: var(--color-surface-icon-pressed);
   position: absolute;
   top: var(--space-viewer-close);
-  right: var(--space-viewer-close);
   width: var(--size-viewer-close);
   height: var(--size-viewer-close);
   border-radius: calc(var(--radius-12) * var(--corner-viewer-scale));
   corner-shape: var(--corner-viewer);
   background: var(--color-surface-viewer-close);
   color: var(--color-viewer-close);
+}
+.close {
+  composes: action;
+  right: var(--space-viewer-close);
+}
+.expand {
+  composes: action;
+  right: calc(var(--space-viewer-close) + var(--size-viewer-close) + var(--space-8));
+}
+.image:fullscreen {
+  border-radius: var(--space-0) !important;
+  filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 .settling .stage {
   transition: transform var(--duration-viewer) var(--ease-smooth);
@@ -65,14 +78,12 @@
     border-radius var(--duration-viewer) var(--ease-smooth);
 }
 .settling .overlay,
-.settling .close,
+.settling .action,
 .settling .controls {
   transition: opacity var(--duration-viewer) var(--ease-smooth);
 }
 @media (max-width: 640px) {
-  .controls::before {
-    content: '';
-    position: absolute;
-    inset: calc((var(--size-viewer-controls) - var(--size-viewer-seek-hit)) / 2) calc(var(--space-viewer-controls-side) * -1) calc(var(--space-viewer-controls-bottom) * -1);
+  .controls {
+    display: none;
   }
 }

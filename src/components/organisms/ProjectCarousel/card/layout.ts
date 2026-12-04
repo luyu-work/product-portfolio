@@ -27,7 +27,7 @@ export function readLayout(element: HTMLElement, ratio: number) {
     size: { width: Math.round(box.width * ratio), height: Math.round(box.height * ratio) },
     label: article.querySelector<HTMLElement>('[data-action]'),
     image,
-    ui: ui && ui.naturalWidth > 0 ? { image: ui, area: place(ui), radius: radiusOf(ui) } : null,
+    ui: ui && ui.naturalWidth > 0 ? { image: ui, area: place(ui), radius: radiusOf(ui), brightness: 'dim' in ui.dataset ? readToken('--opacity-case-image') : 1 } : null,
     outer,
     frame,
     borderWidth,

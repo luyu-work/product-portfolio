@@ -42,7 +42,7 @@ export function attachPointer(controller: Controller) {
 
   function down(event: PointerEvent) {
     const target = event.target as Element
-    if (state.closing || target.closest('button') || el.controls?.contains(target)) return
+    if (state.closing || document.fullscreenElement || target.closest('button') || el.controls?.contains(target)) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
     try {
       el.layer.setPointerCapture(event.pointerId)
@@ -76,13 +76,14 @@ export function attachPointer(controller: Controller) {
   }
 
   function guard(event: Event) {
-    if (!(event.target as Element).closest('button')) event.preventDefault()
+    if (!document.fullscreenElement && !(event.target as Element).closest('button')) event.preventDefault()
   }
 
   return {
     busy: () => pointers.size > 0,
     detach: combine(
       listen(el.layer, { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up }),
+      listen(el.layer, { touchend: guard }, { passive: false }),
       el.controls ? listen(el.controls, { touchstart: guard }, { passive: false }) : () => {},
     ),
   }

@@ -6,7 +6,7 @@ export function createTap({ el, state, settings, surface, close, local, bounded 
 
   return (point: Point, target: EventTarget | null) => {
     if (!el.image.contains(target as Node)) {
-      if (!el.controls || settings.overlayCloses) close()
+      if (settings.overlayCloses) close()
       return
     }
     const now = performance.now()

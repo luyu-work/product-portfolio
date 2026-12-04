@@ -2,7 +2,7 @@ import type { Area, CardLayout } from './layout'
 import { mixColor } from './color'
 
 export type Colors = { surface: string; border: string; borderHover: string }
-export type Media = { base: HTMLCanvasElement; bitmap: ImageBitmap | null; zoom: number }
+export type Media = { base: HTMLCanvasElement; overlay: ImageBitmap | null; zoom: number }
 
 function roundedPath(context: CanvasRenderingContext2D, { x, y, w, h }: Area, radius: number) {
   context.beginPath()
@@ -30,17 +30,17 @@ function drawPicture(context: CanvasRenderingContext2D, image: HTMLImageElement,
   context.drawImage(base, area.x + (area.w - width) / 2, area.y + (area.h - height) / 2, width, height)
 }
 
-function drawOverlay(context: CanvasRenderingContext2D, { frame, ui }: CardLayout, top: number, bitmap: ImageBitmap | null) {
+function drawOverlay(context: CanvasRenderingContext2D, { frame, ui }: CardLayout, top: number, overlay: ImageBitmap | null) {
   if (!ui) return
   const area = { ...ui.area, y: top + ui.area.y - frame.y }
-  context.imageSmoothingEnabled = !bitmap
+  context.imageSmoothingEnabled = !overlay
   context.imageSmoothingQuality = 'high'
   context.save()
   if (ui.radius > 0) {
     roundedPath(context, area, ui.radius)
     context.clip()
   }
-  context.drawImage(bitmap ?? ui.image, area.x, area.y, area.w, area.h)
+  context.drawImage(overlay ?? ui.image, area.x, area.y, area.w, area.h)
   context.restore()
 }
 
@@ -54,6 +54,6 @@ export function drawMedia(context: CanvasRenderingContext2D, layout: CardLayout,
   context.fillStyle = surface
   context.fillRect(area.x, area.y, area.w, area.h)
   drawPicture(context, image, area, media, hover)
-  drawOverlay(context, layout, area.y, media.bitmap)
+  drawOverlay(context, layout, area.y, media.overlay)
   context.restore()
 }

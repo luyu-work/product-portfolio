@@ -14,7 +14,7 @@ export const ru: Dictionary = {
   carousel: { prev: 'Назад', next: 'Вперед' },
   header: { languageLabel: 'Сменить язык', back: 'Назад', cv: 'Скачать CV' },
   projectAction: 'Прочитать о проекте',
-  study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть', play: 'Воспроизвести', pause: 'Пауза', seek: 'Перемотка', metric: 'Метрика', goal: 'Цель' },
+  study: { top: 'Вверх', next: 'След. кейс', zoom: 'Открыть изображение', close: 'Закрыть', expand: 'Открыть в системном плеере', play: 'Воспроизвести', pause: 'Пауза', seek: 'Перемотка', metric: 'Метрика', goal: 'Цель' },
   projects: {
     x: { title: 'X', description: 'Приложение для переводов фиата и крипты' },
     '1c': { title: 'Интеграция 1С', description: 'Договоры, счета и УПД в одном окне. Модуль сам напоминает о сроках' },

@@ -21,6 +21,8 @@
   --intro-nav: 1200ms;
   --stagger: 40ms;
   --reveal-distance: 20px;
+  --duration-appear: 400ms;
+  --appear-distance: 8px;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --scroll-smooth: 100ms;
   --scroll-smooth-pad: 30ms;

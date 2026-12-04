@@ -89,6 +89,9 @@
 .rounded {
   border-radius: var(--radius-30);
 }
+.dim {
+  filter: brightness(var(--opacity-case-image));
+}
 .narrow .ui {
   width: var(--size-card-ui-narrow);
 }

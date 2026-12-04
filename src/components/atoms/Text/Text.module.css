@@ -24,15 +24,6 @@
   display: inline-block;
   animation: type var(--duration-type) var(--ease-smooth) var(--char-delay) backwards;
 }
-.flat .char {
-  display: inline;
-  animation-name: fade;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
 @keyframes type {
   from {
     opacity: 0;

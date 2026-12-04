@@ -8,20 +8,21 @@ export type Project = {
   image: string
   ui?: string
   uiRounded?: boolean
+  uiDim?: boolean
   fitCover?: boolean
   action: string
   size?: 'wide' | 'narrow'
 }
 
-type ProjectMedia = Pick<Project, 'slug' | 'size' | 'uiRounded' | 'fitCover'> & { asset: string }
+type ProjectMedia = Pick<Project, 'slug' | 'size' | 'uiRounded' | 'uiDim' | 'fitCover'> & { asset: string }
 
 const images = import.meta.glob<string>('../assets/images/*.webp', { eager: true, import: 'default' })
 const image = (name: string) => images[`../assets/images/${name}.webp`]
 
 const projectMedia: ProjectMedia[] = [
-  { slug: 'x', asset: 'x', size: 'narrow', fitCover: true },
-  { slug: '1c', asset: '1c' },
-  { slug: 'stories', asset: 'sb' },
+  { slug: 'x', asset: 'x', size: 'narrow', uiDim: true, fitCover: true },
+  { slug: '1c', asset: '1c', uiDim: true },
+  { slug: 'stories', asset: 'sb', uiDim: true },
   { slug: 'lm', asset: 'lm', size: 'narrow', uiRounded: true, fitCover: true },
   { slug: 'void', asset: 'void' },
 ]

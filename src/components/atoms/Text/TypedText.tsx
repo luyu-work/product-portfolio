@@ -1,7 +1,7 @@
 import { cssVars } from '../../../lib/cssVars'
 import styles from './Text.module.css'
 
-export type Typing = { delay: number; step: number; flat?: boolean }
+export type Typing = { delay: number; step: number }
 
 export function TypedText({ text, delay, step }: Typing & { text: string }) {
   const words = text.split(' ').map((word) => [...word])

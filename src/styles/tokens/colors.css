@@ -17,7 +17,8 @@
   --color-text-secondary: var(--white-40);
   --color-text-tag: var(--white-80);
   --color-text-body: var(--white-80);
-  --color-icon-primary: var(--white-80);
+  --color-icon-primary: var(--white-100);
+  --opacity-icon-primary: 0.8;
   --color-icon-secondary: var(--white-40);
   --color-icon-hover: var(--white-100);
   --color-surface-icon-hover: var(--white-8);

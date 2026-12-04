@@ -8,7 +8,9 @@ import { watchArrival } from './arrival'
 import { PAGE_INTRO_MS, PAGE_READY_MS } from './config'
 import { nearestSnap, remapOffset } from './geometry'
 import { fitGl, rasterizeAll, releaseGl } from './pieces'
+import styles from './ProjectCarousel.module.css'
 import { playIntro, prepareScene, resumeScene } from './scene'
+import { showStill, takeStill } from './still'
 import type { Gl, Runtime } from './types'
 
 type IntroApi = { renderDom: () => void; renderGl: () => void; renderFrame: () => void; syncHover: () => void; refresh: () => Promise<void> }
@@ -27,8 +29,10 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
     const resumed = carouselMemory.played
     let timeline: gsap.core.Timeline | null = null
     const arrival = watchArrival(sceneEl, resumed)
+    const hideStill = showStill(runtime, styles.canvas)
 
     const showFallback = () => {
+      hideStill()
       fallbackRef.current = true
       interactiveRef.current = true
       introPlayedRef.current = true
@@ -67,8 +71,11 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
       (ready) => {
         if (!ready) return
         const { track, offset } = carouselMemory
-        if (resumed) resumeScene({ runtime, renderGl, syncHover }, track ? remapOffset(track, geometryRef.current, offset) : offset)
-        else timeline = playIntro({ runtime, renderGl: renderFrame, syncHover })
+        if (resumed) {
+          resumeScene({ runtime, renderGl, syncHover }, track ? remapOffset(track, geometryRef.current, offset) : offset)
+          hideStill()
+          carouselMemory.still = null
+        } else timeline = playIntro({ runtime, renderGl: renderFrame, syncHover })
         void refresh()
       },
       () => !cancelled && showFallback(),
@@ -76,11 +83,15 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
 
     return () => {
       cancelled = true
-      const track = geometryRef.current
-      if (introPlayedRef.current) Object.assign(carouselMemory, { track, offset: nearestSnap(track.snaps, stateRef.current.offset) })
       arrival.disconnect()
       timeline?.kill()
       gsap.killTweensOf([canvas, hoversRef.current, revealsRef.current])
+      hideStill()
+      if (introPlayedRef.current) {
+        const track = geometryRef.current
+        const offset = nearestSnap(track.snaps, stateRef.current.offset)
+        Object.assign(carouselMemory, { track, offset, still: takeStill(runtime, offset, renderGl) })
+      }
       if (glRef.current) releaseGl(glRef.current)
       glRef.current = null
       interactiveRef.current = false

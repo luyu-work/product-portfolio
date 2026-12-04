@@ -14,7 +14,7 @@ export const en: Dictionary = {
   carousel: { prev: 'Previous', next: 'Next' },
   header: { languageLabel: 'Change language', back: 'Back', cv: 'Download CV' },
   projectAction: 'Read about the project',
-  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close', play: 'Play', pause: 'Pause', seek: 'Seek', metric: 'Metric', goal: 'Goal' },
+  study: { top: 'Top', next: 'Next case', zoom: 'Open image', close: 'Close', expand: 'Open in system player', play: 'Play', pause: 'Pause', seek: 'Seek', metric: 'Metric', goal: 'Goal' },
   projects: {
     x: { title: 'X', description: 'A mobile app for sending fiat money and crypto' },
     '1c': { title: '1C integration', description: 'Contracts, invoices and UTDs in one window. The module reminds you of deadlines' },

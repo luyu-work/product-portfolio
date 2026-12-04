@@ -13,7 +13,7 @@ export function createBase({ image, frame }: CardLayout, zoom: number) {
   return base
 }
 
-export async function resizeOffThread({ ui }: CardLayout) {
+async function resizeOffThread({ ui }: CardLayout) {
   if (!ui) return null
   try {
     const blob = await (await fetch(ui.image.currentSrc)).blob()
@@ -21,4 +21,20 @@ export async function resizeOffThread({ ui }: CardLayout) {
   } catch {
     return null
   }
+}
+
+export async function createOverlay(layout: CardLayout) {
+  const bitmap = await resizeOffThread(layout)
+  const { ui } = layout
+  if (!ui || ui.brightness >= 1) return bitmap
+  const canvas = Object.assign(document.createElement('canvas'), { width: ui.area.w, height: ui.area.h })
+  const context = canvas.getContext('2d')
+  if (!context) return bitmap
+  context.imageSmoothingQuality = 'high'
+  context.drawImage(bitmap ?? ui.image, 0, 0, canvas.width, canvas.height)
+  context.globalCompositeOperation = 'source-atop'
+  context.globalAlpha = 1 - ui.brightness
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  bitmap?.close()
+  return createImageBitmap(canvas)
 }

@@ -6,7 +6,7 @@ import type { ViewerElements, ViewerOptions, ViewState } from './types'
 const snap = (value: number) => Math.round(value * window.devicePixelRatio) / window.devicePixelRatio
 
 export function createSurface(el: ViewerElements, state: ViewState, settings: Settings, { natural, crop, dim, settling }: ViewerOptions, radius: number) {
-  const chrome = [el.close, ...(el.controls ? [el.controls] : [])]
+  const chrome = [el.close, ...[el.expand, el.controls].filter((element) => !!element)]
   const media = [el.image, ...(el.proxy ? [el.proxy] : [])]
   const brightness = dim ? settings.dim : 1
   let timer = 0
@@ -15,7 +15,7 @@ export function createSurface(el: ViewerElements, state: ViewState, settings: Se
 
   function placeControls() {
     if (!el.controls) return
-    const { controlsGap: gap, controlsSide: side, controlsMax: max, controlsPinned: pinned, controlsBottom: offset } = settings
+    const { controlsGap: gap, controlsSide: side, controlsMax: max } = settings
     const height = snap(settings.controlsHeight)
     const inset = snap((settings.controlsHeight - settings.controlsToggle) / 2)
     const shown = shownBox(state.box, crop)
@@ -26,8 +26,8 @@ export function createSurface(el: ViewerElements, state: ViewState, settings: Se
     el.controls.style.setProperty('--size-viewer-controls', `${height}px`)
     el.controls.style.setProperty('--size-viewer-toggle', `${height - inset * 2}px`)
     Object.assign(el.controls.style, {
-      left: `${snap(pinned ? (state.frame.width - width) / 2 : shown.left + (shown.width - width) / 2)}px`,
-      top: `${snap(pinned ? state.frame.height - height - offset : floating)}px`,
+      left: `${snap(shown.left + (shown.width - width) / 2)}px`,
+      top: `${snap(floating)}px`,
       width: `${snap(width)}px`,
     })
   }

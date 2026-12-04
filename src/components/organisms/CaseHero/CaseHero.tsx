@@ -2,8 +2,10 @@ import { cssVars } from '../../../lib/cssVars'
 import { cx } from '../../../lib/cx'
 import { Text } from '../../atoms/Text/Text'
 import { CaseCover } from '../../molecules/CaseCover/CaseCover'
-import { SEQUENCE, TYPE } from './config'
+import { SEQUENCE } from './config'
 import styles from './CaseHero.module.css'
+
+const delayed = (ms: number) => cssVars({ '--reveal-delay': `${ms}ms` })
 
 type CaseHeroProps = {
   title: string
@@ -15,32 +17,29 @@ type CaseHeroProps = {
 export function CaseHero({ title, description, cover, story }: CaseHeroProps) {
   return (
     <header className={styles.card}>
-      <div className={styles.head}>
-        <Text variant="h1" tone="body" as="h1" typed={{ delay: SEQUENCE.title, step: TYPE.title }}>
+      <div className={cx(styles.head, styles.reveal)} style={delayed(SEQUENCE.title)}>
+        <Text variant="h1" tone="body" as="h1">
           {title}
         </Text>
-        <Text variant="large-text-r" tone="secondary" as="p" typed={{ delay: SEQUENCE.description, step: TYPE.description }}>
+        <Text variant="large-text-r" tone="secondary" as="p">
           {description}
         </Text>
       </div>
-      <div className={cx(styles.media, styles.reveal)} style={cssVars({ '--reveal-delay': `${SEQUENCE.cover}ms` })}>
+      <div className={cx(styles.media, styles.reveal)} style={delayed(SEQUENCE.cover)}>
         <CaseCover {...cover} alt={title} />
       </div>
       {story && (
         <div className={styles.story}>
-          {story.map((item, index) => {
-            const delay = SEQUENCE.story + index * SEQUENCE.storyStep
-            return (
-              <section key={item.title} className={styles.column}>
-                <Text variant="title-m" tone="body" as="h2" typed={{ delay, step: TYPE.label }}>
-                  {item.title}
-                </Text>
-                <Text variant="large-text-r" tone="secondary" as="p" typed={{ delay: delay + SEQUENCE.storyText, step: TYPE.text, flat: true }}>
-                  {item.text}
-                </Text>
-              </section>
-            )
-          })}
+          {story.map((item, index) => (
+            <section key={item.title} className={cx(styles.column, styles.reveal)} style={delayed(SEQUENCE.story + index * SEQUENCE.storyStep)}>
+              <Text variant="title-m" tone="body" as="h2">
+                {item.title}
+              </Text>
+              <Text variant="large-text-r" tone="secondary" as="p">
+                {item.text}
+              </Text>
+            </section>
+          ))}
         </div>
       )}
     </header>

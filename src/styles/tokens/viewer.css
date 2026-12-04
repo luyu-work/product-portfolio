@@ -7,10 +7,7 @@
   --space-viewer-controls: var(--space-8);
   --space-viewer-controls-side: var(--space-16);
   --size-viewer-controls-max: 600px;
-  --viewer-native-video: 0;
-  --viewer-controls-pinned: 0;
   --viewer-overlay-closes: 1;
-  --space-viewer-controls-bottom: var(--space-16);
   --size-viewer-track: 4px;
   --size-viewer-thumb: 10px;
   --size-viewer-thumb-grow: 1px;
@@ -52,9 +49,6 @@
 
 @media (max-width: 640px) {
   :root {
-    --viewer-native-video: 1;
-    --viewer-controls-pinned: 1;
     --viewer-overlay-closes: 0;
-    --delay-viewer-controls: 3000ms;
   }
 }
