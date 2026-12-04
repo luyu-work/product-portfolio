@@ -9,6 +9,9 @@
   --size-scrollbar-min-thumb: 32px;
   --layer-scrollbar: 10;
   --size-control: 28px;
+  --size-control-touch: 40px;
+  --size-icon-touch: 20px;
+  --size-icon-frame-touch: 32px;
   --size-avatar: 96px;
   --size-menu-padding: 4px;
   --blur-menu: 4px;
@@ -16,6 +19,7 @@
   --gap-menu: 4px;
   --layer-menu: 20;
   --size-tag-height: 24px;
+  --offset-optical: 0.4px;
   --size-page-width: 800px;
   --size-card-height: 400px;
   --ratio-card-ui: 1.52;

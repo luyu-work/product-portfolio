@@ -10,3 +10,15 @@
 .back {
   margin-right: auto;
 }
+@media (max-width: 640px) {
+  .touch {
+    --size-button: var(--size-control-touch);
+    --size-button-icon: var(--size-icon-touch);
+    --size-button-frame: var(--size-icon-frame-touch);
+    --radius-button: var(--radius-12);
+    --font-size-text-m: var(--font-size-16);
+    --font-size-text-r: var(--font-size-16);
+    --space-button-inline: var(--space-16);
+    --space-button-gap: var(--space-6);
+  }
+}

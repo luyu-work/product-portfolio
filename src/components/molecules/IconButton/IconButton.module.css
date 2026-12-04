@@ -2,13 +2,16 @@
   composes: tint from '../../../styles/tint.module.css';
   position: relative;
   flex-shrink: 0;
-  width: var(--size-control);
-  height: var(--size-control);
-  border-radius: var(--radius-8);
+  width: var(--size-button, var(--size-control));
+  height: var(--size-button, var(--size-control));
+  border-radius: var(--radius-button, var(--radius-8));
 }
 .icon {
   position: absolute;
   inset: 0;
+  width: var(--size-button-frame, var(--size-control));
+  height: var(--size-button-frame, var(--size-control));
+  margin: auto;
   transition: opacity var(--duration-hover) var(--ease-smooth);
 }
 .primary {

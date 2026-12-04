@@ -1,11 +1,13 @@
 .tab {
   position: relative;
   display: flex;
+  flex: var(--flex-tab, 0 1 auto);
   align-items: center;
   justify-content: center;
+  min-width: var(--width-tab-min, auto);
   gap: var(--space-4);
-  height: var(--size-control);
-  padding: var(--space-0) var(--space-8);
+  height: var(--size-tab, var(--size-control));
+  padding: var(--space-0) var(--space-tab-inline, var(--space-8));
 }
 .text {
   position: relative;

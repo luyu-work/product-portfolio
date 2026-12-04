@@ -22,7 +22,7 @@ export type Dictionary = {
   header: { languageLabel: string; back: string; cv: string }
   projectAction: string
   carousel: { prev: string; next: string }
-  projects: Record<ProjectSlug, { title: string; description: string }>
+  projects: Record<ProjectSlug, { title: string; description: string; shortDescription?: string }>
   study: { top: string; next: string; zoom: string; close: string; expand: string; play: string; pause: string; seek: string; metric: string; goal: string }
   experience: { totalLabel: string; present: string; jobs: Job[] }
   contacts: { telegram: string; whatsapp: string; email: string }

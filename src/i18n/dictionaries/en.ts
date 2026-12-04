@@ -19,8 +19,8 @@ export const en: Dictionary = {
     x: { title: 'X', description: 'A mobile app for sending fiat money and crypto' },
     '1c': { title: '1C integration', description: 'Contracts, invoices and UTDs in one window. The module reminds you of deadlines' },
     stories: { title: 'Stories builder', description: 'A builder where managers put together promos without developers' },
-    lm: { title: 'LM', description: 'Messenger with no phone number or VPN, works on a weak network' },
-    void: { title: 'Void', description: 'Windows app that translates calls on the fly and suggests an answer from your own notes' },
+    lm: { title: 'LM', description: 'Messenger with no phone number or VPN, works on a weak network', shortDescription: 'Messenger with no number or VPN for weak networks' },
+    void: { title: 'Void', description: 'Windows app that translates calls on the fly and suggests an answer from your own notes', shortDescription: 'Translates calls on the fly and suggests replies' },
   },
   experience: {
     totalLabel: 'Total experience:',

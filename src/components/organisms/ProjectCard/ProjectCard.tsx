@@ -5,7 +5,7 @@ import type { Project } from '../../../content/projects'
 import { cx } from '../../../lib/cx'
 import styles from './ProjectCard.module.css'
 
-export function ProjectCard({ title, description, image, ui, uiRounded, uiDim, action, size = 'wide' }: Omit<Project, 'slug' | 'fitCover'>) {
+export function ProjectCard({ title, description, shortDescription, shortUpTo, image, ui, uiRounded, uiDim, action, size = 'wide' }: Omit<Project, 'slug' | 'fitCover'>) {
   return (
     <article className={cx(styles.card, styles[size])}>
       <div className={styles.action}>
@@ -24,13 +24,22 @@ export function ProjectCard({ title, description, image, ui, uiRounded, uiDim, a
         <Image src={image} alt="" />
         {ui && <img className={cx(styles.ui, uiRounded && styles.rounded, uiDim && styles.dim)} src={ui} alt={title} decoding="async" data-ui data-dim={uiDim || undefined} />}
       </div>
-      <div className={styles.content}>
+      <div className={cx(styles.content, shortDescription && shortUpTo && styles[shortUpTo])}>
         <Text variant="title-m" tone="body" as="h3">
           {title}
         </Text>
-        <Text variant="text-r" tone="secondary" as="p">
-          {description}
-        </Text>
+        <div className={styles.full}>
+          <Text variant="text-r" tone="secondary" as="p">
+            {description}
+          </Text>
+        </div>
+        {shortDescription && (
+          <div className={styles.short}>
+            <Text variant="text-r" tone="secondary" as="p">
+              {shortDescription}
+            </Text>
+          </div>
+        )}
       </div>
     </article>
   )

@@ -33,3 +33,13 @@
 .navHidden {
   opacity: 0;
 }
+@media (max-width: 640px) {
+  .navReveal {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .tabs {
+    flex: 1;
+  }
+}

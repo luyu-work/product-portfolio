@@ -44,3 +44,8 @@
   min-width: 0;
   overflow: hidden;
 }
+@media (max-width: 640px) {
+  .content {
+    --font-size-text-r: var(--font-size-16);
+  }
+}

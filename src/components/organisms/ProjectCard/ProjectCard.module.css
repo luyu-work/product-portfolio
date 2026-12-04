@@ -101,3 +101,25 @@
     translate: 0 -50%;
   }
 }
+.short {
+  display: none;
+}
+@media (max-width: 640px) {
+  .content {
+    --font-size-text-r: var(--font-size-16);
+  }
+  .mobile .full {
+    display: none;
+  }
+  .mobile .short {
+    display: block;
+  }
+}
+@media (max-width: 400px) {
+  .phone .full {
+    display: none;
+  }
+  .phone .short {
+    display: block;
+  }
+}

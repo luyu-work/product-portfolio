@@ -2,10 +2,10 @@
   composes: tint from '../../../styles/tint.module.css';
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  height: var(--size-control);
-  padding: var(--space-1) var(--space-8) var(--space-0);
-  border-radius: var(--radius-8);
+  gap: var(--space-button-gap, var(--space-4));
+  height: var(--size-button, var(--size-control));
+  padding: var(--space-1) var(--space-button-inline, var(--space-8)) var(--space-0);
+  border-radius: var(--radius-button, var(--radius-8));
   text-decoration: none;
 }
 .secondary {
@@ -28,8 +28,8 @@
 .icon {
   flex-shrink: 0;
   position: relative;
-  width: var(--size-icon);
-  height: var(--size-icon);
+  width: var(--size-button-icon, var(--size-icon));
+  height: var(--size-button-icon, var(--size-icon));
   margin-top: calc(-1 * var(--space-1));
   transition: color var(--duration-hover) var(--ease-smooth);
 }
