@@ -1,5 +1,5 @@
 import { useEffectEvent, useLayoutEffect, useRef } from 'react'
-import { listen } from '../../../lib/dom'
+import { combine, listen } from '../../../lib/dom'
 import { pixelRatio } from '../../../lib/tokens'
 import { remapOffset } from './geometry'
 import { fitGl, rebuildPieces } from './pieces'
@@ -7,7 +7,7 @@ import { resetCards } from './runtime'
 import type { Geometry, Runtime } from './types'
 
 export function useCarouselRebuild(runtime: Runtime, geometry: Geometry, renderDom: () => void, renderGl: () => void) {
-  const { sceneRef, cardsRef, stateRef, glRef, geometryRef, introPlayedRef, fallbackRef, cardElsRef, tweenRef, movingRef } = runtime
+  const { sceneRef, cardsRef, canvasRef, stateRef, glRef, geometryRef, introPlayedRef, fallbackRef, cardElsRef, tweenRef, movingRef } = runtime
   const queue = useRef(Promise.resolve())
 
   const sync = async () => {
@@ -37,17 +37,17 @@ export function useCarouselRebuild(runtime: Runtime, geometry: Geometry, renderD
 
   useLayoutEffect(() => {
     let frame = 0
-    const unlisten = listen(window, {
-      resize: () => {
-        cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => refit())
-      },
-    })
+    const schedule = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => refit())
+    }
+    const canvas = canvasRef.current as HTMLCanvasElement
+    const unlisten = combine(listen(window, { resize: schedule }), listen(canvas, { webglcontextrestored: schedule }))
     return () => {
       cancelAnimationFrame(frame)
       unlisten()
     }
-  }, [])
+  }, [canvasRef])
 
   const adopt = useEffectEvent(() => {
     const previous = geometryRef.current

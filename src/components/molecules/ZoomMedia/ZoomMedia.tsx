@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type MouseEvent } from 'react'
 import { useFadeSrc } from '../../../hooks/useFadeSrc'
 import { useI18n } from '../../../i18n/useI18n'
-import type { MediaKind } from '../../../lib/caseMedia'
+import { imageSize, type MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
 import { cropOf, type Crop, type Size } from '../MediaViewer/geometry'
 import { MediaViewer } from '../MediaViewer/MediaViewer'
@@ -35,6 +35,7 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
   const player = usePlayer(src, poster, start)
   const { frame, filled, capture } = useStillFrame(src)
   const faded = useFadeSrc(isVideo ? poster : src)
+  const shown = { ...faded, ...imageSize(faded.src) }
   const keyboard = opened?.keyboard ?? false
 
   const open = (event: MouseEvent) => {
@@ -56,9 +57,9 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
     <>
       <button ref={trigger} className={cx(styles.trigger, isVideo && styles.video, className)} type="button" aria-label={isVideo ? study.play : study.zoom} onClick={open}>
         {isVideo ? (
-          <VideoStill stillRef={still} imageRef={image} frameRef={frame} poster={faded} filled={filled} playing={Boolean(opened)} dim={dim} mask={cutout ? faded.src : undefined} />
+          <VideoStill stillRef={still} imageRef={image} frameRef={frame} poster={shown} filled={filled} playing={Boolean(opened)} dim={dim} mask={cutout ? faded.src : undefined} />
         ) : (
-          <img ref={image} className={styles.media} {...faded} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" />
+          <img ref={image} className={styles.media} {...shown} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" />
         )}
       </button>
       {opened && <MediaViewer {...opened} video={isVideo ? player() : undefined} backdrop={backdrop} dim={dim} rounded={rounded} src={src} alt={alt} mask={cutout ? poster : undefined} onCapture={capture} onClosed={closed} />}
