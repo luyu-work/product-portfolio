@@ -1,10 +1,12 @@
-import { useCallback, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useFadeSrc } from '../../../hooks/useFadeSrc'
 import { useI18n } from '../../../i18n/useI18n'
 import type { MediaKind } from '../../../lib/caseMedia'
 import { cx } from '../../../lib/cx'
+import { readToken } from '../../../lib/tokens'
 import { cropOf, type Crop, type Size } from '../MediaViewer/geometry'
 import { MediaViewer } from '../MediaViewer/MediaViewer'
+import { playNative } from './playNative'
 import { usePlayer } from './usePlayer'
 import { useStillFrame } from './useStillFrame'
 import { VideoStill } from './VideoStill'
@@ -36,6 +38,9 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
   const { frame, filled, capture } = useStillFrame(src)
   const faded = useFadeSrc(isVideo ? poster : src)
   const keyboard = opened?.keyboard ?? false
+  const stopNative = useRef<() => void>(undefined)
+
+  useEffect(() => () => stopNative.current?.(), [src])
 
   const open = (event: MouseEvent) => {
     const picture = image.current
@@ -44,7 +49,10 @@ export function ZoomMedia({ src, poster, start, alt, kind = 'image', className, 
     const natural = video?.videoWidth ? { width: video.videoWidth, height: video.videoHeight } : { width: picture.naturalWidth, height: picture.naturalHeight }
     const source = isVideo && still.current ? still.current : picture
     const crop = isVideo && trigger.current ? cropOf(source, trigger.current) : undefined
-    setOpened({ source, natural, crop, cover: picture, keyboard: event.detail === 0 })
+    const next = { source, natural, crop, cover: picture, keyboard: event.detail === 0 }
+    if (!video || !readToken('--viewer-native-video')) return setOpened(next)
+    stopNative.current?.()
+    stopNative.current = playNative({ video, className: styles.native, label: alt, onLeave: () => capture(video), onFail: () => setOpened(next) })
   }
 
   const closed = useCallback(() => {

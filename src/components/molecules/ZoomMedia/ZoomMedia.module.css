@@ -64,3 +64,16 @@
   opacity: 1;
   transition-duration: var(--duration-press);
 }
+.native {
+  position: fixed;
+  top: var(--space-0);
+  left: var(--space-0);
+  width: var(--space-1);
+  height: var(--space-1);
+  opacity: 0;
+  pointer-events: none;
+}
+.native:fullscreen {
+  opacity: 1;
+  pointer-events: auto;
+}
