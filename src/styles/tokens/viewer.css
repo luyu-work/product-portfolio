@@ -40,6 +40,14 @@
   --viewer-double-tap: 300ms;
   --viewer-double-tap-distance: 24px;
   --viewer-wheel-zoom: 0.01;
+  --corner-viewer: squircle;
+  --corner-viewer-scale: 1;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --corner-viewer-scale: 1.84;
+  }
 }
 
 @media (max-width: 640px) {

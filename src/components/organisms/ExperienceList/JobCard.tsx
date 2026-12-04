@@ -16,7 +16,7 @@ export function JobCard({ job: { company, role, location, duties, start, end }, 
         <Text variant="large-text-r" tone="body" as="p">
           {formatDuration(monthsBetween(start, end), locale)}
         </Text>
-        <Text variant="caption-r" tone="secondary" as="p">
+        <Text variant="text-r" tone="secondary" as="p">
           {formatPeriod(start, end, present, locale)}
         </Text>
       </div>
@@ -26,11 +26,11 @@ export function JobCard({ job: { company, role, location, duties, start, end }, 
             {company}
           </Text>
           <p className={styles.meta}>
-            <Text variant="caption-r" tone="secondary">
+            <Text variant="text-r" tone="secondary">
               {role}
             </Text>
             <span className={styles.dot} aria-hidden="true" />
-            <Text variant="caption-r" tone="secondary">
+            <Text variant="text-r" tone="secondary">
               {location}
             </Text>
           </p>
@@ -38,7 +38,7 @@ export function JobCard({ job: { company, role, location, duties, start, end }, 
         <ul className={styles.duties}>
           {duties.map((duty) => (
             <li key={duty}>
-              <Text variant="text-r" tone="secondary">
+              <Text variant="large-text-r" tone="secondary">
                 {duty}
               </Text>
             </li>

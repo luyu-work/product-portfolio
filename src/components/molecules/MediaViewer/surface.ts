@@ -3,6 +3,8 @@ import { poseTransform, zoomTransform } from './motion'
 import type { Settings } from './settings'
 import type { ViewerElements, ViewerOptions, ViewState } from './types'
 
+const snap = (value: number) => Math.round(value * window.devicePixelRatio) / window.devicePixelRatio
+
 export function createSurface(el: ViewerElements, state: ViewState, settings: Settings, { natural, crop, dim, settling }: ViewerOptions, radius: number) {
   const chrome = [el.close, ...(el.controls ? [el.controls] : [])]
   const media = [el.image, ...(el.proxy ? [el.proxy] : [])]
@@ -13,16 +15,20 @@ export function createSurface(el: ViewerElements, state: ViewState, settings: Se
 
   function placeControls() {
     if (!el.controls) return
-    const { controlsHeight: height, controlsGap: gap, controlsSide: side, controlsMax: max, controlsPinned: pinned, controlsBottom: offset } = settings
+    const { controlsGap: gap, controlsSide: side, controlsMax: max, controlsPinned: pinned, controlsBottom: offset } = settings
+    const height = snap(settings.controlsHeight)
+    const inset = snap((settings.controlsHeight - settings.controlsToggle) / 2)
     const shown = shownBox(state.box, crop)
     const bottom = shown.top + shown.height
     const space = state.frame.height - bottom
     const width = Math.min(max, state.frame.width - side * 2)
     const floating = space > height ? bottom + (space - height) / 2 : bottom - height - gap
+    el.controls.style.setProperty('--size-viewer-controls', `${height}px`)
+    el.controls.style.setProperty('--size-viewer-toggle', `${height - inset * 2}px`)
     Object.assign(el.controls.style, {
-      left: `${pinned ? (state.frame.width - width) / 2 : shown.left + (shown.width - width) / 2}px`,
-      top: `${pinned ? state.frame.height - height - offset : floating}px`,
-      width: `${width}px`,
+      left: `${snap(pinned ? (state.frame.width - width) / 2 : shown.left + (shown.width - width) / 2)}px`,
+      top: `${snap(pinned ? state.frame.height - height - offset : floating)}px`,
+      width: `${snap(width)}px`,
     })
   }
 

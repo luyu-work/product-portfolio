@@ -2,7 +2,7 @@ import { useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, type Poin
 import gsap from 'gsap'
 import { listen } from '../../../lib/dom'
 import { clamp } from '../../../lib/math'
-import { CLICK_MAX_MS, DRAG_START, RUBBER, SNAP, WHEEL_IDLE_MS } from './config'
+import { CLICK_MAX_MS, DRAG_START, RUBBER, SNAP, WHEEL_IDLE_MS, WHEEL_TAKEOVER } from './config'
 import { nearestSnap } from './geometry'
 import type { CarouselHandle, DragState, Geometry, Runtime } from './types'
 
@@ -24,9 +24,12 @@ export function useCarouselInput(
   { render, syncHover, setHover, dragging, cardAt, open }: InputApi,
 ) {
   const wheelTimer = useRef(0)
+  const returningRef = useRef(false)
+  const pushRef = useRef(0)
 
   const bounded = (value: number) => clamp(value, 0, max)
   const snapped = (value: number) => nearestSnap(snaps, value)
+  const away = (value: number, target: number) => Math.abs(value - target) >= SNAP.hoverGap
 
   const settle = () => {
     movingRef.current = false
@@ -41,8 +44,10 @@ export function useCarouselInput(
       settle()
       return
     }
-    movingRef.current = true
+    movingRef.current = away(stateRef.current.offset, target)
     syncHover()
+    returningRef.current = true
+    pushRef.current = 0
     tweenRef.current = gsap.to(stateRef.current, {
       offset: target,
       duration,
@@ -51,8 +56,12 @@ export function useCarouselInput(
         render()
         if (movingRef.current && Math.abs(stateRef.current.offset - target) < SNAP.hoverGap) settle()
       },
-      onComplete: settle,
+      onComplete: () => {
+        returningRef.current = false
+        settle()
+      },
       onInterrupt: () => {
+        returningRef.current = false
         movingRef.current = false
       },
     })
@@ -132,9 +141,13 @@ export function useCarouselInput(
     if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
     event.preventDefault()
     if (!interactiveRef.current) return
+    pushRef.current = returningRef.current ? pushRef.current + event.deltaX : event.deltaX
+    if (returningRef.current && Math.abs(pushRef.current) < WHEEL_TAKEOVER) return
+    const moving = movingRef.current
+    const rest = snapped(stateRef.current.offset)
     tweenRef.current?.kill()
-    movingRef.current = true
-    stateRef.current.offset = bounded(stateRef.current.offset + event.deltaX)
+    stateRef.current.offset = bounded(stateRef.current.offset + pushRef.current)
+    movingRef.current = moving || away(stateRef.current.offset, rest)
     render()
     syncHover()
     window.clearTimeout(wheelTimer.current)

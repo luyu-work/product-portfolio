@@ -36,6 +36,7 @@ export const HOVER = { shrink: 0.32, ease: 'power3.out', textDelay: 0.16, back: 
 export const DRAG_START = 4
 export const CLICK_MAX_MS = 250
 export const WHEEL_IDLE_MS = 70
+export const WHEEL_TAKEOVER = 8
 export const RUBBER = 0.35
 export const FRONT_RUNOUT = 200
 export const BEND_LENGTH = 1400

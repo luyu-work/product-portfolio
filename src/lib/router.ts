@@ -1,18 +1,27 @@
 import { useSyncExternalStore } from 'react'
 import { listen } from './dom'
+import { dropScrollMomentum } from './scroll'
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const PROJECT_PATH = /^\/projects\/([\w-]+)\/?$/
 const listeners = new Set<() => void>()
 const scrolls = new Map<string, number>()
 
-const notify = () => listeners.forEach((listener) => listener())
+const notify = () => {
+  dropScrollMomentum()
+  listeners.forEach((listener) => listener())
+}
 const current = () => location.pathname.slice(BASE.length) || '/'
 const full = (path: string) => `${BASE}${path}`
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
-  const unlisten = listen(window, { popstate: listener })
+  const unlisten = listen(window, {
+    popstate: () => {
+      dropScrollMomentum()
+      listener()
+    },
+  })
   return () => {
     listeners.delete(listener)
     unlisten()

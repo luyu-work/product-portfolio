@@ -1,11 +1,8 @@
 import { combine, listen } from '../../../lib/dom'
 
-type NativeVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
-
 type NativePlayback = { video: HTMLVideoElement; className: string; label: string; onLeave: () => void; onFail: () => void }
 
 export function playNative({ video, className, label, onLeave, onFail }: NativePlayback) {
-  const native = video as NativeVideo
   let active = true
 
   const stop = () => {
@@ -19,7 +16,8 @@ export function playNative({ video, className, label, onLeave, onFail }: NativeP
   }
   const leave = () => {
     onLeave()
-    stop()
+    video.pause()
+    detach()
   }
   const fail = () => {
     if (!active) return
@@ -40,13 +38,8 @@ export function playNative({ video, className, label, onLeave, onFail }: NativeP
   Object.assign(video, { controls: true, playsInline: false })
   document.body.append(video)
 
-  try {
-    if (native.webkitEnterFullscreen && video.readyState >= HTMLMediaElement.HAVE_METADATA) native.webkitEnterFullscreen()
-    else video.requestFullscreen?.().catch(fail)
-    video.play().catch(() => {})
-  } catch {
-    fail()
-  }
+  video.requestFullscreen?.().catch(fail)
+  video.play().catch(() => {})
 
   return stop
 }

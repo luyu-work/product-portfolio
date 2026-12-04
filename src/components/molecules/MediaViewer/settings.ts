@@ -24,6 +24,7 @@ export const readSettings = () => ({
   doubleTapDistance: readToken('--viewer-double-tap-distance'),
   wheel: readToken('--viewer-wheel-zoom'),
   controlsHeight: readToken('--size-viewer-controls'),
+  controlsToggle: readToken('--size-viewer-toggle'),
   controlsGap: readToken('--space-viewer-controls'),
   controlsSide: readToken('--space-viewer-controls-side'),
   controlsMax: readToken('--size-viewer-controls-max'),

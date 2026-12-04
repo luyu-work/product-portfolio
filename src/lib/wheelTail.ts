@@ -18,12 +18,11 @@ export function createWheelTail() {
     event.stopPropagation()
   }
 
-  const unlisten = listen(window, { wheel: onWheel }, { passive: false, capture: true })
+  listen(window, { wheel: onWheel }, { passive: false, capture: true })
 
   return {
     mute() {
       muted = performance.now() - last < quiet
     },
-    destroy: unlisten,
   }
 }

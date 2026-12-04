@@ -4,7 +4,7 @@ import { createWheelTail } from './wheelTail'
 
 let instance: Lenis | null = null
 let interrupt: (() => void) | undefined
-let muteTail: (() => void) | undefined
+let tail: ReturnType<typeof createWheelTail> | undefined
 let heading: number | null = null
 let driver = 0
 
@@ -28,8 +28,7 @@ export function smoothScrollTo(top: number, options: ScrollToOptions) {
   const lenis = instance
   if (!lenis) return
   if (heading === top && (lenis.isLocked || lenis.isScrolling === 'smooth')) return
-  interrupt?.()
-  muteTail?.()
+  dropScrollMomentum()
   jumpHere(lenis)
   heading = top
   lenis.scrollTo(top, {
@@ -43,6 +42,11 @@ export function smoothScrollTo(top: number, options: ScrollToOptions) {
   drive(lenis)
 }
 
+export function dropScrollMomentum() {
+  interrupt?.()
+  tail?.mute()
+}
+
 export function stopSmoothScroll() {
   interrupt?.()
   const lenis = instance
@@ -52,17 +56,14 @@ export function stopSmoothScroll() {
 }
 
 export function createSmoothScroll() {
-  const tail = createWheelTail()
+  tail ??= createWheelTail()
   const lenis = new Lenis({ smoothWheel: false, respectReducedMotion: false })
   const spring = isMac() ? null : createWheelSpring(lenis)
   instance = lenis
   interrupt = spring?.stop
-  muteTail = tail.mute
 
   return () => {
     interrupt = undefined
-    muteTail = undefined
-    tail.destroy()
     cancelAnimationFrame(driver)
     spring?.destroy()
     lenis.destroy()

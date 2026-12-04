@@ -1,15 +1,19 @@
 import type Lenis from 'lenis'
 import { listen } from './dom'
 import { clamp } from './math'
-import { readSeconds, toSeconds } from './tokens'
-import { wheelUnit } from './wheel'
+import { readSeconds, readToken, toSeconds } from './tokens'
+import { isWheelNotch, wheelUnit } from './wheel'
 
 const REST = 0.05
 const MAX_STEP = 0.05
 const DRIFT = 2
 
 export function createWheelSpring(lenis: Lenis) {
-  const smoothTime = readSeconds('--scroll-smooth')
+  const notchTime = readSeconds('--scroll-smooth')
+  const padTime = readSeconds('--scroll-smooth-pad')
+  const gestureGap = readToken('--scroll-tail-gap')
+  let seen = -Infinity
+  let pad = false
   let limit = 0
   let target = 0
   let position = 0
@@ -31,7 +35,7 @@ export function createWheelSpring(lenis: Lenis) {
   }
 
   const advance = (dt: number) => {
-    const omega = 2 / smoothTime
+    const omega = 2 / (pad ? padTime : notchTime)
     const x = omega * dt
     const decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x)
     const change = position - target
@@ -58,6 +62,9 @@ export function createWheelSpring(lenis: Lenis) {
     if (event.ctrlKey || event.defaultPrevented || lenis.isStopped || lenis.isLocked) return
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
     event.preventDefault()
+    if (event.timeStamp - seen > gestureGap) pad = false
+    pad ||= !isWheelNotch(event)
+    seen = event.timeStamp
     const unit = wheelUnit(event)
     if (!frame) {
       target = position = applied = window.scrollY
