@@ -1,5 +1,6 @@
 .header {
   composes: reveal from '../../../styles/reveal.module.css';
+  composes: controls from '../../../styles/touch.module.css';
   --reveal-delay: var(--intro-header);
   display: flex;
   align-items: center;
@@ -8,17 +9,22 @@
   padding: var(--space-16) var(--space-0);
 }
 .back {
+  composes: arrows from '../../../styles/touch.module.css';
   margin-right: auto;
 }
 @media (max-width: 640px) {
-  .touch {
-    --size-button: var(--size-control-touch);
-    --size-button-icon: var(--size-icon-touch);
+  .header {
     --size-button-frame: var(--size-icon-frame-touch);
-    --radius-button: var(--radius-12);
-    --font-size-text-m: var(--font-size-16);
+    --radius-menu: var(--radius-12);
+    --radius-menu-item: var(--radius-8);
     --font-size-text-r: var(--font-size-16);
-    --space-button-inline: var(--space-16);
+    --space-button-inline: var(--space-12);
+    --size-menu-item: var(--size-menu-item-touch);
+    --space-menu-item: var(--space-12);
     --space-button-gap: var(--space-6);
+    --icon-stroke: calc(var(--size-icon-stroke-touch) * var(--size-control) / var(--size-icon-frame-touch));
+  }
+  .optional {
+    display: none;
   }
 }

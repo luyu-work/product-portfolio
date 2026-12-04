@@ -1,0 +1,12 @@
+@media (max-width: 640px) {
+  .controls {
+    --size-button: var(--size-control-touch);
+    --size-button-icon: var(--size-icon-touch);
+    --radius-button: var(--radius-12);
+    --space-ghost-end: var(--space-12);
+    --font-size-text-m: var(--font-size-16);
+  }
+  .arrows {
+    --icon-stroke: calc(var(--size-icon-stroke-touch) * var(--size-icon) / var(--size-icon-touch));
+  }
+}

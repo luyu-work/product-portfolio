@@ -10,16 +10,18 @@ export function Header({ onBack }: { onBack?: () => void }) {
   const { locale, setLocale, dictionary } = useI18n()
   const { header, contacts } = dictionary
   return (
-    <header className={cx(styles.header, !onBack && styles.touch)}>
+    <header className={styles.header}>
       {onBack && (
         <div className={styles.back}>
           <BackButton onClick={onBack} />
         </div>
       )}
       <LanguageMenu label={header.languageLabel} locale={locale} onChange={setLocale} />
-      <Button href={cv.href} download={cv.file}>
-        {header.cv}
-      </Button>
+      <div className={cx(onBack && styles.optional)}>
+        <Button href={cv.href} download={cv.file}>
+          {header.cv}
+        </Button>
+      </div>
       <Button href={telegramUrl} icon="telegram" tone="accent">
         {contacts.telegram}
       </Button>

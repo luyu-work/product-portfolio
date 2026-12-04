@@ -48,12 +48,13 @@
   --surface-pressed: var(--color-surface-icon-pressed);
   position: absolute;
   top: var(--space-viewer-close);
-  width: var(--size-viewer-close);
-  height: var(--size-viewer-close);
+  width: var(--size-viewer-action);
+  height: var(--size-viewer-action);
   border-radius: calc(var(--radius-12) * var(--corner-viewer-scale));
   corner-shape: var(--corner-viewer);
   background: var(--color-surface-viewer-close);
   color: var(--color-viewer-close);
+  --icon-stroke: var(--size-viewer-icon-stroke, 1.2px);
 }
 .close {
   composes: action;
@@ -61,7 +62,7 @@
 }
 .expand {
   composes: action;
-  right: calc(var(--space-viewer-close) + var(--size-viewer-close) + var(--space-8));
+  right: calc(var(--space-viewer-close) + var(--size-viewer-action) + var(--space-8));
 }
 .image:fullscreen {
   border-radius: var(--space-0) !important;

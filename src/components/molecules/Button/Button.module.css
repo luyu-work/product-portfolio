@@ -19,11 +19,14 @@
 }
 .ghost {
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-8) var(--space-0);
+  padding: var(--space-1) var(--space-ghost-end, var(--space-10)) var(--space-0) var(--space-8);
   color: var(--color-control-ghost);
 }
+.ghost.end {
+  padding: var(--space-1) var(--space-button-end-icon, var(--space-8)) var(--space-0) var(--space-button-end-text, var(--space-10));
+}
 .accent.end {
-  padding: var(--space-1) var(--space-6) var(--space-0) var(--space-10);
+  padding: var(--space-1) var(--space-button-end-icon, var(--space-6)) var(--space-0) var(--space-button-end-text, var(--space-10));
 }
 .icon {
   flex-shrink: 0;

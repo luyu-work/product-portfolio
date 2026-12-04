@@ -1,7 +1,7 @@
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="icon" fill="none" stroke="currentColor" stroke-width="1.2">
+<g id="icon" fill="none" stroke="currentColor" style="stroke-width: var(--icon-stroke, 1.2px)">
 <circle cx="8" cy="8" r="6"/>
 <ellipse cx="8" cy="8" rx="2.667" ry="6"/>
-<rect x="2" y="7.4" width="12" height="1.2" fill="currentColor" stroke="none"/>
+<rect x="2" y="7.4" width="12" height="1.2" fill="currentColor" stroke="none" style="y: calc(8px - var(--icon-stroke, 1.2px) / 2); height: var(--icon-stroke, 1.2px)"/>
 </g>
 </svg>

@@ -12,7 +12,7 @@
   flex-direction: column;
   width: var(--size-menu-width);
   padding: var(--size-menu-padding);
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-menu, var(--radius-8));
   background: var(--color-surface-menu);
   backdrop-filter: blur(var(--blur-menu));
   opacity: 0;

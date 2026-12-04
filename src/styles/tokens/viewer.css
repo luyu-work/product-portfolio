@@ -18,6 +18,8 @@
   --space-viewer-inset: var(--space-gutter);
   --space-viewer-close: 16px;
   --size-viewer-close: 36px;
+  --size-viewer-action: var(--size-viewer-close);
+  --size-viewer-action-frame: var(--size-viewer-close);
   --layer-viewer: 30;
   --duration-viewer: 240ms;
   --viewer-ease-trim: 0.6;
@@ -50,5 +52,8 @@
 @media (max-width: 640px) {
   :root {
     --viewer-overlay-closes: 0;
+    --size-viewer-action: var(--size-control-touch);
+    --size-viewer-action-frame: var(--size-icon-frame-touch);
+    --size-viewer-icon-stroke: 1.6px;
   }
 }

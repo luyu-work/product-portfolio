@@ -1,4 +1,5 @@
 .footer {
+  composes: controls arrows from '../../../styles/touch.module.css';
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,4 +15,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
+}
+@media (max-width: 640px) {
+  .footer {
+    --space-button-end-icon: var(--space-8);
+    --space-button-end-text: var(--space-12);
+    padding-bottom: var(--space-40);
+  }
 }

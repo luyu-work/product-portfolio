@@ -84,11 +84,11 @@ export function MediaViewer({ source, natural, crop, video, cover, keyboard, bac
       )}
       {video && (
         <button ref={expand} className={styles.expand} type="button" aria-label={study.expand} onClick={openNative}>
-          <Icon name="expand" frame="--size-viewer-close" />
+          <Icon name="expand" frame="--size-viewer-action-frame" />
         </button>
       )}
       <button ref={close} className={styles.close} type="button" aria-label={study.close} onClick={() => viewer.current?.close()}>
-        <Icon name="close" frame="--size-viewer-close" />
+        <Icon name="close" frame="--size-viewer-action-frame" />
       </button>
     </div>,
     document.body,

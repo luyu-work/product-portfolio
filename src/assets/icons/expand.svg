@@ -1,3 +1,3 @@
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="icon" fill="none" d="M6.571 13H3V9.429M9.429 3H13V6.571" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path id="icon" fill="none" d="M6.571 13H3V9.429M9.429 3H13V6.571" style="stroke-width: var(--icon-stroke, 1.2px)" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </svg>
