@@ -1,7 +1,7 @@
 import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
-  meta: { title: 'Danil Kharisov, product designer', description: 'Portfolio of a product designer based in Bishkek. Case studies of B2B, B2G, B2E and B2C products, from crypto transfers to a 1C integration' },
+  meta: { title: 'Productfolio', description: 'Portfolio of a product designer based in Bishkek. Case studies of B2B, B2G, B2E and B2C products, from crypto transfers to a 1C integration' },
   tabs: { cases: 'Cases', experience: 'Experience', contacts: 'Contacts' },
   hero: {
     name: 'Danil Kharisov',
@@ -31,12 +31,12 @@ export const en: Dictionary = {
         role: 'Product designer',
         location: 'Kyrgyzstan, Bishkek, 115a Sydykova St.',
         duties: [
-          '- support 4 fintech products of the holding (crypto exchange, brokerage, payments and investing);',
-          '- built the order book, plus hidden currency and access settings in the admin panel;',
-          '- designed crypto conversion, transfers and OTC deal execution in the mobile app and on the web;',
-          '- shape product logic together with a business analyst;',
-          '- help the design lead update and maintain the design system;',
-          '- create 3D animations in three.js, graphics on canvas 2D and build prototypes with React+TS',
+          '- support 4 fintech products of the holding (crypto exchange, brokerage, payments and investing) and the admin panel;',
+          '- designed conversion, crypto sending and OTC deals for the web and the mobile app, built the order book;',
+          '- worked out a KYC flow for raising limits, after which the user continues from the same place;',
+          '- work with a business analyst on organizations for legal entities with employees and access rights, international transfers and a B2B API with key issuance;',
+          '- update the design system together with the lead;',
+          '- create three.js and canvas 2D animations for landing pages and React prototypes with AI agents',
         ],
       },
       {
@@ -44,14 +44,11 @@ export const en: Dictionary = {
         role: 'Product designer',
         location: 'Remote',
         duties: [
-          '- designing B2B interfaces for virtualization and monitoring systems and internal B2E services;',
-          '- analyzing ATHT, FRT and ASAT metrics;',
-          '- redesigned the interface of a Zabbix-based monitoring system. The solution passed the Ministry of Digital Development review and became part of a licensed domestic product;',
-          '- competitor research and interviews to find phenomena and insights;',
-          '- organized and ran A/B tests of hypotheses on interface and platform optimization, which helped attract new clients;',
-          '- projected 40% faster work and 17% fewer input errors;',
-          '- assembled the data model for handoff to development;',
-          '- validated solutions on prototypes and iterated on them based on user feedback',
+          '- redesigned the interface of a Zabbix-based monitoring system, cleared the architecture of excess with the team. The product is listed in the Russian software registry;',
+          '- brought contracts, invoices and universal transfer documents into one window with 1C integration, 3 modules and 24 scenarios;',
+          '- ran 3 interviews with a manager, described the data model and statuses. Based on the manager’s estimates, set a goal to cut the update of 40+ counterparties from 2 working days to 10 hours;',
+          '- designed B2B interfaces for virtualization and internal B2E services;',
+          '- analyzed competitors, ran A/B tests and refined prototypes based on user feedback',
         ],
       },
       {
@@ -59,12 +56,10 @@ export const en: Dictionary = {
         role: 'UI/UX designer',
         location: 'Bashkortostan, Ufa, 13/2 50-letiya Oktyabrya St.',
         duties: [
-          '- designed B2B interfaces for a procurement mobile app and a web stories builder;',
-          '- ran usability testing and competitor analysis, wrote job stories and scenarios, prioritized hypotheses with ICE;',
-          '- designed the global scenario view for stories with nested transitions;',
-          '- after launch, the average time to complete a complex scenario dropped from 25 minutes to 20:16;',
-          '- the share of broken links and dead-end buttons dropped from 15% to 2%;',
-          '- results confirmed by 7 testing iterations with 2 managers',
+          '- rebuilt the web stories builder, added a structure panel, button labels, a scenario map and an error list;',
+          '- over 7 rounds of usability tests the time to build a complex story dropped by 19% (from 25 to 20 minutes), and the share of wrong transitions fell from 4% to zero;',
+          '- made screens of a mobile app for B2B procurement;',
+          '- studied similar products, wrote job stories and prioritized hypotheses with ICE',
         ],
       },
       {
@@ -72,9 +67,9 @@ export const en: Dictionary = {
         role: 'UI/UX designer',
         location: 'Bashkortostan, Ufa, 54/1 Karaidelskaya St.',
         duties: [
-          '- grew the UI kit and moved interfaces to a component approach;',
-          '- worked with Element+ and adapted interfaces to technical constraints;',
-          '- took part in the B2G projects “103” and “112” and prepared a Proxmox interface for the DevOps team;',
+          '- grew the UI kit on Element Plus and moved interfaces to a component approach;',
+          '- took part in the medtech and B2G projects “103” and “112”, both internal systems;',
+          '- prepared Proxmox screens for the DevOps team;',
           '- set up collaboration with the frontend team through scenarios',
         ],
       },

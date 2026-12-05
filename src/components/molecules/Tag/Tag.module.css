@@ -10,5 +10,4 @@
 }
 .tag > * {
   text-box: trim-both cap alphabetic;
-  translate: 0 var(--offset-optical);
 }

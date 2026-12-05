@@ -1,6 +1,7 @@
 const preloaded = new Map<string, HTMLImageElement>()
 
 export const decodeImage = (image: HTMLImageElement) => image.decode().catch(() => undefined)
+export const decodeSource = (src: string) => decodeImage(Object.assign(new Image(), { src }))
 
 function hold(source: string, priority: HTMLImageElement['fetchPriority']) {
   if (preloaded.has(source)) return null

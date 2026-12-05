@@ -6,7 +6,7 @@ const write = (selector: string, attribute: string, value: string) => document.q
 
 export function usePageMeta(path = '', title?: string, description?: string) {
   const { meta } = useI18n().dictionary
-  const heading = title ? `${title} – ${meta.title}` : meta.title
+  const heading = title ?? meta.title
   const summary = description ?? meta.description
 
   useEffect(() => {

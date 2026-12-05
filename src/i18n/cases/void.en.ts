@@ -4,7 +4,7 @@ export const voidApp: CaseStudy = {
   cover: 'cover',
   screen: 'final',
   story: [
-    { title: 'Problem', text: 'Work calls are in English, and my level is B1. While a phrase is being translated in my head, the conversation moves on, and answering to the point without preparation is hard' },
+    { title: 'Problem', text: 'Work calls are in English, and my level is A2. While a phrase is being translated in my head, the conversation moves on, and answering to the point without preparation is hard' },
     { title: 'Task', text: 'Build a window on top of Meet and Zoom that translates the other person on the fly and suggests an answer. Void builds the answer from the vault, a folder of notes about work, projects and people' },
     { title: 'Role', text: 'Product design engineer. It is a personal project, so the scenarios, the interface in Figma and the Electron app were made without a team, together with Claude Code' },
   ],

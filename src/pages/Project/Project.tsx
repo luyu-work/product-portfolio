@@ -27,7 +27,7 @@ export function ProjectPage({ slug }: { slug: string }) {
 
   const study = caseStudies[locale][project.slug]
   const resolve = (name: string, kind?: MediaKind) => caseMedia(slug, name, locale, kind)
-  const cover = { background: resolve(study.cover), screen: resolve(study.screen), fit: project.fitCover }
+  const cover = { background: resolve(study.cover), screen: resolve(study.screen), fit: project.fitCover, blend: project.blendCover }
   const next = projects[(index + 1) % projects.length]
 
   return (

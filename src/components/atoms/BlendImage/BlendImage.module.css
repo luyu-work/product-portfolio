@@ -1,0 +1,25 @@
+.stack {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  border-radius: inherit;
+}
+.entering {
+  position: absolute;
+  inset: 0 0 auto;
+  mix-blend-mode: plus-lighter;
+  animation: enter calc(var(--duration-image-fade) * 2) var(--ease-fade) both;
+}
+.leaving {
+  animation: leave calc(var(--duration-image-fade) * 2) var(--ease-fade) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}

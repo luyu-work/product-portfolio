@@ -10,7 +10,7 @@ const delayed = (ms: number) => cssVars({ '--reveal-delay': `${ms}ms` })
 type CaseHeroProps = {
   title: string
   description: string
-  cover: { background: string; screen?: string; fit?: boolean }
+  cover: { background: string; screen?: string; fit?: boolean; blend?: boolean }
   story?: { title: string; text: string }[]
 }
 

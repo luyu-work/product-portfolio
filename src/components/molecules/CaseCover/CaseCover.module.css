@@ -9,6 +9,12 @@
   border-radius: var(--radius-16);
   background: var(--color-surface-card);
 }
+.cover > * {
+  transition: opacity var(--duration-image-fade) var(--ease-fade);
+}
+.cover[data-pending] > * {
+  opacity: 0;
+}
 .fit {
   aspect-ratio: auto;
 }

@@ -22,7 +22,7 @@ const cases = (Object.keys(ru.projects) as ProjectSlug[]).map((slug): Page => {
   const { title, description } = ru.projects[slug]
   const path = `projects/${slug}`
   const image = `og/${slug}.jpg`
-  return { path, title: `${title} – ${ru.meta.title}`, description, image, data: { '@type': 'CreativeWork', name: title, description, url: `${SITE_URL}${path}`, image: `${SITE_URL}${image}`, author: person } }
+  return { path, title, description, image, data: { '@type': 'CreativeWork', name: title, description, url: `${SITE_URL}${path}`, image: `${SITE_URL}${image}`, author: person } }
 })
 
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')

@@ -5,7 +5,7 @@ import type { Project } from '../../../content/projects'
 import { cx } from '../../../lib/cx'
 import styles from './ProjectCard.module.css'
 
-export function ProjectCard({ title, description, shortDescription, shortUpTo, image, ui, uiRounded, uiDim, action, size = 'wide' }: Omit<Project, 'slug' | 'fitCover'>) {
+export function ProjectCard({ title, description, shortDescription, shortUpTo, image, ui, uiRounded, uiDim, action, size = 'wide' }: Omit<Project, 'slug' | 'fitCover' | 'blendCover'>) {
   return (
     <article className={cx(styles.card, styles[size])}>
       <div className={styles.action}>

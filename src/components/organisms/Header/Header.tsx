@@ -1,4 +1,4 @@
-import { cv, telegramUrl } from '../../../content/profile'
+import { cvOf, telegramUrl } from '../../../content/profile'
 import { useI18n } from '../../../i18n/useI18n'
 import { cx } from '../../../lib/cx'
 import { BackButton } from '../../molecules/BackButton/BackButton'
@@ -9,6 +9,7 @@ import styles from './Header.module.css'
 export function Header({ onBack }: { onBack?: () => void }) {
   const { locale, setLocale, dictionary } = useI18n()
   const { header, contacts } = dictionary
+  const cv = cvOf(locale)
   return (
     <header className={styles.header}>
       {onBack && (
