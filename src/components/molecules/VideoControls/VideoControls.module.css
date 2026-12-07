@@ -119,7 +119,11 @@
   box-shadow: 0 0 0 0 var(--color-viewer-close);
   transition: box-shadow var(--duration-hover) var(--ease-smooth);
 }
-.seek:hover .thumb,
 .seek:active .thumb {
   box-shadow: 0 0 0 var(--size-viewer-thumb-grow) var(--color-viewer-close);
+}
+@media (hover: hover) {
+  .seek:hover .thumb {
+    box-shadow: 0 0 0 var(--size-viewer-thumb-grow) var(--color-viewer-close);
+  }
 }

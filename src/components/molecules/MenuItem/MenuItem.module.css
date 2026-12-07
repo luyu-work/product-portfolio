@@ -10,9 +10,11 @@
   white-space: nowrap;
   text-align: left;
 }
-.item:hover {
-  color: var(--color-control-hover);
-  background: var(--color-surface-icon-hover);
+@media (hover: hover) {
+  .item:hover {
+    color: var(--color-control-hover);
+    background: var(--color-surface-icon-hover);
+  }
 }
 .item:active {
   background: var(--color-surface-icon-pressed);
@@ -20,6 +22,8 @@
 .item[aria-checked='true'] {
   color: var(--color-text-primary);
 }
-.item[aria-checked='true']:hover {
-  color: var(--color-text-primary);
+@media (hover: hover) {
+  .item[aria-checked='true']:hover {
+    color: var(--color-text-primary);
+  }
 }

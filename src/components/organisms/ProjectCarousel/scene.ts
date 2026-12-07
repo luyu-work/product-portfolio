@@ -62,24 +62,19 @@ export async function prepareScene({ three, runtime, geometry, ratio, textures, 
 
 type PlayArgs = { runtime: Runtime; renderGl: () => void; syncHover: () => void }
 
-function arrive({ runtime, renderGl, syncHover }: PlayArgs, offset: number) {
+function arrive({ runtime, renderGl, syncHover }: PlayArgs, offset: number, scale = REST_POSE.scale) {
   const { stateRef, introPlayedRef, interactiveRef } = runtime
-  Object.assign(stateRef.current, REST_POSE, { offset })
+  Object.assign(stateRef.current, REST_POSE, { offset, scale })
   introPlayedRef.current = true
   interactiveRef.current = true
   renderGl()
   syncHover()
 }
 
-export function resumeScene(args: PlayArgs, offset: number) {
-  const canvas = args.runtime.canvasRef.current
-  if (canvas) canvas.style.opacity = '1'
-  arrive(args, offset)
-}
-
-export function playIntro(args: PlayArgs) {
+export function playIntro(args: PlayArgs, scale: number) {
   const { runtime, renderGl } = args
   const { canvasRef, stateRef } = runtime
+  stateRef.current.scale = scale
   const timeline = gsap.timeline({ delay: INTRO.delay })
   timeline.to(canvasRef.current, { opacity: 1, duration: INTRO.fade, ease: 'none' }, 0)
   timeline.to(stateRef.current, { offset: 0, duration: INTRO.duration, ease: INTRO.ease, onUpdate: renderGl }, 0)
@@ -87,7 +82,7 @@ export function playIntro(args: PlayArgs) {
   timeline.to(stateRef.current, { front: 1, duration: INTRO.sweep.duration, ease: INTRO.sweep.ease, onUpdate: renderGl }, INTRO.sweep.delay)
   timeline.add(() => {
     carouselMemory.played = true
-    arrive(args, 0)
+    arrive(args, 0, scale)
   })
   return timeline
 }

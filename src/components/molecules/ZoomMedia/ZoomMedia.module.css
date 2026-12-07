@@ -57,8 +57,10 @@
 .video:active .play {
   scale: var(--scale-video-play-pressed);
 }
-.video:hover .play::before {
-  opacity: 1;
+@media (hover: hover) {
+  .video:hover .play::before {
+    opacity: 1;
+  }
 }
 .video:active .play::before {
   background: var(--surface-pressed);

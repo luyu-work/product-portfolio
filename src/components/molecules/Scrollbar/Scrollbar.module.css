@@ -33,9 +33,13 @@
   border-radius: var(--radius-full);
   background: var(--color-scrollbar);
 }
-.hit:hover .thumb,
 .hit:active .thumb {
   background: var(--color-scrollbar-hover);
+}
+@media (hover: hover) {
+  .hit:hover .thumb {
+    background: var(--color-scrollbar-hover);
+  }
 }
 @media (hover: none) and (pointer: coarse) {
   .scrollbar {

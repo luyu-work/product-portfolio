@@ -1,11 +1,9 @@
-import { clamp } from '../../../../lib/math'
 import { readText, readToken } from '../../../../lib/tokens'
 import { ARROW } from './arrow'
 import type { CardLayout } from './layout'
+import { actionTiming, letterShown, revealTime } from './reveal'
 
 export type Action = ReturnType<typeof readAction>
-
-const easeOut = (t: number) => 1 - (1 - t) ** 4
 
 export function readAction(context: CanvasRenderingContext2D, label: HTMLElement, { outer, rowTop, rowHeight }: CardLayout, ratio: number) {
   const text = label.textContent?.trim() ?? ''
@@ -24,24 +22,22 @@ export function readAction(context: CanvasRenderingContext2D, label: HTMLElement
   const lift = (parseFloat(getComputedStyle(textBox).paddingBottom) * ratio) / 2
   const baseline = Math.round(middle - lift + (metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2)
   const letters = [...text].map((char, index) => ({ char, x: left + context.measureText(text.slice(0, index)).width }))
-  const step = readToken('--step-action-letter')
-  const letterDuration = readToken('--duration-type')
+  const timing = actionTiming()
   return {
     letters,
     font,
     color: readText('--color-text-card-action'),
     baseline,
     icon: { x: left + metrics.width + gap, middle, size, stroke },
-    step,
-    letterDuration,
+    timing,
     distance: readToken('--type-distance') * ratio,
-    duration: letters.length * step + letterDuration,
+    duration: revealTime(letters.length, timing),
   }
 }
 
 export function drawAction(context: CanvasRenderingContext2D, action: Action, reveal: number) {
-  const { letters, font, color, baseline, icon, step, letterDuration, distance } = action
-  const progress = (index: number) => easeOut(clamp((reveal - index * step) / letterDuration, 0, 1))
+  const { letters, font, color, baseline, icon, timing, distance } = action
+  const progress = (index: number) => letterShown(reveal, index, timing)
   context.font = font
   context.letterSpacing = '0px'
   context.fillStyle = color

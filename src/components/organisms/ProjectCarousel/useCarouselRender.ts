@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { pixelRatio } from '../../../lib/tokens'
+import { applyHover } from './card/domHover'
 import { paintPieces } from './pieces'
 import { layoutRibbon } from './ribbon'
 import type { Runtime } from './types'
@@ -7,8 +9,10 @@ import type { Runtime } from './types'
 export function useCarouselRender({ stateRef, glRef, geometryRef, fallbackRef, cardElsRef, hoversRef, revealsRef, bendTableRef, bendCountRef }: Runtime) {
   const renderDom = () => {
     const { offset } = stateRef.current
+    const ratio = pixelRatio()
     cardElsRef.current.forEach((element, card) => {
-      element.style.transform = `translate3d(${geometryRef.current.starts[card] - offset}px, 0, 0)`
+      element.style.transform = `translate3d(${Math.round((geometryRef.current.starts[card] - offset) * ratio) / ratio}px, 0, 0)`
+      applyHover(element, hoversRef.current[card], revealsRef.current[card])
     })
   }
 

@@ -23,19 +23,25 @@
 .secondary {
   color: var(--color-icon-secondary);
 }
-.button:hover {
-  color: var(--color-icon-hover);
-  background: var(--color-surface-icon-hover);
+@media (hover: hover) {
+  .button:hover {
+    color: var(--color-icon-hover);
+    background: var(--color-surface-icon-hover);
+  }
 }
 .button:active,
 .button[aria-expanded='true'] {
   color: var(--color-icon-hover);
   background: var(--color-surface-icon-pressed);
 }
-.button:hover .icon,
 .button:active .icon,
 .button[aria-expanded='true'] .icon {
   opacity: 1;
+}
+@media (hover: hover) {
+  .button:hover .icon {
+    opacity: 1;
+  }
 }
 .button:active .icon {
   transition-duration: var(--duration-press);

@@ -9,7 +9,6 @@ export type CardState = { hover: number; reveal: number }
 
 export type CardPainter = {
   canvas: HTMLCanvasElement
-  revealDuration: number
   paint: (state: CardState) => void
   dispose: () => void
 }
@@ -18,7 +17,7 @@ export async function createCardPainter(element: HTMLElement, ratio: number): Pr
   const layout = readLayout(element, ratio)
   const canvas = Object.assign(document.createElement('canvas'), layout.size)
   const context = canvas.getContext('2d')
-  if (!context) return { canvas, revealDuration: 0, paint: () => undefined, dispose: () => undefined }
+  if (!context) return { canvas, paint: () => undefined, dispose: () => undefined }
 
   const colors = { surface: readText('--color-surface-card'), border: readText('--color-border-card'), borderHover: readText('--color-border-card-hover') }
   const zoom = readToken('--scale-hover-image') || 1
@@ -36,5 +35,5 @@ export async function createCardPainter(element: HTMLElement, ratio: number): Pr
   }
 
   paint({ hover: 0, reveal: 0 })
-  return { canvas, revealDuration: action?.duration ?? 0, paint, dispose: () => media.overlay?.close() }
+  return { canvas, paint, dispose: () => media.overlay?.close() }
 }

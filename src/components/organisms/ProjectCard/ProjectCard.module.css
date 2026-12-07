@@ -3,17 +3,12 @@
   flex: 0 0 auto;
   flex-direction: column;
   height: var(--size-card-height);
-  padding: var(--space-4) var(--space-4) var(--space-0);
-  border: var(--border-width) solid var(--color-border-card);
+  --card-shift: calc((var(--size-card-action) - var(--space-4)) * var(--card-hover, 0));
+  padding: calc(var(--space-4) * (1 - var(--card-hover, 0))) var(--space-4) var(--space-0);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-border-card-hover) calc(var(--card-hover, 0) * 100%), var(--color-border-card));
   border-radius: var(--radius-20);
   background: var(--color-surface-card);
-  transition:
-    background-color var(--duration-hover) var(--ease-smooth),
-    border-color var(--duration-hover) var(--ease-smooth),
-    padding-top var(--duration-hover) var(--ease-smooth);
-}
-.card:hover {
-  padding-top: var(--space-0);
+  transition: background-color var(--duration-hover) var(--ease-smooth);
 }
 .wide {
   width: min(var(--size-card-wide), 100%);
@@ -26,12 +21,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  height: var(--space-0);
+  height: calc(var(--size-card-action) * var(--card-hover, 0));
   overflow: hidden;
-  transition: height var(--duration-hover) var(--ease-smooth);
-}
-.card:hover .action {
-  height: var(--size-card-action);
 }
 .label {
   display: flex;
@@ -40,12 +31,11 @@
   height: var(--size-control);
   padding: var(--space-0) var(--space-8);
   color: var(--color-text-card-action);
-  opacity: 0;
-  transition: opacity var(--duration-hover) var(--ease-smooth);
 }
-.card:hover .label {
-  opacity: 1;
-  transition-delay: var(--duration-hover);
+.letter {
+  position: relative;
+  top: calc((1 - var(--letter-shown, 0)) * var(--type-distance));
+  opacity: var(--letter-shown, 0);
 }
 .text {
   display: flex;
@@ -74,8 +64,8 @@
   padding: var(--space-12);
   overflow: hidden;
 }
-.card .image > * {
-  transition: transform var(--duration-list) var(--ease-smooth);
+.image > img:not([data-ui]) {
+  transform: scale(calc(1 + (var(--scale-hover-image) - 1) * var(--card-hover, 0)));
 }
 .ui {
   position: absolute;
@@ -98,7 +88,7 @@
 @container (width < 450px) {
   .wide .ui {
     top: 50%;
-    translate: 0 -50%;
+    translate: 0 calc(-50% + var(--card-shift) / 2);
   }
 }
 .short {

@@ -26,7 +26,7 @@ export function ProjectCarousel({ ref, projects, active, onOpen }: ProjectCarous
   const dragRef = useRef<DragState | null>(null)
   const pointerRef = useRef<{ x: number; y: number } | null>(null)
   const { renderDom, renderGl, render } = useCarouselRender(runtime)
-  const { cardAt, setHover, syncHover } = useCarouselHover(runtime, render, pointerRef, dragRef)
+  const { cardAt, setHover, syncHover } = useCarouselHover(runtime, render, pointerRef)
   const input = useCarouselInput(runtime, geometry, ref, pointerRef, dragRef, {
     render,
     syncHover,

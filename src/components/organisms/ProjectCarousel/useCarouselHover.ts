@@ -1,15 +1,15 @@
 import { useRef, type RefObject } from 'react'
 import gsap from 'gsap'
 import { toSeconds } from '../../../lib/tokens'
+import { domRevealTime } from './card/domHover'
 import { HOVER } from './config'
 import styles from './ProjectCarousel.module.css'
-import type { DragState, Runtime } from './types'
+import type { Runtime } from './types'
 
 export function useCarouselHover(
-  { sceneRef, stateRef, glRef, geometryRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef, movingRef }: Runtime,
+  { sceneRef, stateRef, cardElsRef, geometryRef, interactiveRef, hoversRef, revealsRef, hoverIndexRef }: Runtime,
   render: () => void,
   pointerRef: RefObject<{ x: number; y: number } | null>,
-  dragRef: RefObject<DragState | null>,
 ) {
   const cardAt = (clientX: number, clientY: number) => {
     const sceneEl = sceneRef.current
@@ -32,7 +32,7 @@ export function useCarouselHover(
   }
 
   const show = (card: number) => {
-    const total = glRef.current?.pieces[card]?.painter.revealDuration ?? 0
+    const total = domRevealTime(cardElsRef.current[card])
     start(card)
       .to(hoversRef.current, { [card]: 1, duration: HOVER.shrink, ease: HOVER.ease }, 0)
       .to(revealsRef.current, { [card]: total, duration: toSeconds(total), ease: 'none' }, HOVER.textDelay)
@@ -56,7 +56,7 @@ export function useCarouselHover(
 
   const syncHover = () => {
     const point = pointerRef.current
-    setHover(point && !dragRef.current?.moved && !movingRef.current ? cardAt(point.x, point.y) : -1)
+    setHover(point ? cardAt(point.x, point.y) : -1)
   }
 
   return { cardAt, setHover, syncHover }

@@ -39,21 +39,27 @@
 .button:active .icon {
   transition-duration: var(--duration-press);
 }
-.secondary:hover {
-  color: var(--color-control-hover);
+@media (hover: hover) {
+  .secondary:hover {
+    color: var(--color-control-hover);
+  }
 }
 .secondary:active {
   background: var(--color-surface-control-pressed);
 }
-.ghost:hover {
-  color: var(--color-control-hover);
-  background: var(--color-surface-icon-hover);
+@media (hover: hover) {
+  .ghost:hover {
+    color: var(--color-control-hover);
+    background: var(--color-surface-icon-hover);
+  }
 }
 .ghost:active {
   background: var(--color-surface-icon-pressed);
 }
-.accent:hover {
-  background: var(--color-surface-control-accent-hover);
+@media (hover: hover) {
+  .accent:hover {
+    background: var(--color-surface-control-accent-hover);
+  }
 }
 .accent:active {
   background: var(--color-surface-control-accent-pressed);

@@ -41,7 +41,7 @@ export type DragState = {
   startTime: number
 }
 
-export type RibbonState = { offset: number; lift: number; front: number; pull: number }
+export type RibbonState = { offset: number; lift: number; front: number; pull: number; scale: number }
 
 export type Runtime = {
   sceneRef: RefObject<HTMLDivElement | null>
@@ -58,7 +58,6 @@ export type Runtime = {
   revealsRef: RefObject<number[]>
   hoverIndexRef: RefObject<number>
   tweenRef: RefObject<gsap.core.Tween | null>
-  movingRef: RefObject<boolean>
   bendTableRef: RefObject<Table>
   bendCountRef: RefObject<number>
 }

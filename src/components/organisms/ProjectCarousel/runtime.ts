@@ -19,7 +19,6 @@ export function useRuntime(geometry: Geometry): Runtime {
     revealsRef: useRef<number[]>([]),
     hoverIndexRef: useRef(-1),
     tweenRef: useRef<gsap.core.Tween | null>(null),
-    movingRef: useRef(false),
     bendTableRef: useRef(newTable()),
     bendCountRef: useRef(0),
   }

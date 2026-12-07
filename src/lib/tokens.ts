@@ -1,4 +1,4 @@
-const MAX_PIXEL_RATIO = 2
+const MAX_PIXEL_RATIO = 3
 
 const root = () => getComputedStyle(document.documentElement)
 

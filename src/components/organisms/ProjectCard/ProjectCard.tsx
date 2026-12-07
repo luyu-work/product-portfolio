@@ -11,11 +11,15 @@ export function ProjectCard({ title, description, shortDescription, shortUpTo, i
       <div className={styles.action}>
         <span className={styles.label} data-action>
           <span className={styles.text}>
-            <Text variant="text-m" tone="inherit">
-              {action}
-            </Text>
+            <span className="type-text-m">
+              {[...action].map((char, index) => (
+                <span key={index} className={styles.letter} data-letter>
+                  {char}
+                </span>
+              ))}
+            </span>
           </span>
-          <span className={styles.icon}>
+          <span className={cx(styles.icon, styles.letter)} data-letter>
             <Icon name="arrowUpRight" />
           </span>
         </span>

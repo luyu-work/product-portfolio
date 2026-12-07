@@ -2,12 +2,13 @@ import { useEffectEvent, useLayoutEffect, useRef } from 'react'
 import { combine, listen } from '../../../lib/dom'
 import { pixelRatio } from '../../../lib/tokens'
 import { remapOffset } from './geometry'
+import { dropSnapshots } from './handover'
 import { fitGl, rebuildPieces } from './pieces'
 import { resetCards } from './runtime'
 import type { Geometry, Runtime } from './types'
 
 export function useCarouselRebuild(runtime: Runtime, geometry: Geometry, renderDom: () => void, renderGl: () => void) {
-  const { sceneRef, cardsRef, canvasRef, stateRef, glRef, geometryRef, introPlayedRef, fallbackRef, cardElsRef, tweenRef, movingRef } = runtime
+  const { sceneRef, cardsRef, canvasRef, stateRef, glRef, geometryRef, introPlayedRef, fallbackRef, cardElsRef, tweenRef } = runtime
   const queue = useRef(Promise.resolve())
 
   const sync = async () => {
@@ -56,9 +57,9 @@ export function useCarouselRebuild(runtime: Runtime, geometry: Geometry, renderD
     resetCards(runtime)
     if (previous !== geometry && introPlayedRef.current) {
       tweenRef.current?.kill()
-      movingRef.current = false
       stateRef.current.offset = remapOffset(previous, geometry, stateRef.current.offset)
     }
+    dropSnapshots(runtime)
     renderDom()
     void refresh()
   })

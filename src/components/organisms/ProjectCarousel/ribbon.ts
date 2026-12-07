@@ -7,7 +7,7 @@ import type { Geometry, Gl, RibbonState } from './types'
 type Bend = { table: Table; count: number }
 
 export function layoutRibbon(context: Gl, state: RibbonState, geometry: Geometry, bend: Bend) {
-  const { lift, front, pull } = state
+  const { lift, front, pull, scale } = state
   const { starts, widths, curlStart, page, height } = geometry
   const ratio = context.ratio
   const offset = Math.round(state.offset * ratio) / ratio
@@ -17,10 +17,11 @@ export function layoutRibbon(context: Gl, state: RibbonState, geometry: Geometry
   const half = height / 2
 
   context.pieces.forEach((piece) => {
+    const center = Math.round((piece.start - offset) * ratio) / ratio + piece.width / 2
     const position = piece.geometry.getAttribute('position') as BufferAttribute
     const color = piece.geometry.getAttribute('color') as BufferAttribute
     for (let i = 0; i < piece.columns; i++) {
-      const rigid = piece.start + (i / (piece.columns - 1)) * piece.width - offset
+      const rigid = center + (i / (piece.columns - 1) - 0.5) * piece.width * scale
       const weight = 1 - smooth((rigid - (PULL.at - PULL.soft)) / PULL.soft)
       const along = rigid - Math.max(-offset, 0) * pull * PULL.strength * weight
       let x = along
@@ -42,7 +43,7 @@ export function layoutRibbon(context: Gl, state: RibbonState, geometry: Geometry
       }
       const bulge = Math.max(1 - Math.cos(theta), 0)
       const worldX = pivot - page / 2 + snap + (x - pivot) * (1 + CURL.spread * bulge)
-      const reach = half * (1 + CURL.flare * bulge - PINCH.amount * narrow)
+      const reach = half * scale * (1 + CURL.flare * bulge - PINCH.amount * narrow)
       const depth = z + PINCH.lift * narrow + fly - lift * CURL.lift
       position.setXYZ(i * 2, worldX, reach, depth)
       position.setXYZ(i * 2 + 1, worldX, -reach, depth)

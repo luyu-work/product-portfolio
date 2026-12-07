@@ -1,15 +1,17 @@
 import { useEffectEvent, useLayoutEffect } from 'react'
 import gsap from 'gsap'
-import { sleep } from '../../../lib/async'
+import { afterFrames, sleep } from '../../../lib/async'
 import { decodeWithin } from '../../../lib/images'
 import { carouselMemory } from '../../../lib/memory'
 import { pixelRatio } from '../../../lib/tokens'
+import { isTouch } from '../../../lib/touch'
 import { watchArrival } from './arrival'
-import { PAGE_INTRO_MS, PAGE_READY_MS } from './config'
+import { LANDING, PAGE_INTRO_MS, PAGE_READY_MS, REST_POSE } from './config'
 import { nearestSnap, remapOffset } from './geometry'
+import { addLanding, adoptDom, warmCards } from './handover'
 import { fitGl, rasterizeAll, releaseGl } from './pieces'
 import styles from './ProjectCarousel.module.css'
-import { playIntro, prepareScene, resumeScene } from './scene'
+import { playIntro, prepareScene } from './scene'
 import { showStill, takeStill } from './still'
 import type { Gl, Runtime } from './types'
 
@@ -42,9 +44,13 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
     }
 
     const prepare = async () => {
+      if (resumed) {
+        await Promise.all([document.fonts.ready, decodeWithin(cardElsRef.current)])
+        return !cancelled
+      }
       const loading = Promise.all([import('./three'), decodeWithin(cardElsRef.current)])
       await document.fonts.ready
-      if (!resumed) await Promise.race([sleep(PAGE_INTRO_MS), arrival.arrived])
+      await Promise.race([sleep(PAGE_INTRO_MS), arrival.arrived])
       if (cancelled) return false
       const [three] = await loading
       if (cancelled) return false
@@ -56,11 +62,11 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
       const scene = { three, runtime, geometry, ratio, textures, pause: arrival.pause, isCancelled, renderGl }
       const early = sceneEl.clientWidth > 0 && (await prepareScene(scene))
       if (cancelled) return false
-      if (!resumed) {
-        await arrival.arrived
-        await sleep(Math.max(PAGE_READY_MS - performance.now(), 0))
-        if (cancelled) return false
-      }
+      await arrival.arrived
+      if (cancelled) return false
+      if (!isTouch()) warmCards(runtime, renderDom)
+      await Promise.all([sleep(Math.max(PAGE_READY_MS - performance.now(), 0)), new Promise<void>((resolve) => afterFrames(2, resolve))])
+      if (cancelled) return false
       arrival.disconnect()
       if (early) fitGl(glRef.current as Gl, sceneEl)
       else await prepareScene(scene)
@@ -72,10 +78,16 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
         if (!ready) return
         const { track, offset } = carouselMemory
         if (resumed) {
-          resumeScene({ runtime, renderGl, syncHover }, track ? remapOffset(track, geometryRef.current, offset) : offset)
+          const start = track ? remapOffset(track, geometryRef.current, offset) : offset
+          Object.assign(stateRef.current, REST_POSE, { offset: start })
+          adoptDom(runtime)
+          renderDom()
           hideStill()
           carouselMemory.still = null
-        } else timeline = playIntro({ runtime, renderGl: renderFrame, syncHover })
+        } else {
+          timeline = playIntro({ runtime, renderGl: renderFrame, syncHover }, LANDING.scale)
+          addLanding(timeline, runtime, renderGl, renderDom, isTouch())
+        }
         void refresh()
       },
       () => !cancelled && showFallback(),

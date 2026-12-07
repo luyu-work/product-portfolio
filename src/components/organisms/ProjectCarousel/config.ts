@@ -19,8 +19,9 @@ export const INTRO = {
   sweep: { delay: 0.3, duration: 1, ease: 'power1.inOut' },
   fade: 0.15,
 }
-export const REST_POSE = { offset: 0, lift: 0, front: 1, pull: 0 }
-export const START_POSE = { offset: -INTRO.shift, lift: 1, front: 0, pull: 1 }
+export const REST_POSE = { offset: 0, lift: 0, front: 1, pull: 0, scale: 1 }
+export const START_POSE = { offset: -INTRO.shift, lift: 1, front: 0, pull: 1, scale: 1 }
+export const LANDING = { scale: 0.96, duration: 0.12, ease: 'back.out(4.9)', fade: 0.12, warm: 0.001 }
 export const PINCH = { amount: 0.3, lead: 380, peak: 130, length: 420, lift: 60, glow: 0.12 }
 export const PULL = { at: 530, soft: 220, strength: 0.6 }
 export const FLY = { start: 60, length: 480, z: 1100, power: 2 }
@@ -31,7 +32,7 @@ export const IDLE_TIMEOUT_MS = 200
 export const FRAME_MS = 16
 export const REVEAL_FADE = 0.4
 export const RESIZE_SETTLE_MS = 150
-export const SNAP = { duration: 0.9, wheelDuration: 0.45, ease: 'power3.out', throw: 0.25, hoverGap: 80 }
+export const SNAP = { duration: 0.9, wheelDuration: 0.45, power: 3, throw: 0.25 }
 export const HOVER = { shrink: 0.32, ease: 'power3.out', textDelay: 0.16, back: 0.5, backAfter: 0.75, hideSpeed: 2, hideEase: 'power2.inOut' }
 export const DRAG_START = 4
 export const CLICK_MAX_MS = 250

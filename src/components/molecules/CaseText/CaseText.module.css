@@ -8,8 +8,10 @@
   text-underline-offset: auto;
   transition: color var(--duration-hover) var(--ease-smooth);
 }
-.link:hover {
-  color: var(--color-text-primary);
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text-primary);
+  }
 }
 .icon {
   width: var(--size-case-link-icon);

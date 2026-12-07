@@ -18,8 +18,10 @@
     background-color var(--duration-hover) var(--ease-smooth),
     transform var(--duration-hover) var(--ease-smooth);
 }
-.item:hover {
-  background: var(--color-surface-card-hover);
+@media (hover: hover) {
+  .item:hover {
+    background: var(--color-surface-card-hover);
+  }
 }
 .item:active {
   background: var(--color-surface-card-pressed);
@@ -33,8 +35,10 @@
   color: var(--color-icon-secondary);
   transition: color var(--duration-hover) var(--ease-smooth);
 }
-.item:hover .icon {
-  color: var(--color-icon-hover);
+@media (hover: hover) {
+  .item:hover .icon {
+    color: var(--color-icon-hover);
+  }
 }
 .content {
   display: flex;
