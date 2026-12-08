@@ -1,3 +1,4 @@
+import { afterFrames } from '../../../lib/async'
 import { pixelRatio } from '../../../lib/tokens'
 import { LANDING, REST_POSE } from './config'
 import { releaseGl } from './pieces'
@@ -35,7 +36,13 @@ export function warmCards({ cardsRef, stateRef }: Runtime, renderDom: () => void
   stateRef.current.offset = REST_POSE.offset
   renderDom()
   stateRef.current.offset = offset
-  if (cardsRef.current) cardsRef.current.style.opacity = String(LANDING.warm)
+  const cards = cardsRef.current
+  if (!cards) return
+  const below = Math.max(cards.getBoundingClientRect().bottom - window.innerHeight, 0)
+  Object.assign(cards.style, { opacity: String(LANDING.warm), translate: `0 ${-below}px` })
+  afterFrames(2, () => {
+    cards.style.translate = ''
+  })
 }
 
 const faces = ({ cardElsRef }: Runtime) => cardElsRef.current.map((card) => card.lastElementChild as HTMLElement)

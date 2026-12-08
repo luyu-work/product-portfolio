@@ -1,6 +1,6 @@
 import { useEffectEvent, useLayoutEffect } from 'react'
 import gsap from 'gsap'
-import { afterFrames, sleep } from '../../../lib/async'
+import { sleep } from '../../../lib/async'
 import { decodeWithin } from '../../../lib/images'
 import { carouselMemory } from '../../../lib/memory'
 import { pixelRatio } from '../../../lib/tokens'
@@ -62,10 +62,9 @@ export function useCarouselIntro(runtime: Runtime, { renderDom, renderGl, render
       const scene = { three, runtime, geometry, ratio, textures, pause: arrival.pause, isCancelled, renderGl }
       const early = sceneEl.clientWidth > 0 && (await prepareScene(scene))
       if (cancelled) return false
-      await arrival.arrived
-      if (cancelled) return false
       if (!isTouch()) warmCards(runtime, renderDom)
-      await Promise.all([sleep(Math.max(PAGE_READY_MS - performance.now(), 0)), new Promise<void>((resolve) => afterFrames(2, resolve))])
+      await arrival.arrived
+      await sleep(Math.max(PAGE_READY_MS - performance.now(), 0))
       if (cancelled) return false
       arrival.disconnect()
       if (early) fitGl(glRef.current as Gl, sceneEl)
