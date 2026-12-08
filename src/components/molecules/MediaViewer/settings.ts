@@ -18,6 +18,8 @@ export const readSettings = () => ({
   swipe: readToken('--viewer-swipe-distance'),
   velocity: readToken('--viewer-swipe-velocity'),
   velocityWindow: readToken('--viewer-velocity-window'),
+  inertia: readToken('--viewer-inertia'),
+  inertiaVelocity: readToken('--viewer-inertia-velocity'),
   fade: readToken('--viewer-swipe-fade'),
   slop: readToken('--viewer-slop'),
   doubleTap: readToken('--viewer-double-tap'),

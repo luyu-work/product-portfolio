@@ -61,6 +61,7 @@ export function createViewer(el: ViewerElements, options: ViewerOptions) {
 
   function resize() {
     if (state.closing) return
+    controller.inertia.stop()
     surface.layout()
     Object.assign(state, { zoom: IDENTITY, drag: 0 })
     surface.paint()
@@ -77,6 +78,7 @@ export function createViewer(el: ViewerElements, options: ViewerOptions) {
     close,
     destroy() {
       surface.dispose()
+      controller.inertia.stop()
       detach()
       flight.destroy()
       el.layer.getAnimations().forEach((animation) => animation.cancel())

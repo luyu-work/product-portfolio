@@ -10,12 +10,13 @@ const distanceOf = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 const midOf = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
 
 export function attachPointer(controller: Controller) {
-  const { el, state, settings, surface, local, pointOf, limit, applyZoom } = controller
+  const { el, state, settings, surface, local, pointOf, limit, applyZoom, inertia } = controller
   const tap = createTap(controller)
   const swipe = createSwipe(controller)
   const pointers = new Map<number, Point>()
   let mode: Mode = 'idle'
   let tainted = false
+  let pinched = 0
   let start = { point: { x: 0, y: 0 }, zoom: IDENTITY, distance: 1, mid: { x: 0, y: 0 } }
   let downTarget: EventTarget | null = null
 
@@ -24,11 +25,14 @@ export function attachPointer(controller: Controller) {
     if (b) {
       if (state.drag) surface.settle(() => (state.drag = 0))
       mode = 'pinch'
+      pinched = Infinity
       start = { ...start, zoom: state.zoom, distance: distanceOf(a, b) || 1, mid: local(midOf(a, b)) }
     } else if (a) {
       start = { ...start, point: a, zoom: state.zoom }
       mode = tainted ? (state.zoom.s > 1 ? 'pan' : 'ignore') : 'tap'
       swipe.begin()
+      inertia.begin(a)
+      if (pinched) pinched = performance.now()
     }
   }
 
@@ -49,7 +53,10 @@ export function attachPointer(controller: Controller) {
     } catch {}
     pointers.set(event.pointerId, pointOf(event))
     if (pointers.size > 1) tainted = true
-    else downTarget = event.target
+    else {
+      downTarget = event.target
+      if (inertia.stop()) tainted = true
+    }
     begin()
   }
 
@@ -57,6 +64,7 @@ export function attachPointer(controller: Controller) {
     if (!pointers.has(event.pointerId)) return
     const point = pointOf(event)
     pointers.set(event.pointerId, point)
+    if (pointers.size === 1) inertia.track(point)
     const dx = point.x - start.point.x
     const dy = point.y - start.point.y
 
@@ -69,10 +77,13 @@ export function attachPointer(controller: Controller) {
   function up(event: PointerEvent) {
     if (!pointers.delete(event.pointerId)) return
     if (pointers.size) return begin()
+    const glides = mode === 'pan' && event.type === 'pointerup' && el.image instanceof HTMLImageElement
+    if (glides && (!pinched || performance.now() - pinched > settings.velocityWindow)) inertia.release()
     if (mode === 'swipe') swipe.release()
     else if (mode === 'tap' && event.type === 'pointerup') tap(pointOf(event), downTarget)
     mode = 'idle'
     tainted = false
+    pinched = 0
   }
 
   function guard(event: Event) {

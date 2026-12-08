@@ -35,6 +35,8 @@
   --viewer-swipe-velocity: 0.5;
   --viewer-swipe-fade: 320px;
   --viewer-velocity-window: 100ms;
+  --viewer-inertia: 160ms;
+  --viewer-inertia-velocity: 0.15;
   --viewer-slop: 8px;
   --viewer-double-tap: 300ms;
   --viewer-double-tap-distance: 24px;

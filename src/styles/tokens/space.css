@@ -47,5 +47,6 @@
     --space-section: var(--space-40);
     --space-case-inset: var(--space-16);
     --space-case-gap: var(--space-16);
+    --space-card-gap: var(--space-8);
   }
 }

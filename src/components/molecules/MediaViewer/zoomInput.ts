@@ -5,12 +5,13 @@ import { zoomAt } from './geometry'
 
 type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number }
 
-export function attachZoomInput({ el, state, settings, local, pointOf, limit, applyZoom }: Controller, busy: () => boolean) {
+export function attachZoomInput({ el, state, settings, local, pointOf, limit, applyZoom, inertia }: Controller, busy: () => boolean) {
   let gestureStart = 1
 
   function wheel(event: WheelEvent) {
     event.preventDefault()
     if (state.closing || busy()) return
+    inertia.stop()
     const unit = wheelUnit(event)
     const { zoom } = state
     if (event.ctrlKey) applyZoom(zoomAt(zoom, local(pointOf(event)), limit(zoom.s * Math.exp(-event.deltaY * unit * settings.wheel))))
@@ -19,6 +20,7 @@ export function attachZoomInput({ el, state, settings, local, pointOf, limit, ap
 
   function gesturestart(event: Event) {
     event.preventDefault()
+    inertia.stop()
     gestureStart = state.zoom.s
   }
 
