@@ -1,26 +1,40 @@
+import { Fragment } from 'react'
 import { cssVars } from '../../../lib/cssVars'
 import styles from './Text.module.css'
 
 export type Typing = { delay: number; step: number }
 
 export function TypedText({ text, delay, step }: Typing & { text: string }) {
-  const words = text.split(' ').map((word) => [...word])
-  const starts = words.map((_, index) => words.slice(0, index).reduce((sum, chars) => sum + chars.length + 1, 0))
+  const lines = text.split('\n').map((line) => line.split(' ').map((word) => [...word]))
+  const lineStarts = lines.map((_, lineIndex) =>
+    lines.slice(0, lineIndex).reduce((sum, words) => sum + words.reduce((lineSum, chars) => lineSum + chars.length + 1, 0), 0),
+  )
+  const blocks = lines.map((words, lineIndex) =>
+    words.map((chars, wordIndex) => ({
+      chars,
+      start: lineStarts[lineIndex] + words.slice(0, wordIndex).reduce((sum, prev) => sum + prev.length + 1, 0),
+    })),
+  )
   return (
     <>
       <span className="visually-hidden">{text}</span>
       <span aria-hidden="true" key={text}>
-        {words.map((chars, wordIndex) => (
-          <span key={wordIndex}>
-            {wordIndex > 0 && ' '}
-            <span className={styles.word}>
-              {chars.map((char, charIndex) => (
-                <span key={charIndex} className={styles.char} style={cssVars({ '--char-delay': `${delay + (starts[wordIndex] + charIndex) * step}ms` })}>
-                  {char}
+        {blocks.map((words, lineIndex) => (
+          <Fragment key={lineIndex}>
+            {lineIndex > 0 && <br />}
+            {words.map(({ chars, start }, wordIndex) => (
+              <span key={wordIndex}>
+                {wordIndex > 0 && ' '}
+                <span className={styles.word}>
+                  {chars.map((char, charIndex) => (
+                    <span key={charIndex} className={styles.char} style={cssVars({ '--char-delay': `${delay + (start + charIndex) * step}ms` })}>
+                      {char}
+                    </span>
+                  ))}
                 </span>
-              ))}
-            </span>
-          </span>
+              </span>
+            ))}
+          </Fragment>
         ))}
       </span>
     </>

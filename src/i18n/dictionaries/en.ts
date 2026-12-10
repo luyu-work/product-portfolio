@@ -1,15 +1,25 @@
 import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
-  meta: { title: 'Productfolio', description: 'Portfolio of a product designer based in Bishkek. Case studies of B2B, B2G, B2E and B2C products, from crypto transfers to a 1C integration' },
+  meta: { title: 'Productfolio', description: 'Portfolio of a product designer based in Bishkek. Case studies of complex B2B systems and fintech products, from crypto transfers to a 1C integration' },
   tabs: { cases: 'Cases', experience: 'Experience', contacts: 'Contacts' },
   hero: {
     name: 'Danil Kharisov',
     role: 'Product designer, Middle',
     aboutTitle: 'About me',
-    about: 'Based in Bishkek. I specialize in B2B, B2G, B2E and B2C projects. Currently working on a fintech product. {experience} of experience',
+    about: 'Based in Bishkek. I design complex B2B systems and fintech products\n{experience} of experience',
     skillsTitle: 'Skills',
-    skills: ['B2E', 'B2G', 'B2B', 'B2C', 'A/B tests', 'Usability testing', 'Analytics', 'Metrics', 'Animations', 'Job Story', 'Interviews', 'Hypotheses'],
+    skills: [
+      'Design Systems',
+      'A/B Tests',
+      'Metrics',
+      'UX Tests',
+      'UX Research',
+      'JTBD',
+      'AI Prototyping',
+      'Motion',
+      'Interviews',
+    ],
   },
   carousel: { prev: 'Previous', next: 'Next' },
   header: { languageLabel: 'Change language', back: 'Back', cv: 'Download CV' },

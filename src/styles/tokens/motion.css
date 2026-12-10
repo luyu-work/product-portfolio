@@ -33,4 +33,5 @@
   --scale-hover-image: 1.03;
   --reveal-margin: -10%;
   --reveal-margin-edge: 0px;
+  --reveal-threshold: 0.2;
 }

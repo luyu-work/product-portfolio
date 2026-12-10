@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { readText } from '../lib/tokens'
+import { readText, readToken } from '../lib/tokens'
 
-export function useInView<T extends Element>(margin = '--reveal-margin') {
+export function useInView<T extends Element>(margin = '--reveal-margin', threshold?: string) {
   const ref = useRef<T>(null)
   const [visible, setVisible] = useState(false)
 
@@ -14,11 +14,11 @@ export function useInView<T extends Element>(margin = '--reveal-margin') {
         setVisible(true)
         observer.disconnect()
       },
-      { rootMargin: `0px 0px ${readText(margin) || '0px'} 0px` },
+      { rootMargin: `0px 0px ${readText(margin) || '0px'} 0px`, threshold: threshold ? readToken(threshold) : 0 },
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [margin])
+  }, [margin, threshold])
 
   return [ref, visible] as const
 }
